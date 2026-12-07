@@ -11,7 +11,26 @@ preciso y parámetros actualizados, difíciles de mantener en redes
 reales. Extraer las propiedades modales --- modos
 dominantes, modo shape, factores de participación y grupos coherentes
 --- directamente de mediciones sincrofasoriales, sin un modelo del sistema y
-con robustez frente al ruido es un problema abierto. 
+con robustez frente al ruido es un problema abierto. Se propone un algoritmo de
+identificación que combine la predicción lineal multicanal de
+Tufts--Kumaresan, basada en el truncamiento de la descomposición en
+valores singulares permite aproximar los parámetros modales con exactitud. El objetivo es 
+establecer el marco teórico que fundamenta esa cadena, deduciendo el modelo de señal desde 
+la física del generador síncrono y rigorizando cada etapa de estimación. El capitulo
+articula una estructura teórica invertible que (i) deriva el modelo de
+exponenciales amortiguadas como consecuencia de la respuesta libre del
+sistema y no como postulado; (ii) sustenta el truncamiento de la SVD como
+filtro óptimo y la selección de orden por umbral duro óptimo; (iii) conecta
+las cantidades medibles con los eigenvectores del modelo de estados; y (iv)
+formaliza la identificación de grupos coherentes por coseno director y
+agrupamiento espectral. El marco se valida contra la literatura de
+identificación modal basada en mediciones sobre el sistema de prueba de
+16 generadores y 68 buses.
+
+
+
+% ---------------- INTRODUCCION DEL CAPITULO ----------------
+\section{Introducción del Capítulo}
 
 Este capítulo construye, de manera deductiva, el puente entre la física de
 las oscilaciones electromecánicas y los algoritmos de identificación modal
