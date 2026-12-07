@@ -1,0 +1,167 @@
+\chapter{Resultados}
+\label{cap:resultados}
+
+%\section*{Resumen}
+
+
+\section{Sistemas de prueba, escenarios y métricas}
+\label{sec:sistemas_prueba}
+
+Multi-TK se aplica con la configuración de la Sección~\ref{subsec:cadena}:
+$L=\lfloor N/3\rfloor$, regla adelante--atrás \eqref{eq:regla_hibrida}, orden $r$ con
+el umbral duro de valores singulares con $\sigma$ desconocida
+\eqref{eq:gd_desconocido} y banda de admisibilidad de 0.1 a 2~Hz
+\cite[pp.~817--818]{kundur1994}. Los métodos de comparación, el de haz de matrices
+(MP, \emph{matrix pencil}), el algoritmo de realización del sistema propio (ERA) y
+Prony multiseñal, reciben el mismo $r$; TK-Opt es Multi-TK seguido del
+refinamiento por proyección variable (VarPro). Los resultados de los métodos de
+comparación se muestran junto a los de Multi-TK, sin métricas de comparación. De cada polo $\hat z_k$ se obtienen $f_k$ y $\zeta_k$ con
+\eqref{eq:mapping} y \eqref{eq:damping_ratio}. Las amplitudes se calculan con todos
+los polos \eqref{eq:amplitudes_multi}, los modos dominantes con $E_0=85$~\%
+\eqref{eq:cum_mode_energy} y los grupos coherentes con
+\eqref{eq:coseno_complejo} y el umbral \eqref{umbral_coherencia}.
+
+\subsection{Sistema de 16 generadores y 68 nodos}
+\label{subsec:c3_desc16}
+
+El sistema de 16 generadores y 68 nodos \cite{canizares2017} se divide en cinco
+áreas (\ref{fig:c3_diagrama16}): el área A con G1--G9, el área B con G10--G13 y las
+áreas C, D y E con G14, G15 y G16. En todas las gráficas de este capítulo los
+generadores se dibujan con el color de su área. La simulación se hizo con la caja de
+herramientas de sistemas de potencia (PST, \emph{Power System Toolbox})
+\cite{sauer2017}, y las señales son la velocidad $\omega_i$ de los 16 generadores en p.u.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figuras/Capitulo3/C3_00_diagrama_16maq.png}
+    \caption{Diagrama del sistema de 16 generadores y 68 nodos con sus cinco áreas.}
+    \label{fig:c3_diagrama16}
+\end{figure}
+
+\paragraph{Caso de estudio: falla trifásica en la línea 52--42.} Falla trifásica
+sólida en la línea 52--42, junto al nodo 52, aplicada en $t=0.01$~s; simulación no
+lineal con PST durante 30~s con una frecuencia de muestreo de 100~Hz. Este es el caso
+del artículo de referencia (Caso II) y el del experimento 5 de la prueba de
+validación de Multi-TK (Prueba\_Caso2\_16Maquinas\_MultiTK\_v5).
+
+\paragraph{Acondicionamiento.} La ventana de análisis va de $t_0=0.10$~s a $t=30$~s,
+con $N=2991$ muestras y $\Delta t=0.01$~s. Con $y_i[n]=\omega_i(t_0+n\Delta t)$, la
+velocidad del canal $i$, el ruido se agrega a la velocidad sin quitarle la media, con
+varianza igual a la potencia de su oscilación,
+\begin{equation}
+    \tilde y_i[n]=y_i[n]+w_i[n],\qquad
+    w_i[n]\sim\mathcal{N}(0,\sigma_i^2),\qquad
+    \sigma_i^2=\frac{\operatorname{var}(y_i)}{10^{\mathrm{SNR}/10}},
+    \label{eq:c3_ruido}
+\end{equation}
+con SNR de 20~dB. Se genera una sola realización con semilla 2026, canal por canal.
+
+\paragraph{Parámetros del método.} El orden del predictor es $L=\lfloor N/3\rfloor=997$
+con la regla adelante--atrás \eqref{eq:regla_hibrida}. La banda de admisibilidad es de
+0.1 a 3~Hz. Los modos dominantes se seleccionan con la energía de Rao con $u=0.02$ y
+los polos se agrupan por media potencia. Los grupos coherentes usan el umbral
+$d_{ij}\geq 0.8$ \eqref{umbral_coherencia}.
+
+\section{Sistema de 16 generadores y 68 nodos: resultados}
+\label{sec:sistema16}
+
+Los resultados del caso de 16 generadores son los del artículo de referencia, sobre la
+misma ventana, el mismo orden $L$ y la misma selección descritos en la
+Sección~\ref{subsec:c3_desc16}.
+
+% C1 (obj. esp. 3-i)
+\subsection{Frecuencia y amortiguamiento}
+\label{subsec:c3_polos}
+
+Los seis modos dominantes que reporta el artículo se muestran en la
+Tabla~\ref{tab:c3_modos16}. Cuatro son modos ínter-área y dos son modos locales.
+
+\begin{table}[H]
+    \centering
+    \caption{Modos dominantes del caso de 16 generadores según el artículo de referencia.}
+    \label{tab:c3_modos16}
+    \begin{tabular}{cccccl}
+        \hline
+        Modo & $\hat s_k$ [s$^{-1}$] & $f$ [Hz] & $\zeta$ [\%] & Tipo \\
+        \hline
+        1 & $-0.2267 + j1.4431$  & 0.230 & 15.52 & Ínter-área \\
+        2 & $-0.5241 + j1.7057$  & 0.272 & 29.37 & Ínter-área \\
+        3 & $-0.1123 + j2.5942$  & 0.413 & 4.32  & Ínter-área \\
+        4 & $-0.1861 + j4.0529$  & 0.645 & 4.59  & Ínter-área \\
+        5 & $-0.3023 + j8.0088$  & 1.275 & 3.77  & Local \\
+        6 & $-0.5655 + j11.2581$ & 1.792 & 5.02  & Local \\
+        \hline
+    \end{tabular}
+\end{table}
+
+El modo de 0.272~Hz se incluye en la tabla porque el artículo lo reporta como modo
+dominante. Con la energía de Rao ($u=0.02$) y la agrupación por media potencia, la
+corrida del Experimento~5 lo descarta: sus polos se funden con los de 0.2294~Hz y la
+selección reporta sólo $K=5$ modos. La diferencia entre el sexto modo del artículo y
+la selección de la corrida se discute en la Sección~\ref{subsec:c3_dominantes}.
+
+% C2 (obj. esp. 2)
+\subsection{Orden del modelo y modos dominantes}
+\label{subsec:c3_dominantes}
+
+El artículo de referencia identifica los seis modos con el orden $L=997$. Para la
+comparación con los demás métodos se fija el mismo orden $M=15$ y el mismo $L=997$.
+Con esta misma selección, la corrida del Experimento~5 reporta cinco modos: los polos de
+0.2294 y 0.2696~Hz quedan en un solo grupo. La reproducción exacta de la selección del
+artículo queda pendiente de confirmación en MATLAB.
+
+% C3 (obj. esp. 3-ii y 4)
+\subsection{Modos shape}
+\label{subsec:c3_modos_shape}
+
+En el modo ínter-área de 0.413~Hz, G1 a G13 oscilan en contra de G14, G15 y G16. En el
+modo de 0.645~Hz, G1 a G9 oscilan en contra de G10 a G13, y G14 a G16 prácticamente no
+presentan actividad. En el modo de 0.272~Hz, fuertemente amortiguado, G1 a G13 y G16
+oscilan en contra de G14 y G15. Los modos locales son de 1.275~Hz, con G10 como
+generador de mayor oscilación junto con G8 y G11 en contra de G2, G3 y G9, y de
+1.792~Hz, con G11 en contra de G10 y una contribución menor de G1.
+
+% C4 (obj. esp. 4) -- premisa P8
+\subsection{Índices de participación}
+\label{subsec:c3_participacion}
+
+En el modo de 0.413~Hz, G1 a G13 tienen la mayor participación y G14 a G16 la menor.
+En el modo de 0.645~Hz, G4 a G7 y G9 tienen magnitud cercana a uno, G1 a G3, G8, G12 y
+G13 magnitudes intermedias (0.44 a 0.59), y G10, G11 y G14 a G16 amplitud cercana a
+cero. En el modo de 0.272~Hz, el más observable es G16, seguido de G12 y G13 (0.67 y
+0.73), y G14 y G15 tienen las menores (0.32 y 0.42). En el modo local de 1.275~Hz, G10
+tiene magnitud uno, con G8 y G11 en 0.25 y 0.23. En el modo de 1.792~Hz, G11 tiene
+magnitud uno, con G1 y G10 en 0.28 y 0.14.
+
+% C5 (obj. esp. 4) -- premisa P9
+\subsection{Grupos coherentes}
+\label{subsec:c3_grupos}
+
+Con $d_{ij}\geq 0.8$ se identifican tres grupos coherentes: G1 a G13 (áreas A y B),
+G14 y G15 (áreas C y D), y G16 (área E). G14 y G15 tienen valores de $d_{ij}$ entre
+$-0.36$ y $-0.68$ respecto de G1 a G13, es decir, oscilan en contrafase con ese grupo.
+
+\section{Sistema interconectado LA2030}
+\label{sec:la2030}
+
+\subsection{Descripción del sistema y del caso de estudio}
+\label{subsec:c3_descla2030}
+
+El sistema interconectado LA2030 es un modelo de gran escala de la red de Latinoamérica
+para el horizonte 2030, simulado en PowerFactory 2024. El caso que se usa es el escenario
+SC1 con todos los generadores, que consta de 267 máquinas síncronas. Sus velocidades se
+registran en p.u. con $\Delta t=0.01$~s (100~Hz) entre $t=-5$~s y $t=30$~s, es decir,
+3506 muestras por generador. La simulación completa termina en $t=30$~s y todas las
+muestras son finitas.
+
+\paragraph{Evento y ventana de análisis.} [Pendiente: describir la falla o perturbación
+del escenario SC1, su tiempo de aplicación y liberación, y la ventana $N$ y $L$ que se
+usará en el análisis.]
+
+\subsection{Escenario de baja inercia}
+\label{subsec:c3_baja_inercia}
+
+% C7
+[Pendiente.]
+
+\chapterbibliography

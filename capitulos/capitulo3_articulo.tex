@@ -1,0 +1,90 @@
+% =====================================================================
+% Graficas de los tres casos de estudio del articulo (03-dic-2026).
+% Origen: 4 Avances\Articulo_PatronesDinamicos_SIN190\figuras (copias en figuras\Capitulo3\Articulo).
+% Solo figuras con la informacion del articulo; el texto se desarrollara despues.
+% =====================================================================
+\section{Casos de estudio del artículo de patrones dinámicos}
+\label{sec:c3_articulo}
+
+\newcommand{\figart}[1]{figuras/Capitulo3/Articulo/#1}
+
+\subsection{Caso I: inestabilidad oscilatoria posfalla (16 generadores)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{Fig10_Caso3_SignalsNoise.pdf}}
+\caption{Velocidades de los 16 generadores después de liberar la falla (ventana de \SI{10}{\second}, SNR de \SI{30}{\deci\bel}).}
+\label{fig:c3a_caso1_senales}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{Fig12_Caso3_Circulo_unitario.pdf}}
+\caption{Raíces de $A(z)$ y $B(z)$ y polos estimados por la FBLP--RPM en el plano $z$: (a) predicción hacia adelante,
+(b) hacia atrás y (c) ambas con los polos retenidos.}
+\label{fig:c3a_caso1_polos}
+\end{figure}
+
+\subsection{Caso II: señales transitorias simuladas (16 generadores, falla 52--42)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{Fig03_Caso2_SignalsNoise_v2.pdf}}
+\caption{Desviación de velocidad de los 16 generadores (SNR de \SI{20}{\deci\bel}).}
+\label{fig:c3a_caso2_senales}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{Fig04_Caso2_EspectroFourier_v2.png}}
+\caption{Espectro de Fourier de las desviaciones de velocidad.}
+\label{fig:c3a_caso2_fft}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoII_Modo2.pdf}}\\(a) Modo ínter-área de \SI{0.413}{\hertz}\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoII_Modo3.pdf}}\\(b) Modo ínter-área de \SI{0.645}{\hertz}\end{minipage}\\[4pt]
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoII_Modo4.pdf}}\\(c) Modo local de \SI{1.275}{\hertz}\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoII_Modo5.pdf}}\\(d) Modo local de \SI{1.792}{\hertz}\end{minipage}\\[4pt]
+\includegraphics[width=0.8\textwidth]{\figart{FigMapa_CasoII_LeyendaGrupos.pdf}}
+\caption{Patrones dinámicos estimados (círculo: índice de participación; vector: fase de la forma modal; color: grupo coherente).}
+\label{fig:c3a_caso2_mapas}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{\figart{Fig09_Caso2_CosenosDirectores_v6.pdf}}
+\caption{Matriz de cosenos directores $\mathbf{d}$ calculada con los modos ínter-área y grupos coherentes.}
+\label{fig:c3a_caso2_cosenos}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{G4c_velas_casoA_20fps.pdf}}
+\caption{Error de frecuencia y de amortiguamiento de los modos ínter-área en 50 realizaciones de ruido
+(SNR de \SI{30}{\deci\bel}, \SI{20}{fps}). Cuerpo: rango intercuartílico; raya: mediana; mecha: mínimo a máximo.}
+\label{fig:c3a_caso2_velas}
+\end{figure}
+
+\subsection{Caso III: SIN de 190 nodos con inercia síncrona reducida}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{\figart{FigSIN_Senales_base.pdf}}\\[2pt]
+\includegraphics[width=0.8\textwidth]{\figart{FigSIN_Leyenda_Zonas.pdf}}
+\caption{Desviación de velocidad de las 46 máquinas después de la falla 121--115 (caso base), por zona.}
+\label{fig:c3a_caso3_senales}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoIII_base_ninguna_0.782Hz.pdf}}\\(a) Este--Oeste, base\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoIII_r15_ninguna_0.825Hz.pdf}}\\(b) Este--Oeste, 15\,\%\end{minipage}\\[4pt]
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoIII_base_ninguna_0.435Hz.pdf}}\\(c) Norte--Sur, base\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{\figart{FigMapa_CasoIII_r15_ninguna_0.561Hz.pdf}}\\(d) Norte--Sur, 15\,\%\end{minipage}\\[4pt]
+\includegraphics[width=0.8\textwidth]{\figart{FigMapa_CasoIII_base_ninguna_LeyendaGrupos.pdf}}
+\caption{Patrones dinámicos ínter-área estimados por la FBLP--RPM antes y después de 15\,\% de penetración eólica
+(color: grupo coherente del caso base; con 15\,\% las 46 máquinas forman un solo grupo).}
+\label{fig:c3a_caso3_mapas}
+\end{figure}

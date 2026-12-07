@@ -79,10 +79,6 @@ fasores, crucialmente sincronizadas mediante una marca de tiempo global (GPS), o
 sistema~\cite{Hauer2007} de manera mas eficiente, lo que permite una mejor adquision de los datos para los analsis
 de la dinámica del sistema.
 
-Este trabajo se alinea con los lineamientos de la Secretaría de Ciencia, Humanidades, Tecnología e 
-Innovación (Secihti) bajo el Eje de Cambio Climático y Gestión de Riesgos, buscando fortalecer las 
-capacidades tecnológicas del Estado mexicano en el sector energético, buscando algoritmos que mejoren el monitoreo
-de las dinamicas electromecancias de la red, preveniendo así los riesgos asociados con la inestabilidad oscilatoria.
 
 \section{Antecedentes}
 
@@ -101,7 +97,7 @@ paramétricos y no paramétricos\cite{Thambirajah2010}.
 
 Los métodos paramétricos hacen la identificación sobre modelos matemáticos limitados del sistema, 
 trabajan con los datos para hacer inferencias sobre el sistema que los genera, y asi estimar los parametros 
-del modelo a priori y así determinan valores instantáneos de frecuencia y amortiguamiento, mientras que los métodos 
+del modelo supuesto a priori, de los que se obtienen la frecuencia y el amortiguamiento, mientras que los métodos 
 no paramétricos trabajan con los datos directamente para estimar las caracteristicas de los propios datos, se suelen 
 utilizar técnicas en el dominio de la frecuencia, como la transformada de Fourier, para estimar los modos de o
 scilación, en este contexto, estos metodos no suelen proveer información directa del amortiguamiento \cite{Thambirajah2010}. 
@@ -115,13 +111,12 @@ ajustan el modelo basado en los datos medidos en el dominio del tiempo~\cite{Tha
 
 El primer metodo aplicado a sistemas de potencia fue el método de Prony, surgio como una herramienta matematica
 a finales de XVIII, pero su aplicacion a sistemas de potencia se dio a conocer en 1990 con la publicacion del trabajo 
-del Dr. John Heur y cloaboradores \cite{ieee2012}. Desde entonces, el analisis de prony se convirtio en una de 
+del Dr. John Heur y cloaboradores \cite{hauer1990,ieee2012}. Desde entonces, el analisis de prony se convirtio en una de 
 las herramientas mas utilizadas por los operadores de sistemas de potencia para estimar las frecuecias y 
-amortiguamientos a partir de registros reales. Ejemplo de esto, es la Administración de Energía de 
-Bonneville (BPA) de Estados Unidos,  que usaron el metodo de Prony sobre perturbaciones controladas por el
-operador para obtener modelos lineales de señales que puedan usarse para el diseño de controladores. Tambien se
-se ha usado para analizar eventos reales de gran escala, como el apagon de 1996 en el oeste de Norteamerica, 
-y ha formado parte de sistemas de monitoreo en lugares como Hydro-Quebec, Australia y Nueva Zelanda \cite{ieee2012}.
+amortiguamientos a partir de registros reales. Ejemplo de esto, se ha usado para obtener modelos lineales de señales para el diseño de
+controles \cite[p.~4-17]{ieee2012}, para analizar el colapso del sistema occidental de
+Norteamérica del 10 de agosto de 1996 \cite[p.~1-55]{ieee2012} y, junto con ERA, en el análisis
+post-mortem del sistema de monitoreo de área amplia de Hydro-Québec \cite[p.~4-19]{ieee2012}.
 
 De las tecnicas analizadas se hace una clara distincion entre las tecnicas que aplican
 para una sola señal o mono variables, y las tecnicas que aplican para multiples señales o multivariables, las 
@@ -185,19 +180,19 @@ y Li 2018 declaran el uso de para guias que controlan las conexiónes en islas, 
 y el impacto de los apagones en cascada probocados por las oscilaciones de baja frecuencia \cite{Jiang2017, Li2018}.
 
 En 2020, Li y colaboradores formulan el problema de manera holistica \cite{li2020era} nombrando los modos 
-dominantes, mode shape, factores de participación y grupos coherentes, para describir las caracteristicas
+dominantes, modo shape, factores de participación y grupos coherentes, para describir las caracteristicas
 dinamicas de las osilaciones. Yiang en 2020 lo resuelve y lo conecta con tres desiciones de operacion distintas 
 \cite{jiang2021}. Estos ultimos tres patrones tienen dependencia espacial, por lo que no existen
 para una sola señal, validando desde un punto de vista operacional la tendencia de los algortimos por estimar
 los patrones dinamicos de oscilacion.
 
 Los modos dominantes son los que tienen mayor impacto durante los fenomenos transitorios que experimenta la red, 
-de manera similar a la frecuencia y amortiguamiento estimados de los modos de oscilacion dominante, los mode shapes,
+de manera similar a la frecuencia y amortiguamiento estimados de los modos de oscilacion dominante, los modos shape,
 factores de participación y los grupos coherentes tambien describen de manera significatica propiedades dinamicas
 de las osilaciones electromecanicas del sistema, pueden contribuir a la mitigacion de la oscilacion y la toma de 
 desiciones de operacion. 
 
-Por ejemplo, los mode shape podrian ayudar a los operadores del sistema a planificar las 
+Por ejemplo, los modos shape podrian ayudar a los operadores del sistema a planificar las 
 desconexciones optimas de generadores o lineas de transmision para aumentar la amortiguacion de un modo de
 oscilacion dominate. Los factores de participacion pueden ayudar a aportar informacion de la observabilidad y la
 controlabilidad de cada generador asociado a un modo de osilacion espesifico, y a futuro, escoger la mejor
@@ -209,68 +204,74 @@ La estimacion de estos patrones varia segun la tecnica principal usada para la p
 oscilacion, y algunos autores usa metodos diferentes del principal para estimar los patrones dinamicos, lo cual divide 
 a las familias de algoritmos en grupos, las que estiman los patrones dinamicos de manera directa y los que lo
 hacen de manera indirecta o usan otro metodo diferente del principal para estimar los patrones dinamicos. Con estas 
-observaciones, y usando una base de 32 articulos revisados, se propone una clasificacion de los articulos en funcion de 
-los patrones dinamicos estimados, como se observa en la Fig.~\ref{fig:patrones_dinamicos}. 
+observaciones, y usando una base de 29 articulos multivariables revisados, se propone una clasificacion de los articulos en funcion de 
+los patrones dinamicos estimados, como se observa en la \ref{fig:patrones_dinamicos}.
 
-El enfoque de los patrones dinamicos es una herramienta para enteder en comportamiento espacio temporal
-de la osilacion en el sistema electrico de potencia, como se ve en la Fig.~\ref{fig:patrones_dinamicos}.
-La estimacion de estos patrones varia dependiendo de la tecnica utilizada, por lo que es importante 
-conocer las caracteristicas de cada tecnica para poder elegir la mas adecuada para el analisis de los 
-datos de PMUs.   
-
-\begin{figure}[H]
+\begin{figure}[h!]
     \centering
     \input{diagramas/patrones_dinamicos.tex} 
     \caption{Clasificación de Articulos en funcion de los patrones dinamicos estimados}
     \label{fig:patrones_dinamicos} % El nombre para citarlo
 \end{figure}
 
-\subsection{Familias de algoritmos}
 
-Las dos clasificaciones presentadas responden preguntas distintas sobre el mismo conjunto de 32 trabajos. 
-La Fig. \ref{fig:clasificacion_tecnicas} ordena las técnicas según el objeto algebraico que construyen a partir de la 
-matriz de datos $PxN$, y separa las familias que derivan un modelo dinámico explícito —y con él frecuencia y 
-amortiguamiento— de aquellas que solo recuperan estructura espacial o frecuencia instantánea. La Fig. 
+El enfoque de los patrones dinamicos es una herramienta para enteder en comportamiento espacio temporal
+de la osilacion en el sistema electrico de potencia, como se ve en la \ref{fig:patrones_dinamicos}.
+La estimacion de estos patrones varia dependiendo de la tecnica utilizada, por lo que es importante 
+conocer las caracteristicas de cada tecnica para poder elegir la mas adecuada para el analisis de los 
+datos de PMUs.   
+
+
+\subsection{Familias de algoritmos}
+\begin{figure}[h!]
+    \centering
+    \input{diagramas/diagrama_wams2.tex} 
+    \caption{Clasificación de técnicas multivariables por familia (WAMS)}
+    \label{fig:clasificacion_tecnicas} 
+\end{figure}
+
+Las dos clasificaciones presentadas responden preguntas distintas sobre el mismo conjunto de 29 trabajos. 
+La \ref{fig:clasificacion_tecnicas} ordena las técnicas según el objeto que estiman a partir de la 
+matriz de datos $P\times N$, y separa las familias paramétricas, que estiman un modelo de polos —y con él frecuencia y 
+amortiguamiento—, de las no paramétricas, que descomponen los datos sin ese modelo \cite{Thambirajah2010}. La
 \ref{fig:patrones_dinamicos} ordena los mismos trabajos según el patrón que cada método entrega, distinguiendo entre los
 que lo calculan con una métrica propia del algoritmo y los que lo derivan de otra salida. La primera describe cómo está 
 construido el método; la segunda, qué produce.
 
-\begin{figure}[H]
-    \centering
-    \input{diagramas/diagrama_wams2.tex} 
-    \caption{Clasificación de Técnicas Multivariables (WAMS)}
-    \label{fig:clasificacion_tecnicas} 
-\end{figure}
 
-Del cruce de ambas figuras se obtiene el panorama siguiente. La forma modal es el patrón más extendido: la calculan 
+
+Del cruce de ambas figuras se obtiene el panorama siguiente. El modo shape es el patrón más extendido: lo calculan 
 Trudnowski y Hauer mediante Prony multiseñal \cite{Trudnowski1999}, Susuki y Mezić mediante modos de Koopman 
 \cite{Susuki2014}, Tashman y Venkatasubramanian mediante Fourier multidimensional \cite{Tashman2014} y Esquivel Prado 
 y Jurado mediante funciones ortogonales empíricas particionadas \cite{Esquivel2015}. Los índices de participación 
-aparecen junto a la forma modal en Yang y Rehtanz con SVD compleja \cite{Yang2012}, en Zamora y Paternina con filtros 
+aparecen junto a el modo shape en Yang y Rehtanz con SVD compleja \cite{Yang2012}, en Zamora y Paternina con filtros 
 Taylor-Fourier \cite{Zamora2017} y en Bañuelos y Nuño-Ayón con ajuste espectral \cite{Banuelos2019}. Los grupos 
-coherentes los calculan Arvizu y Mes sina mediante mapas de difusión~\cite{Arvizu2016} y, junto con la forma modal, 
+coherentes los calculan Arvizu y Mes sina mediante mapas de difusión~\cite{Arvizu2016} y, junto con el modo shape, 
 Jiang y Yuan~\cite{Jiang2017} y Li y Cui~\cite{Li2018} mediante descomposiciones wavelet multicanal. Solo tres 
 métodos entregan los tres patrones espaciales con métrica propia: la descomposición dinámica de modos de Barocio y
 Messina~\cite{Barocio2015}, la realización del eigensistema de Li y Jiang \cite{li2020era} y la proyección variable
 optimizada de Jiang y Kou \cite{jiang2021}.
 
-Situados esos tres métodos sobre la Fig. \ref{fig:clasificacion_tecnicas}, se advierte que pertenecen a las familias de 
-realización en espacio de estados y de operadores lineales. La familia de predicción lineal y ajuste 
-exponencial —la que reúne a Prony multiseñal, matrix pencil y Tufts-Kumaresan— no registra ningún metodo que alcance los 
-tres patrones con el mimso la mismo metodo, pese a ser la familia de la que proviene el primer metodo aplicado a sistemas de 
-potencia y la única que combina solución en forma cerrada con ventanas cortas de ringdown. Que otras dos familias sí 
-resuelvan el problema indica que no se obedece a una limitación de la predicción lineal, sino a que 
-sus formulaciones multivariables se han orientado a mejorar la exactitud de la frecuencia y el amortiguamiento y no a 
-recuperar la estructura espacial contenida en el subespacio truncado.
+Situados esos tres métodos sobre la \ref{fig:clasificacion_tecnicas}, se advierte que pertenecen a las familias de
+realización en espacio de estados y del operador de Koopman. La familia de predicción lineal, Prony multiseñal
+y Tufts-Kumaresan (TK), no registra ninguno, pese a ser la de origen del primer método aplicado a
+sistemas de potencia que combina solución en forma cerrada con ventanas cortas de \emph{ringdown}. Que otras dos
+familias sí resuelvan el problema indica que no se trata de una limitación de la predicción lineal, ya que sus
+formulaciones multivariables se han orientado a mejorar la exactitud de la frecuencia y el amortiguamiento.
+Matrix Pencil no pertenece a esta familia: no estima los coeficientes de una recurrencia, sino los eigenvalores
+del par de matrices de Hankel desplazadas \cite{hua1990}, que admiten la misma factorización en matrices de
+observabilidad, de estado y de controlabilidad de la que ERA obtiene sus polos \cite{brunton2022}; por ello se
+agrupa con ERA.
 
-Dentro de la familia de predicción lineal, Tufts-Kumaresan ocupa una posición particular. Prony y matrix pencil ajustan 
-el modelo sin construir un subespacio reducido explícito, mientras que Tufts-Kumaresan incorpora el truncamiento por 
-descomposición en valores singulares sobre la matriz de predicción hacia atrás~\cite{Tufts1982}, paso del que resulta 
-un subespacio de señal de dimensión redusida. Puesto que los mode shape, los índices de participación y los grupos 
-coherentes se calculan precisamente a partir de la estructura de ese subespacio, la maquinaria necesaria ya está 
-presente en el algoritmo; lo que no está es la dimensión espacial, ausente por su formulación mono variable. Su 
-aplicación reciente a sistemas de potencia~\cite{Moghdam2024} conserva esa formulación y se limita a la estimación de 
-modos dominantes.
+Dentro de esa familia, TK ocupa una posición particular: trunca mediante la descomposición en
+valores singulares (SVD) la matriz de predicción lineal hacia atrás, de lo que resulta un
+subespacio de señal de dimensión reducida y una separación geométrica entre polos de señal y
+polos espurios \cite{Tufts1982}. Su aplicación reciente a sistemas de potencia
+\cite{Moghdam2024} conserva la formulación de una sola señal ---por ello no figura en la
+\ref{fig:clasificacion_tecnicas}--- y se limita a los modos
+dominantes. En este trabajo se propone imponer un único vector de predicción a
+todos los canales, los polos estimados son comunes y las amplitudes complejas de cada canal
+contienen la información espacial: lo que falta es la formulación multivariable.
 
 %La definición formal de los cuatro patrones dinámicos, las métricas con que se calculan y las condiciones
 %de dimensión que debe satisfacer la matriz de datos para que sean estimables se desarrollan en el Capítulo 
@@ -284,88 +285,84 @@ modos dominantes.
 
 \section{Justificación}
 
-Las figuras \ref{fig:clasificacion_tecnicas} y \ref{fig:patrones_dinamicos} muestran que la cobertura completa de patrones 
-dinámicos se ha alcanzado únicamente mediante familias cuya solución es iterativa o exige la construcción de un modelo en 
-espacio de estados de orden elevado. El reporte del grupo de trabajo del IEEE señala que un sistema de alarma modal 
-competente incorpora amplitud, amortiguamiento y frecuencia, y que los patrones de interacción son necesarios para asociar 
-el modo con instalaciones concretas\cite[Cap. 4]{ieee2012}. Atender ese cuarto elemento desde una familia de solución en 
-forma cerrada y ventana acotada es, por tanto, un problema abierto con consecuencias operativas directas.
+Según el reporte del grupo de trabajo del IEEE, los parámetros críticos para evaluar un modo
+interárea son, en este orden, su intensidad, amortiguamiento, frecuencia y patrón de
+interacción \cite{ieee2012}. Estos patrones se requieren para asociar el modo con instalaciones
+específicas. La familia de predicción lineal no tiene ningún método que entregue los tres patrones
+espaciales (\ref{fig:patrones_dinamicos} y \ref{fig:clasificacion_tecnicas}). Obtenerlos desde una
+familia de solución en forma cerrada y ventana acotada es un problema con consecuencias operativas
+directas, más aún con la creciente integración de generación renovable y la operación de la red
+cerca de sus límites, que degradan la estabilidad oscilatoria \cite{ieee2012}.
 
-La creciente integración de recursos energéticos renovables y la operación de los sistemas de potencia 
-cerca de sus límites de estabilidad han aumentado la naturaleza no lineal de las oscilaciones. Los 
-métodos actuales de monitoreo enfrentan desafíos críticos que justifican el desarrollo de una nueva 
-metodología capaz de procesar información de manera robusta y global.
-
-En este contexto, la presente investigación se alinea estratégicamente con el Programa Nacional 
-Estratégico (PRONACE) bajo el Eje Estratégico de Cambio Climático y Gestión de Riesgos, contribuyendo 
-directamente al desarrollo de modelos tecnológicos de bajo consumo de energía aplicados a la ciudad. La 
-transición hacia un modelo energético sustentable requiere la ampliación en gran medida de las redes 
-inteligentes (Smart Grids) y la integración de micro-redes y generación renovable. Sin embargo, la 
-intermitencia de estas fuentes limpias introduce dinámicas complejas que amenazan la confiabilidad del 
-suministro. El algoritmo multivariable propuesto actúa como una propuesta tecnológica, pues al 
-garantizar la identificación modal sobre fallas transitorias, permite operar estas redes modernas de manera 
-segura y eficiente.
+El trabajo se alinea con la Secretaría de Ciencia, Humanidades, Tecnología
+e Innovación (SECIHTI) y con el Programa Nacional Estratégico (PRONACE) bajo el Eje de Cambio Climático y
+Gestión de Riesgos: un algoritmo que mejore el monitoreo de la dinámica electromecánica fortalece las
+capacidades tecnológicas del sector energético mexicano y contribuye a prevenir los riesgos asociados con la
+inestabilidad oscilatoria en redes con alta penetración renovable~\cite{PRONACES2026}.
 
 \section{Objetivos}
 
 \subsection{General}
 
-La ausencia de métodos de predicción lineal que aproximen los patrones dinámicos con métrica propia obedece a su 
-formulación monocanal y no a una limitación de la familia. En consecuencia, una extensión multivariable basado en 
-el algoritmo Tufts-Kumaresan \cite{Tufts1982,Moghdam2024}, capaz de aproximar los patrones dinámicos de la oscilación 
-a partir del subespacio de señal., construida sobre una matriz de predicción lineal hacia atrás apilada y truncada 
-mediante descomposición en valores singulares, permite calcular formas modales, índices de participación y grupos 
-coherentes a partir del subespacio de señal, conservando la solución en forma cerrada y la ventana corta de ringdown 
-que caracterizan a la familia.
+Desarrollar y proponer un algoritmo multivariable Tufts-Kumaresan para la estimación de patrones
+dinámicos (modos dominantes, modos shape, índices
+de participación y grupos coherentes) de oscilaciones electromecánicas a partir de mediciones de
+respuesta transitoria.
 
 \subsection{Específicos}
 
-\begin{itemize}
 
-\item Formular matemáticamente la extensión de la matriz de predicción lineal hacia atrás del método 
-Kumaresan-Tufts para soportar entradas de múltiples señales.
-\item Implementar estrategias de truncamiento de valores singulares para discriminar, bajo un criterio 
-formal, entre los modos dominantes del sistema y el ruido de medición.
-\item Validar el desempeño del algoritmo propuesto mediante señales sintéticas y simulaciones de 
-sistemas de potencia de prueba: (i) comparando su precisión y tiempo de ejecución frente a métodos clásicos 
-como Prony Multiseñal, ERA y Matrix Pencil bajo diferentes escenarios de ruido para compara y (ii) exactitud de 
-los patrones frente a metodos multivariable.
-\item Estimar los mode shape, los factores de participación, los grupos coherentes de los modos identificados 
-con metricas propias para caracterizar completamente la dinámica electromecánica del sistema. Graficar y 
-visualizar los modos y patrones dinamcos estimados.
-%\item Proponer un entorno visual para el análisis y monitoreo de los modos electromecánicos. 
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
 
-\end{itemize}
+\item Formular matemáticamente la extensión de la matriz de predicción lineal hacia atrás del método
+Tufts-Kumaresan para soportar entradas de múltiples señales.
+\item Determinar un criterio de truncamiento de la SVD que fije el orden del modelo (subespacio de señal frente
+al ruido de medición) y seleccionar los modos dominantes mediante su energía modal.
+\item Validar el desempeño del algoritmo propuesto mediante señales sintéticas y simulaciones de
+sistemas de potencia de prueba: (i) comparando su exactitud y tiempo de ejecución frente a métodos clásicos
+como Prony Multiseñal, ERA y Matrix Pencil bajo diferentes escenarios de ruido y (ii) comparar
+los patrones frente a métodos multivariables.
+\item Estimar los modos shape, los índices de participación, los grupos coherentes de los modos identificados
+con métricas calculadas por el propio algoritmo para caracterizar completamente la dinámica electromecánica del
+sistema.
+\item Evaluar la mejora de los modos estimados como etapa
+opcional, posterior a la estimación en forma cerrada.
+
+\end{enumerate}
 
 \section{Hipótesis}
 
-Con una extensión multivariable de la tecnica Tufts-Kumaresan (M-TK), mediante una descomposición de 
-valores singulares sobre una matriz de predicción apilada, se espera la identificación unificada y analisis de 
-patrones dinamicos de modos electromecánicos.
+Si las señales registradas tras una perturbación son observaciones de la misma dinámica
+global, imponer un único vector de predicción lineal hacia atrás a todos los canales y truncar
+la SVD de la matriz apilada permite estimar polos comunes con una exactitud comparable a la de
+los métodos multivariables de referencia; las amplitudes complejas asociadas a esos polos
+permiten recuperar modos shape, índices de participación y grupos coherentes.
+
 
 \section{Metodología}
 
-\begin{itemize}
-
-\item Revisión bibliográfica y estado del arte: Análisis de técnicas de identificación modal para 
-sistemas de potencia.
-\item Selección e implementación de algoritmos: Selección de técnicas multivariables representativas 
-(ERA, Prony multivariable, etc.). Implementación computacional de los algoritmos seleccionados
-\item Desarrollo de casos de estudio: Creación de modelos de simulación en software especializado 
-(MATLAB/Simulink, DigSILENT, etc.). Diseño de escenarios con diferentes tipos de perturbaciones y 
-condiciones operativas.
-\item Validación y evaluación: Pruebas de los algoritmos con datos sintéticos y reales. Comparación del 
-desempeño entre métodos multivariables. Análisis de sensibilidad frente a ruido y posiblemente missing 
-data o outliers.
-\item Análisis de resultados: Análisis estadístico de los resultados obtenidos. Elaboración de 
-conclusiones y recomendaciones.
-
-\end{itemize}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
+\item \textbf{Estado del arte:} revisión y clasificación de técnicas de identificación modal
+multivariable por familia y por patrón dinámico (\ref{fig:patrones_dinamicos} y \ref{fig:clasificacion_tecnicas}).
+\item \textbf{Formulación e implementación:} derivación del modelo de señal desde la respuesta
+libre del sistema, construcción de la matriz de Hankel apilada, truncamiento de la SVD,
+cálculo de polos y estimación de amplitudes complejas por mínimos cuadrados (Vandermonde), en
+MATLAB.
+\item \textbf{Banco de señales sintéticas:} modos de frecuencia y amortiguamiento conocidos para
+cuantificar el efecto del ruido, de la separación entre modos, del número de canales y del
+orden del predictor, y para comparar criterios de truncamiento hasta elegir el óptimo.
+\item \textbf{Patrones dinámicos:} selección de modos dominantes y cálculo de modos shape,
+índices de participación y grupos coherentes; refinamiento opcional.
+\item \textbf{Validación:} sistema de 16 generadores y 68 buses; comparación con Prony
+multiseñal, ERA y Matrix Pencil, y de los patrones con el análisis de eigenvalores del modelo linealizado.
+Además, sistema interconectado LA2030 en escenarios de baja inercia y de alta y baja demanda.
+\item \textbf{Análisis de resultados} y redacción de la tesis.
+\end{enumerate}
 
 \section{Cronograma}
 
-A continuación, se presenta la planeación de las actividades a desarrollar durante el periodo 
-2025-2026:  
+La \ref{tab:cronograma} presenta la planeación de actividades del periodo de 24 meses,
+de enero de 2025 a diciembre de 2026.
 
 \input{diagramas/cronograma_completo.tex}
 

@@ -67,10 +67,10 @@
 \node[proc] (roots) [below=of trunc]{Raíces del polinomio\\ $|z|>1 \Rightarrow$ polos $z_k$\\ $\lambda_k=\ln(z_k)/\Delta t$};
 % --- Nodo OptVarPro ELIMINADO ---
 \node[proc] (amp)   [below=of roots]{Amplitudes complejas\\ Vandermonde vía SVD\\ $a_{i,k}$};  % ahora debajo de roots
-\node[dec]  (ener)  [below=of amp]  {Energía modal\\ $E_{s,k}\ge E_0$?\\ (descarte espurios)};
+\node[dec]  (ener)  [below=of amp]  {Energía de Rao\\ $R_k\ge u$?\\ (modos dominantes)};
 
 % ===================== RAMA DE PATRONES (derecha) =====================
-\node[res] (shape) [right=24mm of amp]    {\textbf{Formas modales}\\ $\mathbf{s}_k$ (eigenvector\\ derecho proyectado)};
+\node[res] (shape) [right=24mm of amp]    {\textbf{Modos shape}\\ $\mathbf{s}_k$ (eigenvector\\ derecho proyectado)};
 \node[res] (part)  [above=7mm of shape]   {\textbf{Participación}\\ $\hat p_{ik}=|a_{i,k}|/\!\sum_j|a_{j,k}|$};
 \node[res] (coh)   [below=7mm of shape]   {\textbf{Grupos coherentes}\\ coseno director $r_{ij}$\\ $+$ agrupamiento espectral};
 

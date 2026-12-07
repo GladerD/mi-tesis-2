@@ -1,143 +1,184 @@
-\documentclass[spanish,pagenum=top,chapterstart=even]{thesis}
-
-% pasos importates para copilar: pdflatex - bibtex - pdflatex - pdflatex
-
+%==========================================================================
+% Tesis - formato UDG_thesis.cls (mismo formato que el protocolo aprobado)
+% Respaldo del main anterior (clase thesis.cls): main_01-11-2026.tex
+%==========================================================================
+% pasos importantes para compilar: pdflatex - biber - pdflatex - pdflatex
 %en la terminal:
 %pdflatex main.tex
 %biber main
 %pdflatex main.tex
 %pdflatex main.tex
+%==========================================================================
 
+% Opciones de xcolor antes de la clase (la clase carga xcolor)
+\PassOptionsToPackage{dvipsnames,table}{xcolor}
+\documentclass[letterpaper,12pt,twoside,openright,notitlepage,final]{UDG_thesis}
 
-% Paquetes adicionales
-\usepackage{tikz}
-\usetikzlibrary{positioning,shapes,arrows}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit, backgrounds}
+	%Lenguage format
+		\usepackage[spanish,activeacute,es-tabla]{babel}	%Spanish
+		\usepackage[utf8]{inputenc} 				        %Keyboard character
+		\usepackage[T1]{fontenc}
+	%Letra Times New Roman (texto y matematicas), igual que las graficas IEEE
+		\let\Bbbk\relax		% evita el choque entre amssymb (cargado por la clase) y newtxmath
+		\usepackage{newtxtext}
+		\usepackage{newtxmath}
+	%Document format
+		\usepackage[font=small,labelfont=rm, figurename=\ ]{caption}
+		\usepackage{enumitem}		%Enumerated lists
+		\usepackage{multirow} 		%Tables
+		\usepackage{float}			%Figuras y tablas con [H]
+		\usepackage{colortbl}		%\cellcolor en el cronograma
+		\usepackage{pdflscape}
+		\usepackage{comment}
+		\usepackage{textcomp}
+	%Figure format
+		\usepackage{graphicx}		%Figures
+		\usepackage{tikz,circuitikz}
+		\usetikzlibrary{positioning,shapes,arrows,shapes.geometric,arrows.meta,calc,fit,backgrounds,shadows}
+		\usepackage{svg}
+		\usepackage{import}
+	%Mathematical format
+		\usepackage{mathtools}		%Math symbols
+		\usepackage{siunitx}
+	%Bibliografia (biblatex + biber, una por capitulo)
+		\usepackage{csquotes}
+		\usepackage[backend=biber,style=ieee,sorting=none,refsection=chapter,maxbibnames=6,minbibnames=1,doi=false,url=false,isbn=false,eprint=false]{biblatex}
+		\renewcommand*{\bibfont}{\footnotesize}\setlength{\bibitemsep}{0pt}
+		\AtEveryBibitem{\clearfield{month}\clearfield{note}\clearfield{issn}}
+		\addbibresource{ref.bib}
+		\AtBeginBibliography{\setquotestyle{english}}% titulos entre comillas inglesas “Titulo,” solo en la bibliografia
+		% bibliografia al final de cada capitulo (se llama desde cada capitulo)
+		\newcommand{\chapterbibliography}{\printbibliography[heading=subbibintoc,title={\bibname}]}
+	%Hipervinculos y referencias cruzadas
+		\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+		\usepackage{bookmark}
+		\usepackage{cleveref}
 
-
-\usepackage{cleveref}
-\usepackage{bookmark}
-\usepackage{hyperref}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{textcomp}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{tikz,circuitikz}
-\usepackage{siunitx}
-\usepackage{float}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage{pdflscape}
-\usepackage{multirow}
-\usepackage{multicol}
-\usepackage{enumitem}
-\usepackage{tikz}
-\usepackage{svg}
-\usepackage{import}
 \newcommand{\incsvg}[2]{%
     \def\svgwidth{\columnwidth}
     \graphicspath{{#1}}
     \input{#2.pdf_tex}
 }
 
+% Redefiniciones para \autoref en español
+\addto\extrasspanish{
+  \renewcommand{\sectionautorefname}{sección}
+  \renewcommand{\subsectionautorefname}{subsección}
+  \renewcommand{\chapterautorefname}{capítulo}
+}
 
-\usetikzlibrary{positioning, shadows}
-\usepackage[table]{xcolor} % CRUCIAL para \cellcolor en tablas
+% Configuración para color de corchetes
+% (la clase ya antepone "Fig." y "Tabla" al numero: en el texto se escribe "la \ref{...}")
+\crefformat{equation}{\textcolor{blue}{[#2#1#3]}}
+\crefformat{figure}{\textcolor{red}{[#2#1#3]}}
+\crefformat{table}{\textcolor{teal}{[#2#1#3]}}
+\crefformat{section}{\textcolor{violet}{[#2#1#3]}}
+\crefformat{chapter}{\textcolor{orange}{[#2#1#3]}}
+
+% Colores del cronograma y diagramas
 \definecolor{colorRama5}{RGB}{220, 235, 252}
 \definecolor{colorRama4}{RGB}{228, 252, 220}
 \definecolor{colorRama3}{RGB}{252, 248, 220}
 \definecolor{colorRama2}{RGB}{252, 225, 220}
 \definecolor{colorRama1}{RGB}{235, 220, 252}
 
-% Configuración para color de corchetes
-\crefformat{equation}{\textcolor{blue}{[#2#1#3]}}
-\crefformat{figure}{\textcolor{red}{[#2#1#3]}}
-\crefformat{table}{\textcolor{teal}{[#2#1#3]}}
-\crefformat{section}{\textcolor{violet}{[#2#1#3]}}
-\crefformat{chapter}{\textcolor{orange}{[#2#1#3]}}
-% Puedes ajustar los colores a tu preferencia
+% Mismo titulo de capitulo de la clase, agregando el numero (la clase solo imprime "Capítulo")
+\titleformat{\chapter}[display]
+	{\Huge \filcenter}
+	{\vspace{-3.5cm}\rule{\textwidth}{2pt}\\ \hfill \chaptertitlename\ \thechapter \hfill}
+	{-6pt}{ }
+	[\vspace{-2.2cm}\rule{\textwidth}{1pt}]
 
-\university{  Universidad de Guadalajara,}
-\campus{Centro Universitario de Ciencias Exactas e Ingenierías}{División de Ingenierías}
-\title{Identificación de modos de oscilación electromecánicos mediante una técnica de Tufts-Kumaresan multivariable} %% titulo del trabajo
-\grade{Maestro en Ciencias en Ingeniería Eléctrica} % grado académico
-\author{Ing. Glader David Hernández Reyes} % autor
-\directors{Dr. José de Jesús Nuño Ayon} % asesor
-%\codirector{Dr. Nombre del Codirector}
-\place{Guadalajara, Jalisco}
-\udglogo{University_emblem} % sin extension si es pdf/png
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .5ex minus .2ex}{0.8ex}
+\raggedbottom
 
-\newcommand{\blankpage}{\clearpage\thispagestyle{empty}\addtocounter{page}{-1}\newpage}
+\setlength{\evensidemargin}{0.2cm}
+\setlength{\oddsidemargin}{0.6cm}
 
-\thesisbibfile{ref.bib} % definiendo el archivo .bib para la bibliografía
+% Anexos: se llaman "Anexo" en el titulo, el encabezado y el indice
+\addto\captionsspanish{\renewcommand{\appendixname}{Anexo}}
+% (mismo formato de indice de la clase; en lugar de contar 5 capitulos, cambia a "Anexo" donde empiezan los anexos)
+\titlecontents*{chapter} [0pt]
+	{\vspace{1ex} \rm\rule[0pt]{\textwidth}{1pt}}
+	{\vspace{-2em}\hspace{0.2cm}\bfseries
+	\ifnum\value{startap}>99 \renewcommand{\chaptertitlename}{Anexo}\fi
+	\chaptertitlename\ \thecontentslabel\quad}{}
+	{\bfseries{\hfill\vspace{1ex}\contentspage}}
+\makeatletter
+\newcommand{\iniciaranexos}{%
+	\appendix
+	\immediate\write\@auxout{\string\@writefile{toc}{\string\setcounter{startap}{100}}}%
+}
+\makeatother
 
+% Mes y año de la portada (se actualiza solo)
+\newcommand{\mesanio}{\ifcase\month\or Enero\or Febrero\or Marzo\or Abril\or Mayo\or Junio\or
+	Julio\or Agosto\or Septiembre\or Octubre\or Noviembre\or Diciembre\fi\space\number\year}
+
+	\university{Universidad de Guadalajara}
+	\campus{Centro Universitario de Ciencias Exactas e Ingenierías}{División de Ingenierías}{Maestría en Ciencias en Ingeniería Eléctrica}
+	\title{Estimación de patrones dinámicos de oscilaciones electromecánicas mediante un algoritmo multivariable Tufts-Kumaresan}
+	\grade{Maestro en Ciencias en Ingeniería Eléctrica}
+	\author{Ing. Glader David Hernández Reyes}
+	\directors{Dr. José de Jesús Nuño Ayón}{}{}
+	\date{Guadalajara, Jalisco, \mesanio}
+
+%==========================================================================
 \begin{document}
-% ===== preliminares: romanos =====
-\frontmatter
-
+%==========================================================================
+\graphicspath{{./}{./figuras/}}
 \maketitle
-% pagina extra en blanco
-% \blankpage
 
 \setcounter{page}{9} % ajustar inicio de numeración
-\dedicatoria{A quienes formaron mi caracter y me enseñaron a ser quien soy. }
-%\clearemptydoublepage
-\agradecimientos{A mi madre Antonia, quien me dio vida y me ha cuidado durante mi efímera existencia.
- La persona que me enseñó la importancia de trabajar; que el esfuerzo constante junto con diciplina 
-rinde frutos tarde o temprano. Quien, a pesar de todas la adversidades, siempre encontró la fuerza 
-para salir adelante, quien nunca se detuvo por no saber, a la que buscó y encotró soluciones 
-a los problemas que la vida siempre ha conllevado. Mi razon de ser, mi ejemplo a seguir, mi madre.
 
+\begin{dedication}
+\begin{flushright}\itshape
+A mi madre Antonia, me dio vida y me ha cuidado durante mi corta existencia. Me enseñó la importancia de trabajar, que el esfuerzo constante junto con diciplina deja frutos. A mi razon de ser, mi ejemplo a seguir, mi madre.
 
+A mi madre Rosario, que en paz descanse, me dio su amor y me demostro que uno nunca deja de aprender. Nos dio las posibilidades, de poder hacer eso que ellos nunca pudieron, gracias eternamente.
 
-A mi madre Rosario, que en paz descanse, quien me dio su amor y me demostro que uno nunca deja de aprender.
-Sin saber leer ni escribir, nos brindo un futuro en el cual pudimos desarrollarnos tal como ella nos enseño,
-trabajando y esfornandose.  Quien sin saber donde terminariamos nos dio las posibilidades de estudiar, de poder 
-hacer eso que ellos nunca se les permitio, gracias eternamente por las oportunidades y su eterno amor. 
+Mi tio Felipe, me enseño el respeto de existir, las obligaciones del ser, a ser cuidadoso con las vivencias del mundo y a tener fijas nuestras metas.
 
+Mis hermanos Frida, Dylan, Valeria, sin ser hijos de mi madre, con ellos compartí hogar, educacion y amor.
 
-Mi tio Felipe, mi figura paterna, quien por muchos años, represento lo que se me nego, 
-un padre. Quien me enseño el respeto de existir, a ser responsable con las obligaciones del ser, a ser 
-cuidadoso con las vivencias del mundo, a tener siempre claro nuestras metas y saber donde queremos llegar, 
-ese rigor que con cariño me formó durante mi creciemiento. 
+A mi hermanita Margarita,  duerme tranquila y vive a traves de mis pensamientos, gracias por acompañarme.
+\end{flushright}
+\end{dedication}
 
-Mis hermanos Frida Ximena, Dylan Anthony, Valeria del Rosario, quienes sin ser hijos de mi madre, con 
-ellos compartí hogar, educacion y momentos de vida. A quienes dirijo mi forma de ser. A quienes me motivan 
-a no dejar de aprender y seguir creciendo en todos los aspectos del vivir.  
-}
+\begin{acknowledge}
+A la posteridad
+\end{acknowledge}
 
+% Indice general primero; la numeracion arabiga empieza en el Cap. 1
 \begingroup
-\let\cleardoublepage\clearpage
-
-\cleardoublepage
-\phantomsection
-\addcontentsline{toc}{chapter}{\contentsname}
+\renewcommand{\pagenumbering}[1]{}
+\begin{contentlist}
 \tableofcontents
-
-\phantomsection
-\addcontentsline{toc}{chapter}{\listfigurename}
-\listoffigures
-
-\phantomsection
-\addcontentsline{toc}{chapter}{\listtablename}
-\listoftables
-\clearpage
-\thispagestyle{empty}
-\ifodd\value{page}\null\newpage\fi
-
+\end{contentlist}
 \endgroup
 
-\clearemptydoublepage
+\begin{figurelist}
+\listoffigures
+\end{figurelist}
 
-\mainmatter
+\begin{tablelist}
+\listoftables
+\end{tablelist}
 
+\cleardoublepage
+\pagenumbering{arabic}
+%==========================================================================
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2/capitulo2}
 \include{capitulos/capitulo3}
 
-% pagina en balnco al final del documento
-\clearpage
-\thispagestyle{empty}
-\null
-\newpage
+%==========================================================================
+% Anexos (sugerencia del asesor: lo que sale de la estructura del protocolo)
+\iniciaranexos
+\include{capitulos/anexos/anexoA}
+\include{capitulos/anexos/anexoB}
+%==========================================================================
 
 \end{document}
+%==========================================================================

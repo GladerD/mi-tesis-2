@@ -1,0 +1,54 @@
+\chapter{Gauss--Newton y Levenberg--Marquardt}
+\label{anx:gnlm}
+
+Este anexo desarrolla la optimización no lineal de la proyección variable (Sección~\ref{subsec:varpro_formulacion}): el paso de Gauss--Newton, el amortiguamiento de Levenberg--Marquardt y el jacobiano de Golub--Pereyra.
+
+\paragraph{Gauss--Newton y Levenberg--Marquardt.} Con el residuo
+$\mathbf{R}(\boldsymbol{\lambda})=\mathbf{P}^{\perp}_{\boldsymbol{\Psi}}\mathbf{X}$
+vectorizado, $\mathbf{r}=\operatorname{vec}(\mathbf{R})$, y su jacobiano
+$\mathbf{J}=\partial\mathbf{r}/\partial\boldsymbol{\theta}$ respecto de
+$\boldsymbol{\theta}=[\operatorname{Re}\boldsymbol{\lambda};\operatorname{Im}\boldsymbol{\lambda}]$,
+cada iteración resuelve
+\begin{equation}
+    \bigl(\operatorname{Re}(\mathbf{J}^{H}\mathbf{J})+\mu\,\mathbf{I}\bigr)\,\Delta\boldsymbol{\theta}
+    =-\operatorname{Re}\bigl(\mathbf{J}^{H}\mathbf{r}\bigr),
+    \qquad
+    \boldsymbol{\theta}\leftarrow\boldsymbol{\theta}+\Delta\boldsymbol{\theta},
+    \label{eq:lm}
+\end{equation}
+con $\mu=0$ en Gauss--Newton \cite[Ec.~(8.62), p.~260]{kay1993} y $\mu>0$ en
+Levenberg--Marquardt, que agrega una matriz definida positiva para combatir el mal
+condicionamiento \cite[p.~R4]{golubpereyra2003}: $\mu$ crece hasta que el paso reduce el
+residuo y decrece cuando es posible, para acercarse al paso de Gauss--Newton
+\cite[p.~383]{askham2018}. Como $\boldsymbol{\theta}$ es real y $\mathbf{r}$ complejo,
+las ecuaciones normales del paso toman la parte real de $\mathbf{J}^{H}\mathbf{J}$ y de
+$\mathbf{J}^{H}\mathbf{r}$ \textbf{[esta tesis]}. La derivada del proyector da el
+jacobiano de Golub--Pereyra \cite[Lema~4.1]{golubpereyra1973},
+\cite[p.~R5]{golubpereyra2003}, \cite[p.~383]{askham2018}:
+\begin{equation}
+    \frac{\partial\mathbf{R}}{\partial\theta_j}
+    = -\Bigl[
+        \mathbf{P}^{\perp}_{\boldsymbol{\Psi}}\,
+        \frac{\partial\boldsymbol{\Psi}}{\partial\theta_j}\,\boldsymbol{\Psi}^{+}
+        + \bigl(\mathbf{P}^{\perp}_{\boldsymbol{\Psi}}\,
+        \frac{\partial\boldsymbol{\Psi}}{\partial\theta_j}\,\boldsymbol{\Psi}^{+}\bigr)^{H}
+      \Bigr]\mathbf{X},
+    \label{eq:jacobiano_varpro}
+\end{equation}
+donde, como $\boldsymbol{\Psi}$ contiene las columnas de $\lambda_k$ y de
+$\lambda_k^{*}$, la derivada respecto de $\operatorname{Re}\lambda_k$ sólo tiene distintas
+de cero esas dos columnas, de elementos $n\Delta t\,e^{\lambda_k n\Delta t}$ y
+$n\Delta t\,e^{\lambda_k^{*} n\Delta t}$, y la derivada respecto de
+$\operatorname{Im}\lambda_k$, de elementos $j\,n\Delta t\,e^{\lambda_k n\Delta t}$ y
+$-j\,n\Delta t\,e^{\lambda_k^{*} n\Delta t}$. La aproximación de Kaufman conserva sólo el
+primer término; ahorra hasta 25~\% del costo por iteración \cite[p.~R5]{golubpereyra2003}
+sin alterar la robustez ni el número de iteraciones \cite[p.~R7]{golubpereyra2003}. El
+residuo depende de $\boldsymbol{\lambda}$ y de $\boldsymbol{\lambda}^{*}$, de modo que no es
+holomorfo en $\boldsymbol{\lambda}$; por eso se optimiza sobre las partes real e
+imaginaria \textbf{[esta tesis]}, mientras que Askham y Kutz plantean el paso sobre
+$\boldsymbol{\lambda}\in\mathbb{C}^{k}$ \cite[Ec.~(5), p.~383]{askham2018}. Las restricciones de caja sobre $\boldsymbol{\theta}$ se imponen
+proyectando cada paso al intervalo permitido; Borden y Lesieutre señalan que acotar
+amortiguamiento y frecuencia permite dirigir la solución a los modos de interés
+\cite[p.~2619]{borden2014}.
+
+\chapterbibliography

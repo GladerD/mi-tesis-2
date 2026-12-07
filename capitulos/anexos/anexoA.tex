@@ -1,0 +1,91 @@
+\chapter{Predicción adelante--atrás}
+\label{anx:fb}
+
+Este anexo desarrolla la predicción hacia adelante y hacia atrás con emparejamiento recíproco de raíces (FBLP--RPM) que usa Multi-TK (Sección~\ref{subsec:fb}): las recurrencias de orden $L$, los polinomios asociados, la propiedad geométrica de sus raíces y la regla de emparejamiento.
+
+La regla \eqref{eq:regla_clasica} pierde los modos crecientes, que son justamente los que el monitoreo debe detectar. Con los
+mismos datos puede plantearse también la predicción hacia adelante. Las dos
+direcciones contienen la misma información sobre los polos, pero la organizan de
+manera distinta.
+
+Para la señal \eqref{eq:discrete} sin ruido, cada
+canal satisface las recurrencias de orden $L$
+\begin{align}
+    \text{adelante:}\quad & x_i[n+L] + \sum_{l=1}^{L} a(l)\,x_i[n+L-l] = 0,
+    \label{eq:pred_adelante}\\
+    \text{atrás:}\quad & x_i[n] + \sum_{l=1}^{L} b(l)\,x_i[n+l] = 0,
+    \qquad n=0,\ldots,N-L-1 ,
+    \label{eq:pred_atras}
+\end{align}
+que se apilan para los $P$ canales igual que en \eqref{eq:multi_system}. Ambas
+usan la misma matriz de Hankel por bloques de orden $L+1$, con regresores y
+objetivo intercambiados; la matriz hacia adelante es $\mathbf{A}_{\text{multi}}$ con
+las columnas en orden inverso, de modo que una sola SVD resuelve las dos. Sus
+polinomios son
+\begin{equation}
+    A(z)=z^{L}+\sum_{l=1}^{L}a(l)\,z^{L-l},
+    \qquad
+    \tilde B(z)=1+\sum_{l=1}^{L}b(l)\,z^{l},
+    \label{eq:polinomios_fb}
+\end{equation}
+donde $\tilde B(z)$ es \eqref{eq:charpoly} con los coeficientes en orden inverso;
+sus raíces son las de $B(z)$ reflejadas, $z=1/\rho^{*}$. La propiedad que sustenta
+lo que sigue es geométrica \cite[pp.~288--289]{Marple}: las raíces de la señal 
+están en $z_k$ tanto en $A(z)$ como en $\tilde B(z)$, sea el modo amortiguado 
+o creciente. Las $L-M$ raíces extrañas de la solución de norma
+mínima quedan dentro del círculo en $A(z)$ \cite{kumaresan1983}, distribuidas de 
+forma aproximadamente uniforme en ángulo \cite[p.~427]{kay1988}, y fuera de él en 
+$\tilde B(z)$ \cite[Props.~1--4, pp.~17--22]{zhao2017tesis}. La \ref{fig:fb_esquema} 
+ilustra la propiedad: las raíces hacia adelante y las reflejadas hacia atrás sólo 
+coinciden en los polos de la señal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figuras/Capitulo2/fig_fb_esquema.pdf}
+    \caption{Predicción adelante--atrás. 
+    (a) Ventanas de la predicción hacia adelante y hacia atrás. 
+    (b) Raíces de $A(z)$ y de $\tilde B(z)$ en el plano $z$ 
+    (c) Las mismas raíces en el plano $s$ (en Hz).}
+    \label{fig:fb_esquema}
+\end{figure}
+
+Para combinar las dos direcciones, en~\cite{porat1986,delsuc1987,follum2022} se resuelven
+por separado y se aceptan los polos que coinciden, lo que requiere una tolerancia. En~\cite{zhao2017fbep,zhao2019fbep}
+se propone el método de Prony extendido adelante--atrás (FBEP), que selecciona por lado del
+círculo unitario: acepta los polos de $A(z)$ fuera del círculo y de $\tilde B(z)$ dentro, probado solo
+sobre señales sin ruido; los modos sobre el círculo pueden caer en ninguno o en ambos polinomios. Aquí
+se usa la predicción adelante--atrás con emparejamiento recíproco de raíces (FBLP--RPM): a cada raíz
+$\rho_k$ de $B(z)$ se le asocia el polo $z^{b}_k=1/\rho_k^{*}$, y las raíces $z^{f}_j$ de $A(z)$ y
+$z^{b}_k$, expresadas en el plano $s$, $s=\ln z/\Delta t$, forman \emph{pareja} si son vecinas mutuas
+más cercanas y
+\begin{equation}
+    \frac{\bigl|s^{f}_j-s^{b}_k\bigr|}{2\pi}<\frac{1}{T},
+    \qquad T=N\Delta t ,
+    \label{eq:pareja_fb}
+\end{equation}
+donde $1/T$ es la resolución en frecuencia \cite[p.~45]{Marple}. Las parejas se clasifican por la
+posición de sus raíces: \emph{creciente} si $|z^{f}_j|>1$ y $|z^{b}_k|>1$, y \emph{sin amortiguamiento}
+si las dos raíces quedan a menos de la resolución del círculo,
+$|\operatorname{Re}(s^{f}_j)|<1/T$ y $|\operatorname{Re}(s^{b}_k)|<1/T$, sin importar el lado. Se aceptan
+\begin{equation}
+    \mathcal{Z}=\bigl\{z^{b}_k:\ |\rho_k|>1\bigr\}
+    \;\cup\;
+    \bigl\{z^{b}_k:\ (z^{f}_j,z^{b}_k)\ \text{cumple \eqref{eq:pareja_fb} y es creciente o sin amortiguamiento}\bigr\}.
+    \label{eq:regla_hibrida}
+\end{equation}
+Los modos decrecientes se toman con la regla clásica \eqref{eq:regla_clasica}, sin emparejar, de modo
+que no dependen de la tolerancia; los crecientes y los no amortiguados se toman de las parejas, que no
+dependen del lado del círculo en que caiga cada raíz. En todos los casos el polo devuelto es el del
+miembro hacia atrás, $z^{b}_k$, de modo que para un modo decreciente coincide con el del TK clásico. La
+media geométrica de la pareja \cite[Sec.~2.4, Ec.~(15)]{dawson2016},\cite{lortie2026},
+\begin{equation}
+    \tilde z_k=\bigl(z^{f}_k\,z^{b}_k\bigr)^{1/2}
+    \quad\Longleftrightarrow\quad
+    \tilde\lambda_k=\tfrac12\bigl(\lambda^{f}_k+\lambda^{b}_k\bigr),
+    \label{eq:media_geom}
+\end{equation}
+cancela el sesgo solo en la regresión de un paso, no en la predicción de orden $L\gg M$, y por eso no se
+usa. Sin ruido, \eqref{eq:regla_hibrida}, la pareja y la regla FBEP coinciden; con ruido no hay garantía
+para ninguna, y cuál separa mejor los polos se prueba en la Sección~\ref{sec:banco}.
+
+\chapterbibliography
