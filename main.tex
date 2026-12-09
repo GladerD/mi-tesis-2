@@ -1,16 +1,14 @@
 %==========================================================================
-% Tesis - formato UDG_thesis.cls (mismo formato que el protocolo aprobado)
+% Tesis - formato UDG_thesis.cls 
 % Respaldo del main anterior (clase thesis.cls): main_01-11-2026.tex
 %==========================================================================
-% pasos importantes para compilar: pdflatex - biber - pdflatex - pdflatex
-%en la terminal:
-%pdflatex main.tex
-%biber main
-%pdflatex main.tex
-%pdflatex main.tex
+% COMPILAR SOLO CON LA RECETA DE VS CODE (LaTeX Workshop, boton de compilar con un .tex activo):
+%   pdflatex -> biber -> pdflatex x2, definida en .vscode/settings.json. El PDF queda en build/main.pdf
+% No ejecutar "pdflatex main.tex" en la raiz: deja main.aux, main.toc, etc. fuera de build/ y MiKTeX lee
+% esos archivos viejos en lugar de los de build/ (error "Missing number" en main.aux). Si aparecen, borrarlos.
 %==========================================================================
 
-% Opciones de xcolor antes de la clase (la clase carga xcolor)
+
 \PassOptionsToPackage{dvipsnames,table}{xcolor}
 \documentclass[letterpaper,12pt,twoside,openright,notitlepage,final]{UDG_thesis}
 
@@ -37,6 +35,7 @@
 		\usetikzlibrary{positioning,shapes,arrows,shapes.geometric,arrows.meta,calc,fit,backgrounds,shadows}
 		\usepackage{svg}
 		\usepackage{import}
+		\usepackage{subcaption}
 	%Mathematical format
 		\usepackage{mathtools}		%Math symbols
 		\usepackage{siunitx}
@@ -134,15 +133,15 @@
 
 \begin{dedication}
 \begin{flushright}\itshape
-A mi madre Antonia, me dio vida y me ha cuidado durante mi corta existencia. Me enseñó la importancia de trabajar, que el esfuerzo constante junto con diciplina deja frutos. A mi razon de ser, mi ejemplo a seguir, mi madre.
+A mi madre Antonia, me dio vida y me ha cuidado durante mi corta existencia. Me enseñó la importancia de trabajar, que el esfuerzo constante junto con disciplina deja frutos. A mi razón de ser, mi ejemplo a seguir, mi madre.
 
-A mi madre Rosario, que en paz descanse, me dio su amor y me demostro que uno nunca deja de aprender. Nos dio las posibilidades, de poder hacer eso que ellos nunca pudieron, gracias eternamente.
+A mi madre Rosario, que en paz descanse, me dio su amor y me demostró que uno nunca deja de aprender. Nos dio las posibilidades, de poder hacer eso que ellos nunca pudieron, gracias eternamente.
 
-Mi tio Felipe, me enseño el respeto de existir, las obligaciones del ser, a ser cuidadoso con las vivencias del mundo y a tener fijas nuestras metas.
+Mi tío Felipe, me enseño el respeto de existir, las obligaciones del ser, a ser cuidadoso con las vivencias del mundo y a tener fijas nuestras metas.
 
-Mis hermanos Frida, Dylan, Valeria, sin ser hijos de mi madre, con ellos compartí hogar, educacion y amor.
+Mis hermanos Frida, Dylan, Valeria, sin ser hijos de mi madre, con ellos compartí hogar, educación y amor.
 
-A mi hermanita Margarita,  duerme tranquila y vive a traves de mis pensamientos, gracias por acompañarme.
+A mi hermanita Margarita,  duerme tranquila y vive a través de mis pensamientos, gracias por acompañarme.
 \end{flushright}
 \end{dedication}
 
@@ -172,6 +171,7 @@ A la posteridad
 \include{capitulos/capitulo1}
 \include{capitulos/capitulo2/capitulo2}
 \include{capitulos/capitulo3}
+\include{capitulos/capitulo4}
 
 %==========================================================================
 % Anexos (sugerencia del asesor: lo que sale de la estructura del protocolo)

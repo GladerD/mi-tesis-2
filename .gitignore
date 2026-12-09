@@ -29,7 +29,7 @@
 *.xdv
 
 # Compiled output PDFs (regenerable) — excluir main.pdf del root
-Tesis/main.pdf
+/main.pdf
 
 # Build directories
 build/

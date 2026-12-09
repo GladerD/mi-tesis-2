@@ -1,7 +1,9 @@
 %% ============================================================
 %% diagrama_metodo_multitk.tex
-%% Metodo propuesto: Multi-TK, regla hibrida, seleccion, amplitudes, energia de Rao y patrones.
+%% Metodo propuesto: Multi-TK, regla FBEP, seleccion, amplitudes, energia de Rao y patrones.
 %% Corregido contra el Cap. 2 y los Anexos A y B (v1, 09-11-2026).
+%% [08-12-2026] Regla hibrida -> regla FBEP (Zhao y Loparo 2019, p. 45; Anexo A, Ec. regla_fbep);
+%%              sin zeta_max en [C] ni en la admisibilidad; agrupacion solo por resolucion, |f_k-f_l| < 1/T.
 %% Etiquetas: [C] control, [M] medido, [I] intermedio, [E] estimado, [D] derivado.
 %%
 %% USO en la tesis (preambulo: tikz con positioning, arrows.meta, calc, fit, backgrounds):
@@ -28,7 +30,7 @@
 ]
 
 % ---- control, medido, Hankel, SVD ----
-\node[C] (C)   at (0, 0)    {[C] $L=\lfloor N/3\rfloor$,\; $r=2\bar K$,\; banda $[f_{\min},f_{\max}]$,\; $\zeta_{\max}$,\; $u$};
+\node[C] (C)   at (0, 0)    {[C] $L=\lfloor N/3\rfloor$,\; $r=2\bar K$,\; banda $[f_{\min},f_{\max}]$,\; $u$};
 \node[M] (X)   at (0,-0.9)  {[M] $\mathbf X=[\mathbf x_1\cdots\mathbf x_P]\in\mathbb R^{N\times P}$,\; $\Delta t$,\; $T=N\Delta t$};
 \node[I] (H)   at (0,-1.9)  {[I] Hankel apilada: $\mathbf A_{\text{multi}}\in\mathbb R^{P(N-L)\times L}$,\;
                               $\mathbf h,\ \mathbf h^{(f)}\in\mathbb R^{P(N-L)}$};
@@ -44,45 +46,42 @@
 \node[I] (Az)  at ( 2.7,-5.85) {[I] $\hat A(z)=z^{L}+\hat a(1)z^{L-1}+\cdots+\hat a(L)$};
 \node[E] (zf)  at ( 2.7,-6.7)  {[E] $\hat z^{f}_j=\mathrm{roots}\,\hat A(z)$};
 
-% ---- regla hibrida ----
-\node[Q] (test) at (-2.7,-7.65) {$|\hat\rho_j|>1$\,?};
-\node[E, minimum width=3.4cm] (dec)  at (-4.0,-8.85)
-     {[E] decreciente (regla clásica)\\ $\hat z_j=1/\hat\rho_j^{*}$};
-\node[I, minimum width=3.4cm] (cand) at (-0.4,-8.85)
-     {[I] candidato creciente\\ $\hat z^{b}_j=1/\hat\rho_j^{*}$,\; $|\hat z^{b}_j|\ge1$};
-\node[E] (pair) at (2.3,-10.10)
-     {[E] pareja $(\hat z^{f},\hat z^{b})$, $s=\ln z/(2\pi\Delta t)$ [Hz]\\
-      $|\mathrm{Re}(s^{f}-s^{b})|<1/T$,\; $|\mathrm{Im}(s^{f}-s^{b})|<1/T$\\
-      se toma el miembro hacia atrás $\hat z^{b}$};
-\node[E] (Z) at (0,-11.50)
-     {[E] polos iniciales $\mathcal Z=\{1/\hat\rho^{*}:|\hat\rho|>1\}\cup\{\hat z^{b}\ \text{emparejados}\}$};
+% ---- regla FBEP ----
+\node[Q] (testb) at (-2.7,-7.75) {$|\hat\rho_j|>1$\,?};
+\node[Q] (testf) at ( 2.7,-7.75) {$|\hat z^{f}_j|>1$\,?};
+\node[E] (dec)   at (-2.7,-8.85) {[E] decreciente (regla clásica)\\ $\hat z_j=1/\hat\rho_j^{*}$};
+\node[E] (cre)   at ( 2.7,-8.85) {[E] creciente\\ $\hat z_j=\hat z^{f}_j$};
+\node[E] (Z) at (0,-10.05)
+     {[E] polos iniciales $\mathcal Z=\{1/\hat\rho^{*}:|\hat\rho|>1\}\cup\{\hat z^{f}:|\hat z^{f}|>1\}$};
+\node[lbl, align=right, anchor=east] (exb) at ([xshift=-1.5mm]testb.west) {no: raíz\\ extraña};
+\node[lbl, align=left, anchor=west] (exf) at ([xshift=1.5mm]testf.east) {no: raíz\\ extraña};
 
 \begin{scope}[on background layer]
-  \node[grp, fit=(test)(dec)(cand)(pair)(Z)] (gH) {};
+  \node[grp, fit=(testb)(testf)(dec)(cre)(Z)(exb)(exf)] (gH) {};
 \end{scope}
-\node[grplbl] at (gH.north west) {Regla híbrida (Anexo A)};
+\node[grplbl] at (gH.north west) {Regla FBEP (Anexo A)};
 
 % ---- seleccion ----
-\node[E] (adm) at (0,-12.80)
+\node[E] (adm) at (0,-11.30)
      {[E] admisibilidad: par conjugado ($\mathrm{Im}\,\lambda>0$),\;
-      $f_{\min}\le f_k\le f_{\max}$,\; $\zeta_k\le\zeta_{\max}$};
-\node[E] (agr) at (0,-13.75)
-     {[E] agrupación: $|f_k-f_l|<\max\!\bigl(1/T,\,(|\sigma_k|+|\sigma_l|)/2\pi\bigr)$\\
+      $f_{\min}\le f_k\le f_{\max}$};
+\node[E] (agr) at (0,-12.25)
+     {[E] agrupación por resolución: $|f_k-f_l|<1/T$\\
       un representante por grupo (mínimos cuadrados) $\Rightarrow$ $K$ pares};
 
 % ---- amplitudes y dominancia ----
-\node[I] (Psi) at (0,-14.90) {[I] Vandermonde: $\boldsymbol\Psi(\hat{\mathbf z})\in\mathbb C^{N\times M}$,\; $M=2K$};
-\node[E] (B)   at (0,-15.80) {[E] amplitudes: $\hat{\mathbf B}=\boldsymbol\Psi^{+}\mathbf X\in\mathbb C^{M\times P}$};
-\node[E] (Rao) at (0,-16.85)
+\node[I] (Psi) at (0,-13.40) {[I] Vandermonde: $\boldsymbol\Psi(\hat{\mathbf z})\in\mathbb C^{N\times M}$,\; $M=2K$};
+\node[E] (B)   at (0,-14.30) {[E] amplitudes: $\hat{\mathbf B}=\boldsymbol\Psi^{+}\mathbf X\in\mathbb C^{M\times P}$};
+\node[E] (Rao) at (0,-15.35)
      {[E] energía de Rao: $E_{k,i}=\sum_n x_{k,i}^2[n]$,\;
       $R_k=\max_i E_{k,i}/\max_{k'}E_{k',i}$\\
       dominante si $R_k\ge u$; críticos ($\sigma_k\ge0$) se conservan};
 
 % ---- derivados ----
-\node[D, minimum width=2.3cm] (fz)  at (-3.9,-18.25) {[D] $\hat f_k,\ \hat\zeta_k$};
-\node[D, minimum width=2.3cm] (phi) at (-1.3,-18.25) {[D] modo shape\\ $\hat{\boldsymbol\varphi}_k$};
-\node[D, minimum width=2.25cm] (d)   at (1.2,-18.25) {[D] cosenos $\hat d_{ij}$\\ grupos coherentes};
-\node[D, minimum width=2.25cm] (p)   at (3.6,-18.25) {[D] participación\\ $\hat p_{i,k}$};
+\node[D, minimum width=2.3cm] (fz)  at (-3.9,-16.75) {[D] $\hat f_k,\ \hat\zeta_k$};
+\node[D, minimum width=2.3cm] (phi) at (-1.3,-16.75) {[D] modo shape\\ $\hat{\boldsymbol\varphi}_k$};
+\node[D, minimum width=2.25cm] (d)   at (1.2,-16.75) {[D] cosenos $\hat d_{ij}$\\ grupos coherentes};
+\node[D, minimum width=2.25cm] (p)   at (3.6,-16.75) {[D] participación\\ $\hat p_{i,k}$};
 
 % ---- flechas ----
 \draw[arr] (C) -- (X);
@@ -92,16 +91,15 @@
 \draw[arr] (SVD.south) -- ++(0,-1.5mm) -| (c.north);
 \draw[arr] (b) -- (Bz);
 \draw[arr] (Bz) -- (rho);
-\draw[arr] (rho) -- (test);
+\draw[arr] (rho) -- (testb);
 \draw[arr] (c) -- (a);
 \draw[arr] (a) -- (Az);
 \draw[arr] (Az) -- (zf);
-\draw[arr] (test.south) -- ++(0,-2.5mm) -| node[lbl, pos=0.25, above]{sí} (dec.north);
-\draw[arr] (test.south) -- ++(0,-2.5mm) -| node[lbl, pos=0.25, above]{no} (cand.north);
-\draw[arr] (cand.south) |- (pair.west);
-\draw[arr] (zf.south) -- ++(0,-0.7) -| ([xshift=10mm]pair.north);
-\draw[arr] (dec.south) |- (Z.west);
-\draw[arr] (pair.south) -- (pair.south |- Z.north);
+\draw[arr] (zf) -- (testf);
+\draw[arr] (testb) -- node[lbl, right]{sí} (dec);
+\draw[arr] (testf) -- node[lbl, right]{sí} (cre);
+\draw[arr] (dec.south) -- (dec.south |- Z.north);
+\draw[arr] (cre.south) -- (cre.south |- Z.north);
 \draw[arr] (Z) -- (adm);
 \draw[arr] (adm) -- (agr);
 \draw[arr] (agr) -- (Psi);
@@ -116,7 +114,7 @@
 \draw[arr, dashed] (C.east) -- (5.7,0) |- (SVD.east);
 
 % ---- leyenda ----
-\node[font=\tiny, align=center] at (0,-19.20)
-  {[C] parametro \quad [M] medido \quad [I] intermedio \quad [E] estimado \quad [D] derivado};
+\node[font=\tiny, align=center] at (0,-17.70)
+  {[C] parámetro \quad [M] medido \quad [I] intermedio \quad [E] estimado \quad [D] derivado};
 
 \end{tikzpicture}

@@ -10,17 +10,21 @@ $\mathbf{J}=\partial\mathbf{r}/\partial\boldsymbol{\theta}$ respecto de
 $\boldsymbol{\theta}=[\operatorname{Re}\boldsymbol{\lambda};\operatorname{Im}\boldsymbol{\lambda}]$,
 cada iteración resuelve
 \begin{equation}
-    \bigl(\operatorname{Re}(\mathbf{J}^{H}\mathbf{J})+\mu\,\mathbf{I}\bigr)\,\Delta\boldsymbol{\theta}
+    \bigl(\mathbf{G}+\mu\,\operatorname{diag}(\mathbf{G})\bigr)\,\Delta\boldsymbol{\theta}
     =-\operatorname{Re}\bigl(\mathbf{J}^{H}\mathbf{r}\bigr),
     \qquad
+    \mathbf{G}=\operatorname{Re}(\mathbf{J}^{H}\mathbf{J}),\qquad
     \boldsymbol{\theta}\leftarrow\boldsymbol{\theta}+\Delta\boldsymbol{\theta},
     \label{eq:lm}
 \end{equation}
 con $\mu=0$ en Gauss--Newton \cite[Ec.~(8.62), p.~260]{kay1993} y $\mu>0$ en
 Levenberg--Marquardt, que agrega una matriz definida positiva para combatir el mal
-condicionamiento \cite[p.~R4]{golubpereyra2003}: $\mu$ crece hasta que el paso reduce el
+condicionamiento \cite[p.~R4]{golubpereyra2003}; aquí esa matriz es la diagonal de $\mathbf{G}$,
+que hace el paso invariante a la escala de cada parámetro. $\mu$ crece hasta que el paso reduce el
 residuo y decrece cuando es posible, para acercarse al paso de Gauss--Newton
-\cite[p.~383]{askham2018}. Como $\boldsymbol{\theta}$ es real y $\mathbf{r}$ complejo,
+\cite[p.~383]{askham2018}. En la implementación, $\mu$ inicia en $10^{-3}$, se multiplica por 4
+cuando un paso no reduce el residuo y se divide entre 3 cuando lo reduce; el proceso termina tras
+400 iteraciones o cuando el paso o la reducción relativa del costo son despreciables. Como $\boldsymbol{\theta}$ es real y $\mathbf{r}$ complejo,
 las ecuaciones normales del paso toman la parte real de $\mathbf{J}^{H}\mathbf{J}$ y de
 $\mathbf{J}^{H}\mathbf{r}$ \textbf{[esta tesis]}. La derivada del proyector da el
 jacobiano de Golub--Pereyra \cite[Lema~4.1]{golubpereyra1973},
@@ -46,9 +50,49 @@ sin alterar la robustez ni el número de iteraciones \cite[p.~R7]{golubpereyra20
 residuo depende de $\boldsymbol{\lambda}$ y de $\boldsymbol{\lambda}^{*}$, de modo que no es
 holomorfo en $\boldsymbol{\lambda}$; por eso se optimiza sobre las partes real e
 imaginaria \textbf{[esta tesis]}, mientras que Askham y Kutz plantean el paso sobre
-$\boldsymbol{\lambda}\in\mathbb{C}^{k}$ \cite[Ec.~(5), p.~383]{askham2018}. Las restricciones de caja sobre $\boldsymbol{\theta}$ se imponen
-proyectando cada paso al intervalo permitido; Borden y Lesieutre señalan que acotar
+$\boldsymbol{\lambda}\in\mathbb{C}^{k}$ \cite[Ec.~(5), p.~383]{askham2018}. No se imponen
+restricciones sobre $\boldsymbol{\theta}$; Borden y Lesieutre señalan que acotar
 amortiguamiento y frecuencia permite dirigir la solución a los modos de interés
 \cite[p.~2619]{borden2014}.
+
+\paragraph{Términos aperiódicos.} En TK-Opt los polos reales que entrega la regla FBEP
+(Sección~\ref{subsec:varpro_init}) se refinan junto con los complejos. Para que el modelo sea real,
+cada par complejo aporta las columnas $\operatorname{Re}e^{\lambda_k n\Delta t}$ e
+$\operatorname{Im}e^{\lambda_k n\Delta t}$, y cada polo real $\sigma_q$ una columna
+$e^{\sigma_q n\Delta t}$; el parámetro de un polo real es $\sigma_q$ y su columna de
+$\partial\boldsymbol{\Psi}/\partial\sigma_q$ tiene elementos $n\Delta t\,e^{\sigma_q n\Delta t}$.
+El jacobiano \eqref{eq:jacobiano_varpro} no cambia de forma.
+
+\paragraph{Actualización de $\mu$ por la razón de reducción.} En lugar de las reglas fijas de
+multiplicar y dividir $\mu$, la región de confianza compara la reducción real del costo con la que
+predice el modelo cuadrático \cite[Ecs.~(4.76)--(4.79), p.~155]{brunton_bootcamp}:
+\begin{equation}
+    \rho=\frac{L(\boldsymbol{\theta})-L(\boldsymbol{\theta}+\Delta\boldsymbol{\theta})}
+    {-\mathbf{g}^{\top}\Delta\boldsymbol{\theta}-\tfrac12\Delta\boldsymbol{\theta}^{\top}
+    \bigl(\mathbf{G}+\mu\operatorname{diag}(\mathbf{G})\bigr)\Delta\boldsymbol{\theta}},
+    \qquad L=\tfrac12\lVert\mathbf{r}\rVert^2,\quad \mathbf{g}=\operatorname{Re}(\mathbf{J}^{H}\mathbf{r}).
+    \label{eq:rho_lm}
+\end{equation}
+El paso se acepta si $\rho>0$; $\mu$ se divide entre 2 si $\rho>0.75$ y se multiplica por 2 si
+$\rho<0.25$. Esta variante, con la aproximación de Kaufman del jacobiano, es la segunda de las
+comparadas en la Sección~\ref{subsec:prueba_optimizadores}.
+
+\paragraph{Máxima verosimilitud cuadrática iterativa (IQML).} El mismo costo \eqref{eq:varpro}
+puede escribirse en términos del polinomio de predicción $b(z)=\sum_{j=0}^{p}b_jz^{p-j}$, cuyas raíces
+son los polos: con la matriz de Toeplitz $\mathbf{B}_b\in\mathbb{R}^{N\times(N-p)}$ de sus coeficientes,
+que genera el complemento ortogonal de $\boldsymbol{\Psi}$,
+\begin{equation}
+    r(\mathbf{b})=\sum_{i=1}^{P}\mathbf{x}_i^{\top}\mathbf{B}_b(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}\mathbf{B}_b^{\top}\mathbf{x}_i
+    =\sum_{i=1}^{P}(\mathbf{A}_i\mathbf{b})^{\top}(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}(\mathbf{A}_i\mathbf{b}),
+    \label{eq:iqml}
+\end{equation}
+donde $\mathbf{A}_i\mathbf{b}=\mathbf{B}_b^{\top}\mathbf{x}_i$ es el error de predicción del canal
+$i$ \cite[Sec.~13.5, Ecs.~(13.22)--(13.25), pp.~415--416]{kay1988}. Sin el peso
+$(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}$, \eqref{eq:iqml} es la predicción lineal que resuelve
+Multi-TK; el peso blanquea el error de predicción, que con ruido en el vector objetivo está
+coloreado. IQML fija el peso con el $\mathbf{b}$ de la iteración anterior y resuelve el problema
+cuadrático restante, con $\lVert\mathbf{b}\rVert=1$; Kay advierte que no garantiza la convergencia
+\cite[p.~416]{kay1988}. En la implementación, $(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}$ se aplica con la
+factorización QR dispersa de $\mathbf{B}_b$ y se conserva el $\mathbf{b}$ de menor costo.
 
 \chapterbibliography
