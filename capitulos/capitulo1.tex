@@ -23,7 +23,7 @@ Usualmente estas grandes redes están fuertemente interconectadas, por lo que un
 falla lo suficientemente severa genera grandes problemas a lo largo de toda la red interconectada. 
 En este contexto podemos definir la estabilidad del sistema eléctrico como la capacidad del sistema de 
 mantener su estado de operación sin mayores desviaciones en las variables eléctricas (voltaje, 
-frecuencia, ángulo de fase), tras haber sido sometido a una falla o perturbacion en la 
+frecuencia, ángulo de fase), tras haber sido sometido a una falla o perturbación en la 
 red~\cite{kundur1994, Kundur2004, Hatziargyriou2021}.
 
 A lo largo de la historia, las vulnerabilidades de las grandes redes interconectadas se han hecho 
@@ -41,42 +41,42 @@ sufrir algún disturbio~\cite{kundur1994, Kundur2004, Hatziargyriou2021}.
 Estas perturbaciones desbalancean el par mecánico y eléctrico de las máquinas síncronas, dando lugar a 
 oscilaciones de baja frecuencia (LFOs) que pueden ser amortiguadas o no, dependiendo de las 
 características del sistema. Las LFOs se pueden ver como modos (frecuencia y amortiguamiento de la 
-osilacion) electromecánicos de oscilación, y dependiendo de su naturaleza pueden causar inestabilidad 
-en el sistema eléctrico de potencia. Las osilaciones electromecanicas son aquellas asociadas con la tendencia
-de los generadores de manteer el sincronismo cuando estan interconectados \cite{rogers2025}. Los modos se 
-clasifican como locales (1 a 2 Hz) o inter-área (0.2 a 1 Hz), dependiendo de la ubicación de las máquinas involucradas en la oscilación. Los modos 
+oscilación) electromecánicos de oscilación, y dependiendo de su naturaleza pueden causar inestabilidad 
+en el sistema eléctrico de potencia. Las oscilaciones electromecánicas son aquellas asociadas con la tendencia
+de los generadores de mantener el sincronismo cuando están interconectados \cite{rogers2025}. Los modos se 
+clasifican como locales (1 a 2 Hz) o interárea (0.2 a 1 Hz), dependiendo de la ubicación de las máquinas involucradas en la oscilación. Los modos 
 locales involucran a una o pocas máquinas en una misma área geográfica, mientras que los modos 
-inter-área involucran a grupos de máquinas en diferentes áreas geográficas que oscilan entre sí \cite{rogers2025}. 
+interárea involucran a grupos de máquinas en diferentes áreas geográficas que oscilan entre sí \cite{rogers2025}. 
 
-Los grandes sistemas de potencia son multimodales, lo que quiere decir, su respuesta a una perturbacion se compone
-de una mezcla de diferentes frecuencias oscilatorias, cada uno con su propia taza de decaimiento. En un sismtema con
-$n$ maquinas síncronas, existen $n-1$ modos de oscilación electromecánicos~\cite{rogers2025}. Por lo tanto, en sistemas con grandes 
-interconexiones se pueden tener miles de modos osilatorios, aunque, solo una pequeña fraccion de ellos se ven
-implicados en la respuesta del sistema, esto hace que los sistemas de gran tamaño sean dificiles de analizar y
+Los grandes sistemas de potencia son multimodales, lo que quiere decir, su respuesta a una perturbación se compone
+de una mezcla de diferentes frecuencias oscilatorias, cada una con su propia tasa de decaimiento. En un sistema con
+$n$ máquinas síncronas, existen $n-1$ modos de oscilación electromecánicos~\cite{rogers2025}. Por lo tanto, en sistemas con grandes 
+interconexiones se pueden tener miles de modos oscilatorios, aunque, solo una pequeña fracción de ellos se ven
+implicados en la respuesta del sistema, esto hace que los sistemas de gran tamaño sean difíciles de analizar y
 comprender. 
 
-Los sistemas de exitacion con altas ganancias de campo y respuestas rapidas, y a su vez los sistemas de velocidad 
-de turbinas con mayor ancho de banda reducen las contribuciones de torque amortguante de las máquinas síncronas.
+Los sistemas de excitación con altas ganancias de campo y respuestas rápidas, y a su vez los sistemas de velocidad 
+de turbinas con mayor ancho de banda reducen las contribuciones de torque amortiguante de las máquinas síncronas.
 Los sistemas estabilizadores de potencia (PSS) son diseñados para mejorar la amortiguación de las oscilaciones,
-pero tienen una controlabilidad limitada sobre modos inter-area de baja frecuencia. El aumento de la transferencias 
-de potencia a lo largo de la red y el incremento de de la generacion basada en energias renovables, degradan la 
+pero tienen una controlabilidad limitada sobre modos interárea de baja frecuencia. El aumento de las transferencias 
+de potencia a lo largo de la red y el incremento de la generación basada en energías renovables, degradan la 
 capacidad de mantener la estabilidad oscilatoria del sistema \cite{ieee2012}. 
 
-Existen dos diferentes aproximaciones para computar los modos de osilacion, el primero basado en la 
-linearizacion de las ecuaciones del sistema de potencia, y la segunda se basa en la de la informacion 
-modal a partie de datos en el dominio del tiempo. Para grandes sistemas de potencia, con modelos detallados en 
-cada maquina, el probelama se vuele computacionalemten muy demandante, el detectar y mitigar estos modos mediante 
+Existen dos diferentes aproximaciones para computar los modos de oscilación, la primera basada en la 
+linealización de las ecuaciones del sistema de potencia, y la segunda se basa en la de la información 
+modal a parte de datos en el dominio del tiempo. Para grandes sistemas de potencia, con modelos detallados en 
+cada máquina, el problema se vuelve computacionalmente muy demandante, el detectar y mitigar estos modos mediante 
 las mediciones disponibles surge como una herramienta crucial para garantizar la estabilidad y confiabilidad 
 \cite{ieee2012}. 
 
-La estimacion de estos modos, que puede revelar caracteristicas dinamicas de las oscilaciones electromecanicas,
-es escencial para evaluar y amortiguar la oscilación. La necesidad de un monitoreo de la dinámica del sistema 
-es más crucial que nunca, los sistemas tradicionales de Control de Supervisión y Adquisición de Datos (por sus 
-siglas en ingles SCADA) son insuficientes para el análisis, debido a sus bajas tasas de muestreo y la falta de 
+La estimación de estos modos, que puede revelar características dinámicas de las oscilaciones electromecánicas,
+es esencial para evaluar y amortiguar la oscilación. La necesidad de un monitoreo de la dinámica del sistema 
+es más crucial que nunca, los sistemas tradicionales de Control de Supervisión y Adquisición de Datos (SCADA, por sus
+siglas en inglés) son insuficientes para el análisis, debido a sus bajas tasas de muestreo y la falta de 
 sincronización temporal entre mediciones distantes. Los avances tecnológicos en este ámbito, han sido el desarrollo 
 de las Unidades de Medición Fasorial (PMU). Las PMUs proporcionan mediciones de cierta velocidad (e.g., 30-120 Hz) de 
 fasores, crucialmente sincronizadas mediante una marca de tiempo global (GPS), ofreciendo un análisis del estado del 
-sistema~\cite{Hauer2007} de manera mas eficiente, lo que permite una mejor adquision de los datos para los analsis
+sistema~\cite{Hauer2007} de manera más eficiente, lo que permite una mejor adquisición de los datos para los análisis
 de la dinámica del sistema.
 
 
@@ -88,40 +88,40 @@ una perturbación severa~\cite{ieee2012,Thambirajah2010}. Por ejemplo, las falla
 aceleración en los rotores de los generadores, produciendo así una desviación en la frecuencia del 
 sistema y otras mediciones eléctricas, por ejemplo, el flujo de potencia, voltaje, corriente, entre otras.
 
-La clasificación de los metodos de estimacion, con análisis transitorios para estimar los modos de oscilación 
+La clasificación de los métodos de estimación, con análisis transitorios para estimar los modos de oscilación 
 se subdividen en un principio en métodos lineales y no lineales, los métodos lineales se aplican la suposición
-de que los modos de oscilación no varian significativamente durante el periodo de análisis, mientras que los metodos 
-no lineales, reconocen que los sistemas son no lineales hasta cierto punto de operacion y suponen que la respuesta 
-posterior a una falla o bertubacion e principalmete no linea. A su vez, se subdividen a su vez en métodos 
-paramétricos y no paramétricos\cite{Thambirajah2010}. 
+de que los modos de oscilación no varían significativamente durante el periodo de análisis, mientras que los métodos 
+no lineales, reconocen que los sistemas son no lineales hasta cierto punto de operación y suponen que la respuesta 
+posterior a una falla o perturbación es principalmente no lineal. A su vez, se subdividen en métodos 
+paramétricos y no paramétricos~\cite{Thambirajah2010}. 
 
 Los métodos paramétricos hacen la identificación sobre modelos matemáticos limitados del sistema, 
-trabajan con los datos para hacer inferencias sobre el sistema que los genera, y asi estimar los parametros 
+trabajan con los datos para hacer inferencias sobre el sistema que los genera, y así estimar los parámetros 
 del modelo supuesto a priori, de los que se obtienen la frecuencia y el amortiguamiento, mientras que los métodos 
-no paramétricos trabajan con los datos directamente para estimar las caracteristicas de los propios datos, se suelen 
-utilizar técnicas en el dominio de la frecuencia, como la transformada de Fourier, para estimar los modos de o
-scilación, en este contexto, estos metodos no suelen proveer información directa del amortiguamiento \cite{Thambirajah2010}. 
+no paramétricos trabajan con los datos directamente para estimar las características de los propios datos, se suelen 
+utilizar técnicas en el dominio de la frecuencia, como la transformada de Fourier, para estimar los modos de
+oscilación, en este contexto, estos métodos no suelen proveer información directa del amortiguamiento \cite{Thambirajah2010}. 
 
-Los metodos lineales se subdividen en dos clases: las técnicas del dominio 
+Los métodos lineales se subdividen en dos clases: las técnicas del dominio 
 del tiempo y las técnicas del dominio de la frecuencia. Las técnicas del dominio de la frecuencia como la 
 identificación en el dominio de la frecuencia o identificación por la transformada Z, ajustan el 
 modelo basado en el espectro de la frecuencia de los datos medidos. Por otro lado, las técnicas del 
 dominio del tiempo, como lo son Prony, Algoritmo de Realización del Sistema Propio (ERA) y Matrix Pencil, 
 ajustan el modelo basado en los datos medidos en el dominio del tiempo~\cite{Thambirajah2010}.
 
-El primer metodo aplicado a sistemas de potencia fue el método de Prony, surgio como una herramienta matematica
-a finales de XVIII, pero su aplicacion a sistemas de potencia se dio a conocer en 1990 con la publicacion del trabajo 
-del Dr. John Heur y cloaboradores \cite{hauer1990,ieee2012}. Desde entonces, el analisis de prony se convirtio en una de 
-las herramientas mas utilizadas por los operadores de sistemas de potencia para estimar las frecuecias y 
+El primer método aplicado a sistemas de potencia fue el método de Prony, surgió como una herramienta matemática
+a finales del siglo XVIII, pero su aplicación a sistemas de potencia se dio a conocer en 1990 con la publicación del trabajo 
+del Dr. John F. Hauer y colaboradores \cite{hauer1990,ieee2012}. Desde entonces, el análisis de prony se convirtió en una de 
+las herramientas más utilizadas por los operadores de sistemas de potencia para estimar las frecuencias y 
 amortiguamientos a partir de registros reales. Ejemplo de esto, se ha usado para obtener modelos lineales de señales para el diseño de
 controles \cite[p.~4-17]{ieee2012}, para analizar el colapso del sistema occidental de
 Norteamérica del 10 de agosto de 1996 \cite[p.~1-55]{ieee2012} y, junto con ERA, en el análisis
 post-mortem del sistema de monitoreo de área amplia de Hydro-Québec \cite[p.~4-19]{ieee2012}.
 
-De las tecnicas analizadas se hace una clara distincion entre las tecnicas que aplican
-para una sola señal o mono variables, y las tecnicas que aplican para multiples señales o multivariables, las 
-cuales emepezaron a aparecer a partir de 1999 en \cite{Trudnowski1999}, y que han tenido un auge en los ultimos años,
-debido a la disponibilidad de unidades de medicion en campo y su integración en Sistemas de Monitoreo de Área Amplia 
+De las técnicas analizadas se hace una clara distinción entre las técnicas que aplican
+para una sola señal o mono variables, y las técnicas que aplican para múltiples señales o multivariables, las 
+cuales empezaron a aparecer a partir de 1999 en \cite{Trudnowski1999}, y que han tenido un auge en los últimos años,
+debido a la disponibilidad de unidades de medición en campo y su integración en Sistemas de Monitoreo de Área Amplia 
 (WAMS)~\cite{Hauer2007}.
 
 \subsection{Técnicas de análisis multivariables}
@@ -164,61 +164,61 @@ independiente de componentes rápido (FastICA) junto con el algoritmo de búsque
 lineal (NMP) ayuda a la mejora de estimación de parámetros modales a partir de datos contaminados con 
 ruido~\cite{Wang2025}.
 
-El analsis de los articulos revisados, se oberva que los metodos adquirieron mayor robustes en la estimacion de 
-los modos de oscilacion, al pasar de tecnicas univariables a multivariables, y que la tendencia actual es
-la de mejorar la estimacion de los modos de oscilacion. A la par, una tendencia en auge identificada es la estimacion 
+El análisis de los artículos revisados, se observa que los métodos adquirieron mayor robustez en la estimación de 
+los modos de oscilación, al pasar de técnicas univariables a multivariables, y que la tendencia actual es
+la de mejorar la estimación de los modos de oscilación. A la par, una tendencia en auge identificada es la estimación 
 de patrones espacio-temporales de las oscilaciones de baja frecuencia, que permiten caracterizar y mejorar
-la interpretacion de el comportamiento global del sistema frente a este tipo de oscilaciones. 
+la interpretación del comportamiento global del sistema frente a este tipo de oscilaciones. 
 
 \subsection{Técnicas que aproximan patrones dinámicos}
 
-Trudonsky en 1999 introduce un uso concreto de las tecnicas multivariables, la sintonizacion de controles 
-\cite{Trudnowski1999}. Pero sin un diferenciador sobre las tecnicas mono variables, que ya se 
+Trudnowski en 1999 introduce un uso concreto de las técnicas multivariables, la sintonización de controles 
+\cite{Trudnowski1999}. Pero sin un diferenciador sobre las técnicas mono variables, que ya se 
 utilizaban para los mismos objetivos. En 2012, Yang y colaboradores proponen una utilidad operativa los 
-patrones espaciales calculados, proponiendo una frontera de osilacion energetica \cite{Yang2012}, Jiang en 2017 
-y Li 2018 declaran el uso de para guias que controlan las conexiónes en islas, lo que minimiza la propagación 
-y el impacto de los apagones en cascada probocados por las oscilaciones de baja frecuencia \cite{Jiang2017, Li2018}.
+patrones espaciales calculados, proponiendo una frontera de oscilación energética \cite{Yang2012}, Jiang en 2017 
+y Li 2018 declaran el uso de para guías que controlan las conexiones en islas, lo que minimiza la propagación 
+y el impacto de los apagones en cascada provocados por las oscilaciones de baja frecuencia \cite{Jiang2017, Li2018}.
 
-En 2020, Li y colaboradores formulan el problema de manera holistica \cite{li2020era} nombrando los modos 
-dominantes, modo shape, factores de participación y grupos coherentes, para describir las caracteristicas
-dinamicas de las osilaciones. Yiang en 2020 lo resuelve y lo conecta con tres desiciones de operacion distintas 
-\cite{jiang2021}. Estos ultimos tres patrones tienen dependencia espacial, por lo que no existen
-para una sola señal, validando desde un punto de vista operacional la tendencia de los algortimos por estimar
-los patrones dinamicos de oscilacion.
+En 2020, Li y colaboradores formulan el problema de manera holística \cite{li2020era} nombrando los modos 
+dominantes, modo shape, factores de participación y grupos coherentes, para describir las características
+dinámicas de las oscilaciones. Jiang en 2021 lo resuelve y lo conecta con tres decisiones de operación distintas 
+\cite{jiang2021}. Estos últimos tres patrones tienen dependencia espacial, por lo que no existen
+para una sola señal, validando desde un punto de vista operacional la tendencia de los algoritmos por estimar
+los patrones dinámicos de oscilación.
 
-Los modos dominantes son los que tienen mayor impacto durante los fenomenos transitorios que experimenta la red, 
-de manera similar a la frecuencia y amortiguamiento estimados de los modos de oscilacion dominante, los modos shape,
-factores de participación y los grupos coherentes tambien describen de manera significatica propiedades dinamicas
-de las osilaciones electromecanicas del sistema, pueden contribuir a la mitigacion de la oscilacion y la toma de 
-desiciones de operacion. 
+Los modos dominantes son los que tienen mayor impacto durante los fenómenos transitorios que experimenta la red, 
+de manera similar a la frecuencia y amortiguamiento estimados de los modos de oscilación dominante, los modos shape,
+factores de participación y los grupos coherentes también describen de manera significativa propiedades dinámicas
+de las oscilaciones electromecánicas del sistema, pueden contribuir a la mitigación de la oscilación y la toma de 
+decisiones de operación. 
 
-Por ejemplo, los modos shape podrian ayudar a los operadores del sistema a planificar las 
-desconexciones optimas de generadores o lineas de transmision para aumentar la amortiguacion de un modo de
-oscilacion dominate. Los factores de participacion pueden ayudar a aportar informacion de la observabilidad y la
-controlabilidad de cada generador asociado a un modo de osilacion espesifico, y a futuro, escoger la mejor
-ubicacion del PSS para amortiguar la oscilacion. Los grupos coherentes de generadores se pueden utilizar para dividir
-la red electrica completa en islas independientes, disminuyendo asi, el riesgo de la propagacion de apagones en 
-cascada causadas por las osilaciones electromecanicas con amplitud creciente \cite{Jiang2017, Li2018, li2020era, jiang2021}. 
+Por ejemplo, los modos shape podrían ayudar a los operadores del sistema a planificar las 
+desconexiones óptimas de generadores o líneas de transmisión para aumentar la amortiguación de un modo de
+oscilación dominante. Los factores de participación pueden ayudar a aportar información de la observabilidad y la
+controlabilidad de cada generador asociado a un modo de oscilación específico, y a futuro, escoger la mejor
+ubicación del PSS para amortiguar la oscilación. Los grupos coherentes de generadores se pueden utilizar para dividir
+la red eléctrica completa en islas independientes, disminuyendo así, el riesgo de la propagación de apagones en 
+cascada causadas por las oscilaciones electromecánicas con amplitud creciente \cite{Jiang2017, Li2018, li2020era, jiang2021}. 
 
-La estimacion de estos patrones varia segun la tecnica principal usada para la primera estimacion de los modos de 
-oscilacion, y algunos autores usa metodos diferentes del principal para estimar los patrones dinamicos, lo cual divide 
-a las familias de algoritmos en grupos, las que estiman los patrones dinamicos de manera directa y los que lo
-hacen de manera indirecta o usan otro metodo diferente del principal para estimar los patrones dinamicos. Con estas 
-observaciones, y usando una base de 29 articulos multivariables revisados, se propone una clasificacion de los articulos en funcion de 
-los patrones dinamicos estimados, como se observa en la \ref{fig:patrones_dinamicos}.
+La estimación de estos patrones varia según la técnica principal usada para la primera estimación de los modos de 
+oscilación, y algunos autores usa métodos diferentes del principal para estimar los patrones dinámicos, lo cual divide 
+a las familias de algoritmos en grupos, las que estiman los patrones dinámicos de manera directa y los que lo
+hacen de manera indirecta o usan otro método diferente del principal para estimar los patrones dinámicos. Con estas 
+observaciones, y usando una base de 29 artículos multivariables revisados, se propone una clasificación de los artículos en función de 
+los patrones dinámicos estimados, como se observa en la \ref{fig:patrones_dinamicos}.
 
 \begin{figure}[h!]
     \centering
     \input{diagramas/patrones_dinamicos.tex} 
-    \caption{Clasificación de Articulos en funcion de los patrones dinamicos estimados}
+    \caption{Clasificación de artículos en función de los patrones dinámicos estimados}
     \label{fig:patrones_dinamicos} % El nombre para citarlo
 \end{figure}
 
 
-El enfoque de los patrones dinamicos es una herramienta para enteder en comportamiento espacio temporal
-de la osilacion en el sistema electrico de potencia, como se ve en la \ref{fig:patrones_dinamicos}.
-La estimacion de estos patrones varia dependiendo de la tecnica utilizada, por lo que es importante 
-conocer las caracteristicas de cada tecnica para poder elegir la mas adecuada para el analisis de los 
+El enfoque de los patrones dinámicos es una herramienta para entender el comportamiento espacio temporal
+de la oscilación en el sistema eléctrico de potencia, como se ve en la \ref{fig:patrones_dinamicos}.
+La estimación de estos patrones varia dependiendo de la técnica utilizada, por lo que es importante 
+conocer las características de cada técnica para poder elegir la más adecuada para el análisis de los 
 datos de PMUs.   
 
 
@@ -244,9 +244,9 @@ Del cruce de ambas figuras se obtiene el panorama siguiente. El modo shape es el
 Trudnowski y Hauer mediante Prony multiseñal \cite{Trudnowski1999}, Susuki y Mezić mediante modos de Koopman 
 \cite{Susuki2014}, Tashman y Venkatasubramanian mediante Fourier multidimensional \cite{Tashman2014} y Esquivel Prado 
 y Jurado mediante funciones ortogonales empíricas particionadas \cite{Esquivel2015}. Los índices de participación 
-aparecen junto a el modo shape en Yang y Rehtanz con SVD compleja \cite{Yang2012}, en Zamora y Paternina con filtros 
+aparecen junto al modo shape en Yang y Rehtanz con SVD compleja \cite{Yang2012}, en Zamora y Paternina con filtros 
 Taylor-Fourier \cite{Zamora2017} y en Bañuelos y Nuño-Ayón con ajuste espectral \cite{Banuelos2019}. Los grupos 
-coherentes los calculan Arvizu y Mes sina mediante mapas de difusión~\cite{Arvizu2016} y, junto con el modo shape, 
+coherentes los calculan Arvizu y Messina mediante mapas de difusión~\cite{Arvizu2016} y, junto con el modo shape, 
 Jiang y Yuan~\cite{Jiang2017} y Li y Cui~\cite{Li2018} mediante descomposiciones wavelet multicanal. Solo tres 
 métodos entregan los tres patrones espaciales con métrica propia: la descomposición dinámica de modos de Barocio y
 Messina~\cite{Barocio2015}, la realización del eigensistema de Li y Jiang \cite{li2020era} y la proyección variable
@@ -345,17 +345,18 @@ permiten recuperar modos shape, índices de participación y grupos coherentes.
 \item \textbf{Estado del arte:} revisión y clasificación de técnicas de identificación modal
 multivariable por familia y por patrón dinámico (\ref{fig:patrones_dinamicos} y \ref{fig:clasificacion_tecnicas}).
 \item \textbf{Formulación e implementación:} derivación del modelo de señal desde la respuesta
-libre del sistema, construcción de la matriz de Hankel apilada, truncamiento de la SVD,
+libre del sistema, construcción de la matriz de Hankel apilada, rango de la SVD,
 cálculo de polos y estimación de amplitudes complejas por mínimos cuadrados (Vandermonde), en
 MATLAB.
 \item \textbf{Banco de señales sintéticas:} modos de frecuencia y amortiguamiento conocidos para
 cuantificar el efecto del ruido, de la separación entre modos, del número de canales y del
-orden del predictor, y para comparar criterios de truncamiento hasta elegir el óptimo.
+orden del predictor, y para comparar los criterios de truncamiento con el rango fijo sobrestimado.
 \item \textbf{Patrones dinámicos:} selección de modos dominantes y cálculo de modos shape,
-índices de participación y grupos coherentes; refinamiento opcional.
-\item \textbf{Validación:} sistema de 16 generadores y 68 buses; comparación con Prony
+índices de participación y grupos coherentes; refinamiento por proyección variable (TK-Opt).
+\item \textbf{Validación:} sistema de 16 generadores y 68 nodos; comparación con Prony
 multiseñal, ERA y Matrix Pencil, y de los patrones con el análisis de eigenvalores del modelo linealizado.
-Además, sistema interconectado LA2030 en escenarios de baja inercia y de alta y baja demanda.
+Además, sistema interconectado de 190 nodos y 46 máquinas en escenarios de baja inercia y con distintos
+ajustes de los controles de las máquinas.
 \item \textbf{Análisis de resultados} y redacción de la tesis.
 \end{enumerate}
 
