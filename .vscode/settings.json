@@ -17,9 +17,11 @@
       "command": "biber",
       "args": [ 
         "--input-directory",
-                "build",
-                "%DOCFILE%"
-              ]
+        "build",
+        "--output-directory",
+        "build",
+        "%DOCFILE%"
+      ]
     }
   ],
   "latex-workshop.latex.recipes": [
@@ -30,7 +32,7 @@
   ],
   "latex-workshop.latex.autoClean.run": "onBuilt",
   "latex-workshop.latex.clean.fileTypes": [
-    "*.aux", "*.idx", "*.ind", "*.lof", "*.lot", "*.out", "*.toc", "*.acn", "*.acr", "*.alg", "*.glg", "*.glo", "*.gls", "*.ist", "*.fls", "*.log", "*.fdb_latexmk"
+    "*.aux", "*.idx", "*.ind", "*.lof", "*.lot", "*.out", "*.toc", "*.acn", "*.acr", "*.alg", "*.glg", "*.glo", "*.gls", "*.ist", "*.fls", "*.fdb_latexmk"
   ]
 }
 
