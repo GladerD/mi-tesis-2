@@ -1,0 +1,99 @@
+% =====================================================================
+% Lista de símbolos y abreviaturas (10-dic-2026). Se incluye desde main.tex después de las listas de
+% figuras y tablas. Cada símbolo tiene un solo significado en la tesis; los subíndices distinguen las
+% variantes (p. ej. \sigma_k, parte real del polo, y \sigma_i, desviación del ruido del canal i).
+% =====================================================================
+\chapter*{Lista de símbolos y abreviaturas}
+\addcontentsline{toc}{section}{Lista de símbolos y abreviaturas}% [11-dic-2026] mismo nivel que las listas de figuras y tablas
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+
+\section*{Mediciones y ruido}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$P$ & Número de canales (señales medidas) \\
+$N$ & Número de muestras de la ventana \\
+$F_s$, $\Delta t$ & Frecuencia de muestreo y periodo de muestreo, $\Delta t=1/F_s$ \\
+$T$ & Duración de la ventana, $T=N\Delta t$; $1/T$ es la resolución en frecuencia \\
+$x_i[n]$, $w_i[n]$ & Muestra $n$ del canal $i$ y ruido del canal $i$ \\
+$\mathbf{X}$ & Matriz de datos, $N\times P$ (una columna por canal) \\
+$\sigma_i^2$, $\sigma_w^2$ & Varianza del ruido del canal $i$; varianza común del ruido \\
+SNR & Relación señal a ruido [dB] \\
+\end{tabular}
+
+\section*{Modelo del sistema}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$n_g$ & Número de generadores \\
+$H$, $M_g$ & Constante de inercia [s] y coeficiente de inercia, $M_g=2H/\omega_s$ \\
+$D$, $K_E$ & Coeficiente de amortiguamiento y coeficiente sincronizante \\
+$P_m$, $P_e$ & Potencia mecánica y potencia eléctrica \\
+$\delta$, $\Delta\omega$, $\omega_s$ & Ángulo del rotor, desviación de velocidad y velocidad síncrona \\
+$\mathbf{M}$, $\mathbf{K}$, $\mathbf{D}$ & Matrices de inercia, sincronizante y de amortiguamiento del sistema multimáquina \\
+\end{tabular}
+
+\section*{Modos y patrones dinámicos}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$K$, $M$ & Número de modos oscilatorios y de exponenciales complejas, $M=2K$ \\
+$\lambda_k=\sigma_k+j\omega_k$ & Polo continuo del modo $k$ \\
+$z_k$ & Polo discreto, $z_k=e^{\lambda_k\Delta t}$ \\
+$f_k$, $\zeta_k$ & Frecuencia [Hz] y razón de amortiguamiento [\%] del modo $k$ \\
+$a_{i,k}$, $\mathbf{B}$ & Amplitud compleja del modo $k$ en el canal $i$; matriz de amplitudes \\
+$\boldsymbol{\Psi}$ & Matriz de Vandermonde de los polos \\
+$\hat\varphi_{i,k}$ & Modo shape normalizado \\
+$p_{i,k}$ & Índice de participación (observabilidad relativa) \\
+$\mathbf{g}_i$, $d_{ij}$ & Vector de amplitudes del canal $i$ en los modos interárea y coseno director \\
+MAC & Criterio de semejanza modal entre dos modos shape \\
+\end{tabular}
+
+\section*{Predicción lineal y SVD}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$L$ & Orden de predicción (número de columnas de la matriz de datos) \\
+$r$ & Rango de la solución (truncamiento de la SVD); en el Capítulo~3, $r=2n_g$ \\
+$\mathbf{A}_{\text{multi}}$, $\mathbf{h}_{\text{multi}}$ & Matriz de datos multicanal y vector objetivo \\
+$\mathbf{b}$ & Vector de predicción \\
+$A(z)$, $B(z)$ & Polinomios de predicción hacia adelante y hacia atrás \\
+$\rho_k$ & Raíces de $B(z)$ \\
+$\mathbf{U}$, $\boldsymbol\Sigma$, $\mathbf{V}$, $s_k$ & Factores de la SVD y valores singulares \\
+\end{tabular}
+
+\section*{Selección de modos dominantes}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$E_{k,i}$ & Energía del modo $k$ en el canal $i$ \\
+$R_k$, $u$ & Energía relativa de Rao y umbral de dominancia ($u=0.02$) \\
+\end{tabular}
+
+\section*{Refinamiento}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$\boldsymbol\theta$ & Parámetros no lineales (partes real e imaginaria de los polos) \\
+$\mathbf{P}^{\perp}_{\boldsymbol{\Psi}}$ & Proyector sobre el complemento ortogonal de las columnas de $\boldsymbol\Psi$ \\
+$\mathbf{R}$, $\mathbf{e}$ & Residuo de la proyección variable y residuo vectorizado \\
+$\mathcal{F}$ & Costo, $\mathcal{F}=\tfrac12\lVert\mathbf{e}\rVert^2$ \\
+$\mathbf{J}$, $\mathbf{G}$ & Jacobiano del residuo y $\mathbf{G}=\operatorname{Re}(\mathbf{J}^H\mathbf{J})$ \\
+$\mu$, $\varrho$ & Amortiguamiento de Levenberg--Marquardt y razón de reducción \\
+\end{tabular}
+
+\section*{Evaluación}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+$R$, $n_k$ & Número de realizaciones de ruido y de realizaciones en que se detecta el modo $k$ \\
+$P_d$, $\beta$ & Probabilidad de detección y sesgo \\
+RMSE & Raíz del error cuadrático medio \\
+CRLB, $\bar\eta_\zeta$ & Cota de Cramér--Rao y RMSE de $\zeta$ normalizado con la raíz de la cota \\
+$\varepsilon_\zeta$ & Error de amortiguamiento respecto de la propia estimación sin ruido \\
+\end{tabular}
+
+\section*{Abreviaturas}
+\begin{tabular}{p{0.16\textwidth}p{0.76\textwidth}}
+ERA & Algoritmo de realización de eigensistemas \\
+FBEP & Método extendido de Prony adelante--atrás \\
+IQML & Máxima verosimilitud cuadrática iterativa \\
+LM & Levenberg--Marquardt \\
+MP & \emph{Matrix pencil} \\
+Multi-TK & Tufts--Kumaresan multicanal \\
+PMU & Unidad de medición fasorial \\
+PST & \emph{Power System Toolbox} \\
+SVD & Descomposición en valores singulares \\
+TK-Opt & Multi-TK con refinamiento por proyección variable \\
+VarPro & Proyección variable \\
+WAMS & Sistema de monitoreo de área amplia \\
+\end{tabular}
+}

@@ -13,7 +13,7 @@
 \documentclass[letterpaper,12pt,twoside,openright,notitlepage,final]{UDG_thesis}
 
 	%Lenguage format
-		\usepackage[spanish,activeacute,es-tabla]{babel}	%Spanish
+		\usepackage[spanish,activeacute,es-tabla,es-nodecimaldot]{babel}	%Spanish (es-nodecimaldot: punto decimal tambien en ecuaciones)
 		\usepackage[utf8]{inputenc} 				        %Keyboard character
 		\usepackage[T1]{fontenc}
 	%Letra Times New Roman (texto y matematicas), igual que las graficas IEEE
@@ -39,6 +39,7 @@
 	%Mathematical format
 		\usepackage{mathtools}		%Math symbols
 		\usepackage{siunitx}
+		\sisetup{output-decimal-marker={.}}	% [11-dic-2026] punto decimal en \SI y \num, igual que en el texto
 	%Bibliografia (biblatex + biber, una por capitulo)
 		\usepackage{csquotes}
 		\usepackage[backend=biber,style=ieee,sorting=none,refsection=chapter,maxbibnames=6,minbibnames=1,doi=false,url=false,isbn=false,eprint=false]{biblatex}
@@ -86,7 +87,13 @@
 	{\Huge \filcenter}
 	{\vspace{-3.5cm}\rule{\textwidth}{2pt}\\ \hfill \chaptertitlename\ \thechapter \hfill}
 	{-6pt}{ }
-	[\vspace{-2.2cm}\rule{\textwidth}{1pt}]
+	[\vspace{-1.05cm}\rule{\textwidth}{1pt}]	% [11-dic-2026] la regla inferior va debajo del nombre del capitulo
+% capitulos sin numero (Lista de simbolos): mismo marco, sin la linea "Capitulo N"
+\titleformat{name=\chapter,numberless}[display]
+	{\Huge \filcenter}{}{0pt}
+	{\vspace{-5.45cm}\rule{\textwidth}{2pt}\\}
+	[\vspace{-1.05cm}\rule{\textwidth}{1pt}]
+\titlespacing*{\chapter}{0pt}{50pt}{7pt}
 
 \titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.0ex}
 \titlespacing*{\subsection}{0pt}{1.5ex plus .5ex minus .2ex}{0.8ex}
@@ -94,6 +101,23 @@
 
 \setlength{\evensidemargin}{0.2cm}
 \setlength{\oddsidemargin}{0.6cm}
+
+% [11-dic-2026] Hoja en blanco antes de un capitulo (openright): cuenta en la numeracion, pero sin
+% encabezado ni numero de pagina
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+	\hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+% misma regla para la hoja en blanco que deja la tabla de contenido
+\patchcmd{\endcontentlist}{\begin{center}}{\thispagestyle{empty}\begin{center}}{}{\typeout{AVISO: no se pudo ajustar contentlist}}
+% Lista de Figuras y Lista de Tablas: la entrada del indice apunta a su primera pagina (la clase la
+% agregaba al final de la lista, con el numero de su ultima pagina)
+\patchcmd{\endfigurelist}{\addcontentsline{toc}{section}{Lista de Figuras}}{}{}{\typeout{AVISO: no se pudo ajustar figurelist}}
+\pretocmd{\figurelist}{\phantomsection\addcontentsline{toc}{section}{Lista de Figuras}}{}{}
+\patchcmd{\endtablelist}{\addcontentsline{toc}{section}{Lista de Tablas}}{}{}{\typeout{AVISO: no se pudo ajustar tablelist}}
+\pretocmd{\tablelist}{\phantomsection\addcontentsline{toc}{section}{Lista de Tablas}}{}{}
+% Dedicatoria: sin el numero centrado (las paginas preliminares llevan el numero en la esquina exterior)
+\patchcmd{\enddedication}{\fancyfoot[CO,CE]{\thepage}}{}{}{\typeout{AVISO: no se pudo ajustar dedication}}
+\makeatother
 
 % Anexos: se llaman "Anexo" en el titulo, el encabezado y el indice
 \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}}
@@ -130,6 +154,8 @@
 \maketitle
 
 \setcounter{page}{9} % ajustar inicio de numeración
+% [11-dic-2026] paginas preliminares: numero romano en la esquina exterior, sin encabezado
+\fancyhf{}\fancyfoot[RO,LE]{\footnotesize\thepage}
 
 \begin{dedication}
 \begin{flushright}\itshape
@@ -165,11 +191,14 @@ A la posteridad
 \listoftables
 \end{tablelist}
 
+% [10-dic-2026] lista de simbolos y abreviaturas
+\input{capitulos/simbolos}
+
 \cleardoublepage
 \pagenumbering{arabic}
 %==========================================================================
 \include{capitulos/capitulo1}
-\include{capitulos/capitulo2/capitulo2}
+\include{capitulos/capitulo2}
 \include{capitulos/capitulo3}
 \include{capitulos/capitulo4}
 

@@ -1,5 +1,5 @@
 % ===========================================================
-% diagrama_wams2.tex  (version de dos capas, v4: 29 trabajos multivariables)
+% diagrama_wams2.tex  (version de dos capas, v4: 30 trabajos multivariables; N4SID agregado a F2 el 11-dic-2026)
 %
 % CAPA 1 (arriba): familias de tecnicas multivariables segun el
 %   OBJETO que estiman a partir de la matriz de datos P x N.
@@ -8,8 +8,6 @@
 %   ese modelo). Cada tecnica tiene exactamente un lugar.
 %   Se excluyen las tecnicas de una sola senal (Tufts1982,
 %   Moghdam2024, Chen2024).
-%   Justificacion de cada familia: claude/Clasificacion_Familias_
-%   Justificacion_Teorica_v4.md (proyecto).
 %
 % CAPA 2 (abajo): banda de atributos operativos WAMS por familia.
 %   Ejes tomados de Thambirajah2010 (Fig. 1: regimen, parametrico,
@@ -70,7 +68,7 @@
 \node[it, below=2pt of f2a] (f2b)
      {Matrix pencil\\\cite{Almunif2020}};
 \node[it, below=2pt of f2b] (f2c)
-     {Identificaci\'on por\\subespacios \cite{Ramos2013}};
+     {Identificaci\'on por\\subespacios \cite{Ramos2013}\\N4SID \cite{Jiang2020}$^{\bullet}$};
 
 % ---------- F3: aproximacion del operador de Koopman ----------
 \node[fam, fill=cF3, draw=cGI] (f3) at (7.10,-0.85)
@@ -167,7 +165,7 @@
 \textbf{Patrones}\\
 \hline
 F1 Predicci\'on lineal          & ringdown            & forma cerrada        & \textbf{solo modo shape; ninguno alcanza los tres}\\
-F2 Realizaci\'on                & ringdown / ambiente & forma cerrada        & los tres (ERA)\\
+F2 Realizaci\'on                & ringdown / ambiente & forma cerrada        & los tres (ERA, N4SID)\\
 F3 Operador de Koopman          & ringdown            & cerrada o iterativa  & los tres (DMD, DMD optimizada)\\
 F4 Ajuste racional              & ringdown            & iterativa            & modo shape, \'indices de participaci\'on\\
 F5 Descomp.\ estad\'istica      & ambiente / ringdown & cerrada o iterativa  & modo shape, \'indices de participaci\'on\\

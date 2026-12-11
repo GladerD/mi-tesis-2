@@ -5,13 +5,13 @@ Este anexo desarrolla la optimización no lineal de la proyección variable (Sec
 
 \paragraph{Gauss--Newton y Levenberg--Marquardt.} Con el residuo
 $\mathbf{R}(\boldsymbol{\lambda})=\mathbf{P}^{\perp}_{\boldsymbol{\Psi}}\mathbf{X}$
-vectorizado, $\mathbf{r}=\operatorname{vec}(\mathbf{R})$, y su jacobiano
-$\mathbf{J}=\partial\mathbf{r}/\partial\boldsymbol{\theta}$ respecto de
+vectorizado, $\mathbf{e}=\operatorname{vec}(\mathbf{R})$, y su jacobiano
+$\mathbf{J}=\partial\mathbf{e}/\partial\boldsymbol{\theta}$ respecto de
 $\boldsymbol{\theta}=[\operatorname{Re}\boldsymbol{\lambda};\operatorname{Im}\boldsymbol{\lambda}]$,
 cada iteración resuelve
 \begin{equation}
     \bigl(\mathbf{G}+\mu\,\operatorname{diag}(\mathbf{G})\bigr)\,\Delta\boldsymbol{\theta}
-    =-\operatorname{Re}\bigl(\mathbf{J}^{H}\mathbf{r}\bigr),
+    =-\operatorname{Re}\bigl(\mathbf{J}^{H}\mathbf{e}\bigr),
     \qquad
     \mathbf{G}=\operatorname{Re}(\mathbf{J}^{H}\mathbf{J}),\qquad
     \boldsymbol{\theta}\leftarrow\boldsymbol{\theta}+\Delta\boldsymbol{\theta},
@@ -23,10 +23,14 @@ condicionamiento \cite[p.~R4]{golubpereyra2003}; aquí esa matriz es la diagonal
 que hace el paso invariante a la escala de cada parámetro. $\mu$ crece hasta que el paso reduce el
 residuo y decrece cuando es posible, para acercarse al paso de Gauss--Newton
 \cite[p.~383]{askham2018}. En la implementación, $\mu$ inicia en $10^{-3}$, se multiplica por 4
-cuando un paso no reduce el residuo y se divide entre 3 cuando lo reduce; el proceso termina tras
-400 iteraciones o cuando el paso o la reducción relativa del costo son despreciables. Como $\boldsymbol{\theta}$ es real y $\mathbf{r}$ complejo,
+cuando un paso no reduce el residuo y se divide entre 3 cuando lo reduce. El jacobiano se calcula
+solo después de un paso aceptado; un paso de prueba solo requiere el residuo. El proceso termina tras
+400 iteraciones, cuando el paso es despreciable o cuando la reducción relativa del costo en una
+iteración es menor que $10^{-6}$. Con este criterio, en los casos del Capítulo~\ref{cap:resultados}
+el refinamiento usa de 13 a 50 iteraciones y entrega los mismos modos, con diferencias de amortiguamiento de 0.1~p.p. o menos,
+que con una tolerancia de $10^{-14}$ (34 a 192 iteraciones). Como $\boldsymbol{\theta}$ es real y $\mathbf{e}$ complejo,
 las ecuaciones normales del paso toman la parte real de $\mathbf{J}^{H}\mathbf{J}$ y de
-$\mathbf{J}^{H}\mathbf{r}$ \textbf{[esta tesis]}. La derivada del proyector da el
+$\mathbf{J}^{H}\mathbf{e}$ (propuesta de esta tesis). La derivada del proyector da el
 jacobiano de Golub--Pereyra \cite[Lema~4.1]{golubpereyra1973},
 \cite[p.~R5]{golubpereyra2003}, \cite[p.~383]{askham2018}:
 \begin{equation}
@@ -40,16 +44,16 @@ jacobiano de Golub--Pereyra \cite[Lema~4.1]{golubpereyra1973},
     \label{eq:jacobiano_varpro}
 \end{equation}
 donde, como $\boldsymbol{\Psi}$ contiene las columnas de $\lambda_k$ y de
-$\lambda_k^{*}$, la derivada respecto de $\operatorname{Re}\lambda_k$ sólo tiene distintas
+$\lambda_k^{*}$, la derivada respecto de $\operatorname{Re}\lambda_k$ solo tiene distintas
 de cero esas dos columnas, de elementos $n\Delta t\,e^{\lambda_k n\Delta t}$ y
 $n\Delta t\,e^{\lambda_k^{*} n\Delta t}$, y la derivada respecto de
 $\operatorname{Im}\lambda_k$, de elementos $j\,n\Delta t\,e^{\lambda_k n\Delta t}$ y
-$-j\,n\Delta t\,e^{\lambda_k^{*} n\Delta t}$. La aproximación de Kaufman conserva sólo el
+$-j\,n\Delta t\,e^{\lambda_k^{*} n\Delta t}$. La aproximación de Kaufman conserva solo el
 primer término; ahorra hasta 25~\% del costo por iteración \cite[p.~R5]{golubpereyra2003}
 sin alterar la robustez ni el número de iteraciones \cite[p.~R7]{golubpereyra2003}. El
 residuo depende de $\boldsymbol{\lambda}$ y de $\boldsymbol{\lambda}^{*}$, de modo que no es
 holomorfo en $\boldsymbol{\lambda}$; por eso se optimiza sobre las partes real e
-imaginaria \textbf{[esta tesis]}, mientras que Askham y Kutz plantean el paso sobre
+imaginaria (propuesta de esta tesis), mientras que Askham y Kutz plantean el paso sobre
 $\boldsymbol{\lambda}\in\mathbb{C}^{k}$ \cite[Ec.~(5), p.~383]{askham2018}. No se imponen
 restricciones sobre $\boldsymbol{\theta}$; Borden y Lesieutre señalan que acotar
 amortiguamiento y frecuencia permite dirigir la solución a los modos de interés
@@ -67,14 +71,14 @@ El jacobiano \eqref{eq:jacobiano_varpro} no cambia de forma.
 multiplicar y dividir $\mu$, la región de confianza compara la reducción real del costo con la que
 predice el modelo cuadrático \cite[Ecs.~(4.76)--(4.79), p.~155]{brunton_bootcamp}:
 \begin{equation}
-    \rho=\frac{L(\boldsymbol{\theta})-L(\boldsymbol{\theta}+\Delta\boldsymbol{\theta})}
-    {-\mathbf{g}^{\top}\Delta\boldsymbol{\theta}-\tfrac12\Delta\boldsymbol{\theta}^{\top}
+    \varrho=\frac{\mathcal{F}(\boldsymbol{\theta})-\mathcal{F}(\boldsymbol{\theta}+\Delta\boldsymbol{\theta})}
+    {-\nabla\mathcal{F}^{\top}\Delta\boldsymbol{\theta}-\tfrac12\Delta\boldsymbol{\theta}^{\top}
     \bigl(\mathbf{G}+\mu\operatorname{diag}(\mathbf{G})\bigr)\Delta\boldsymbol{\theta}},
-    \qquad L=\tfrac12\lVert\mathbf{r}\rVert^2,\quad \mathbf{g}=\operatorname{Re}(\mathbf{J}^{H}\mathbf{r}).
+    \qquad \mathcal{F}=\tfrac12\lVert\mathbf{e}\rVert^2,\quad \nabla\mathcal{F}=\operatorname{Re}(\mathbf{J}^{H}\mathbf{e}).
     \label{eq:rho_lm}
 \end{equation}
-El paso se acepta si $\rho>0$; $\mu$ se divide entre 2 si $\rho>0.75$ y se multiplica por 2 si
-$\rho<0.25$. Esta variante, con la aproximación de Kaufman del jacobiano, es la segunda de las
+El paso se acepta si $\varrho>0$; $\mu$ se divide entre 2 si $\varrho>0.75$ y se multiplica por 2 si
+$\varrho<0.25$. Esta variante, con la aproximación de Kaufman del jacobiano, es la segunda de las
 comparadas en la Sección~\ref{subsec:prueba_optimizadores}.
 
 \paragraph{Máxima verosimilitud cuadrática iterativa (IQML).} El mismo costo \eqref{eq:varpro}
@@ -82,7 +86,7 @@ puede escribirse en términos del polinomio de predicción $b(z)=\sum_{j=0}^{p}b
 son los polos: con la matriz de Toeplitz $\mathbf{B}_b\in\mathbb{R}^{N\times(N-p)}$ de sus coeficientes,
 que genera el complemento ortogonal de $\boldsymbol{\Psi}$,
 \begin{equation}
-    r(\mathbf{b})=\sum_{i=1}^{P}\mathbf{x}_i^{\top}\mathbf{B}_b(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}\mathbf{B}_b^{\top}\mathbf{x}_i
+    c(\mathbf{b})=\sum_{i=1}^{P}\mathbf{x}_i^{\top}\mathbf{B}_b(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}\mathbf{B}_b^{\top}\mathbf{x}_i
     =\sum_{i=1}^{P}(\mathbf{A}_i\mathbf{b})^{\top}(\mathbf{B}_b^{\top}\mathbf{B}_b)^{-1}(\mathbf{A}_i\mathbf{b}),
     \label{eq:iqml}
 \end{equation}
