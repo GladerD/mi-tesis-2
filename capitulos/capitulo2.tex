@@ -1192,7 +1192,7 @@ seleccionar los modos dominantes (Sección~\ref{subsec:varpro_init}):
     \label{fig:metodologia}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[htbp]% [version espacios] antes [p]: comparte la pagina con texto
     \centering
     \input{diagramas/diagrama_metodo_tkopt.tex}
     \caption{Diagrama de flujo de TK-Opt: candidatos de Multi-TK con la regla FBEP, incluidos los
@@ -1251,9 +1251,16 @@ Sección~\ref{subsec:prueba_ruido}, con $K=4$ y $P=8$: los ocho canales sin ruid
 los ocho canales con SNR de 30, 20 y 10~dB. Para el canal 1, la desviación estándar del ruido es
 0.5, 1.6 y 4.9~\% del pico del canal.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_senales_prueba.pdf}
+    % [version espacios] paneles (a)-(d) en 2x2, recortados del mismo PDF; la columna derecha
+    % comparte el eje vertical y la fila inferior el eje de tiempo
+    {\offinterlineskip\hbox{%
+    \vtop{\hbox{\includegraphics[scale=0.735,trim=0 326 0 0.5,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=0 125.5 0 200.5,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=0 0 0 396,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}}\hspace{6pt}%
+    \vtop{\hbox{\includegraphics[scale=0.735,trim=26 226 0 101,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=26 0 0 301,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}}}}
     \caption{Señales de prueba del banco: (a) los canales sin ruido; (b)--(d) los canales 
     con ruido blanco gaussiano de 30, 20 y 10~dB.}
     \label{fig:senales_prueba}
@@ -1271,7 +1278,7 @@ y selección del subconjunto de pares polo--residuo que mejor modela las señale
 \cite{kumaresan1984}; \emph{matrix pencil} \cite{hua1990} con la formulación multicanal
 de \cite{Almunif2020}; y ERA \cite{juang1985}.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Diseño de las pruebas sobre el banco sintético: 100~Hz, $T=20$~s ($N=2001$), $L=\lfloor N/3\rfloor$ y $r=2K$.}
     \label{tab:diseno_exp}
@@ -1361,7 +1368,7 @@ intervalo, similar a \emph{matrix pencil} y ERA (1.05 a 1.08). Prony multiseñal
 y 15.5 veces la cota, con un error relativo que crece con la SNR, y detecta el 91~\% de los
 modos a 10~dB; los otros cuatro métodos los detectan todos.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E1_rmse_zeta_crlb.pdf}
     \caption{RMSE de $\zeta$ normalizado por la raíz de la CRLB, promedio sobre los
@@ -1393,7 +1400,7 @@ canal a 1.00 desde ocho. En el borde, el modo presente en un solo canal se detec
 20~\% de las realizaciones con un canal, en el 34~\% con dos, en el 8~\% con cuatro y en
 ninguna desde ocho: agregar canales que no lo observan no lo recupera.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E3_canales.pdf}
     \caption{RMSE de $\zeta$ normalizado por la raíz de la CRLB, promedio sobre los
@@ -1424,7 +1431,7 @@ ERA entre 0.026 y 0.033~\%; Prony multiseñal empeora al crecer $L$ hasta $L/N=0
 0.22~\% con $L=N/3$ y 0.44~\% con $L/N=0.5$) y deja de detectar modos (96~\% de
 detección con $L=N/3$).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E4_orden_L.pdf}
     \caption{RMSE de $\zeta$ de Multi-TK, promedio sobre los cuatro modos, contra $L/N$,
@@ -1432,7 +1439,7 @@ detección con $L=N/3$).
     \label{fig:E4}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E4_metodos_L.pdf}
     \caption{RMSE de $\zeta$ contra $L/N$ para los cinco métodos, a 20~dB
@@ -1469,7 +1476,7 @@ $K=16$ a 20~dB, igual que con los umbrales). Por eso Multi-TK no estima el rango
 cota $r\ge2\bar K$ y deja a la regla \eqref{eq:regla_fbep} la separación de los polos espurios
 (Sección~\ref{subsec:prueba_sobrestimado}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E5_truncamiento.pdf}
     \caption{Mediana del orden estimado por cada criterio contra la SNR, con
@@ -1477,7 +1484,7 @@ cota $r\ge2\bar K$ y deja a la regla \eqref{eq:regla_fbep} la separación de los
     \label{fig:E5}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E5_espectro.pdf}
     \caption{Valores singulares de $\mathbf{A}_{\text{multi}}$ con y sin ruido a
@@ -1507,7 +1514,7 @@ reconstrucción $\lVert\mathbf{Y}-\hat{\mathbf{Y}}\rVert_F/\lVert\mathbf{Y}\rVer
 0.700~Hz con 2.00~\% y 1.200~Hz con $-1.00$~\%) y el error baja a 0.032 (\ref{fig:E6}a). Con varias realizaciones y orden
 sobrestimado, el mismo caso se prueba en la Sección~\ref{subsec:prueba_sobrestimado}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E6_ejemplo_adelante_atras.pdf}
     \caption{Ejemplo con un modo creciente ($P=8$, 30~dB): (a) medición del canal 1 y
@@ -1557,7 +1564,7 @@ los tres modos, incluido el creciente, con cualquier $r$ y sin espurios; \emph{m
 ERA también los detectan, pero con orden sobrestimado agregan 0.18 a 0.52 espurios por
 ventana, y Prony multiseñal detecta a lo sumo el creciente.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E9_sobreestimado.pdf}
     \caption{Polos espurios por ventana con $\zeta<5$~\% contra el orden $r$, con $K=4$,
@@ -1594,7 +1601,7 @@ realizaciones con factores de 1, 0.5 y 0.3, y lo pierden en todas con 0.1: su en
 la original, queda por debajo de $u=0.02$. Es el límite previsto en la
 Sección~\ref{subsec:seleccion} para un umbral que no es una prueba estadística.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E7_energia.pdf}
     \caption{Selección con la energía de Rao ($u=0.02$, $K=8$, $P=8$): (a) fracción de
@@ -1629,7 +1636,7 @@ las realizaciones con $\Delta f\,T=0.1$ y en todas con 0.2; con 0.3 los separan 
 (Multi-TK), el 100~\% (TK-Opt) y el 100~\% (\emph{matrix pencil}), y con 0.5 y 1 los tres en
 todas las realizaciones. El refinamiento no recupera un modo que la inicialización no separó.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E8_varpro.pdf}
     \caption{RMSE de $\zeta$ del modo de 3.46~Hz contra la SNR, con la raíz de la
@@ -1669,7 +1676,7 @@ realizaciones, con un error de 14.9~p.p.; con 92 coeficientes libres, el polinom
 ruido. Por eso TK-Opt usa LM con las reglas fijas: tiene la misma exactitud que LM-$\varrho$K y es la
 implementación ya validada.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E8b_optimizadores.pdf}
     \caption{RMSE de $\zeta$ del modo de 3.46~Hz contra la SNR con los tres métodos de solución del
@@ -1685,7 +1692,7 @@ La \ref{tab:variables_control} reúne los parámetros que el usuario fija en TK-
 cada valor. Ninguno se ajusta caso por caso: los mismos valores se usan en los tres sistemas del
 Capítulo~\ref{cap:resultados}, salvo $r$, que depende del número de máquinas.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Variables de control de TK-Opt.}
 \label{tab:variables_control}

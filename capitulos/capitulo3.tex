@@ -52,7 +52,7 @@ con $\hat{\boldsymbol\varphi}$ el modo shape estimado y $\boldsymbol\varphi$ el 
 modelo lineal; vale 1 si los dos son proporcionales. La \ref{tab:c3_config} reúne la configuración de cada
 caso.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Configuración de los casos de estudio.}
 \label{tab:c3_config}
@@ -98,14 +98,14 @@ agrega ruido blanco gaussiano con SNR de \SI{20}{\deci\bel}, canal por canal
 (\ref{fig:c3_caso1_senales}). Se analiza la respuesta posterior a $t=\SI{0.1}{\second}$: $P=16$,
 $N=599$ y $L=199$.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.75\textwidth]{figuras/Capitulo3/C3_00_diagrama_16maq.png}
+    \includegraphics[width=0.6\textwidth]{figuras/Capitulo3/C3_00_diagrama_16maq.png}% [version espacios] antes 0.75
     \caption{Sistema de 16 generadores y 68 nodos.}
     \label{fig:c3_diagrama16}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{\figart{Fig03_Caso2_SignalsNoise_v2.pdf}}
 \caption{Velocidades después de la falla 52--42 (SNR de \SI{20}{\deci\bel}).}
@@ -115,7 +115,7 @@ $N=599$ y $L=199$.
 El espectro de Fourier de las señales (\ref{fig:c3_caso1_fft}) tiene picos entre 0.2 y \SI{0.8}{\hertz},
 la banda de los modos interárea, y por encima de \SI{0.9}{\hertz}, la de los modos locales.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{\figart{Fig04_Caso2_EspectroFourier_v2.png}}
 \caption{Espectro de Fourier de las velocidades.}
@@ -156,7 +156,7 @@ Sección~\ref{subsec:seleccion}. Los de 1.275 y \SI{1.796}{\hertz} son locales. 
 El modo lineal de \SI{0.700}{\hertz} ($\zeta=8.77$\,\%) y los locales de 0.97 a \SI{1.74}{\hertz} no quedan
 entre los dominantes.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Modos dominantes del Caso~I (sin ruido) y modo lineal correspondiente.}
     \label{tab:c3_caso1_modos}
@@ -197,11 +197,20 @@ generadores en la red, y los fasores de un mismo grupo se superponen.
 \centering
 \begin{minipage}{0.4\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Compass_1.pdf}\\(a) \SI{0.413}{\hertz}\end{minipage}\hspace{0.05\textwidth}
 \begin{minipage}{0.4\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Compass_2.pdf}\\(b) \SI{0.646}{\hertz}\end{minipage}\\[4pt]
+\includegraphics[width=0.9\textwidth]{figuras/Capitulo3/C3v3_CasoI_Compass_Leyenda.pdf}
+\caption{Modos shape en diagrama fasorial: modos interárea.}
+\label{fig:c3_compass}
+\end{figure}
+
+% [version espacios] la figura se divide en dos para que cada mitad quepa en el espacio libre
+\begin{figure}[htbp]
+\ContinuedFloat
+\centering
 \begin{minipage}{0.4\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Compass_3.pdf}\\(c) \SI{1.275}{\hertz}\end{minipage}\hspace{0.05\textwidth}
 \begin{minipage}{0.4\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Compass_4.pdf}\\(d) \SI{1.796}{\hertz}\end{minipage}\\[4pt]
 \includegraphics[width=0.9\textwidth]{figuras/Capitulo3/C3v3_CasoI_Compass_Leyenda.pdf}
-\caption{Modos shape en diagrama fasorial.}
-\label{fig:c3_compass}
+\caption{Modos shape en diagrama fasorial: modos locales (continuación).}
+\label{fig:c3_compass_b}
 \end{figure}
 
 \paragraph{Mapa de calor del índice de participación.} La \ref{fig:c3_calor} interpola $p_{i,k}$
@@ -210,7 +219,7 @@ cubre las áreas A y B; el de \SI{0.646}{\hertz}, sobre todo el área~A, y los l
 alrededor de G10 y de G11. Como el índice es una magnitud, el mapa no distingue los generadores que
 oscilan en fase de los que oscilan en contrafase, ni los grupos que forman.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth,height=0.41\textheight,keepaspectratio]{figuras/Capitulo3/C3v3_CasoI_MapaCalor_1.pdf}\\
 (a) \SI{0.413}{\hertz}\\[0pt]
@@ -220,7 +229,7 @@ oscilan en fase de los que oscilan en contrafase, ni los grupos que forman.
 \label{fig:c3_calor}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \ContinuedFloat                       % ← clave: continúa la numeración
 \centering
 \includegraphics[width=\linewidth,height=0.41\textheight,keepaspectratio]{figuras/Capitulo3/C3v3_CasoI_MapaCalor_3.pdf}\\
@@ -237,7 +246,7 @@ vector tiene la fase de $\hat\varphi_{i,k}$ y el color es el grupo coherente. Co
 con todos los modos interárea, el color es el mismo en todos los mapas. El mapa conserva la ubicación del
 mapa de calor y la fase del diagrama fasorial, y agrega la coherencia.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Mapa_1.pdf}\\(a) \SI{0.413}{\hertz}\end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoI_Mapa_2.pdf}\\(b) \SI{0.646}{\hertz}\end{minipage}\\[4pt]
@@ -260,7 +269,7 @@ La matriz de cosenos directores $\mathbf d$ \eqref{eq:coseno_complejo}, calculad
 (\ref{fig:c3_cosenos}), tiene tres bloques con $d_{ij}\geq0.8$: G1 a G13 (áreas A y B), G14 y G15 (áreas C
 y D) y G16 (área~E). Entre G14 o G15 y G1 a G13, $d_{ij}$ va de $-0.69$ a $-0.37$: oscilan en contrafase.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{figuras/Capitulo3/C3v3_CasoI_Cosenos.pdf}
 \caption{Matriz de cosenos directores del Caso~I.}
@@ -284,7 +293,7 @@ estimación sin ruido,
 donde $\hat\zeta^{(\ell)}$ es la estimación de la realización $\ell$ y $\hat\zeta^{(0)}$ la estimación
 sin ruido.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{RMSE del amortiguamiento respecto del modelo lineal en el Caso~I [p.p.], 20 realizaciones a
 \SI{20}{\deci\bel}; entre paréntesis, el porcentaje de detección cuando es menor que 100.}
@@ -316,7 +325,7 @@ amortiguamiento de cada método en las 20 realizaciones. La mediana del tiempo p
 equipo sin otros cálculos) va de 0.04 a \SI{0.18}{\second}; el refinamiento agrega \SI{0.02}{\second} a
 la cadena sin refinar.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figuras/Capitulo3/C3v3_CasoI_Velas.pdf}
 \caption{Error de amortiguamiento respecto del modelo lineal en el Caso~I, 20 realizaciones a
@@ -337,7 +346,7 @@ queda unida al resto del sistema por un solo enlace. Se analiza una ventana de \
 inicia 10~ms después de liberarse la falla, a \SI{20}{fps} y con SNR de \SI{30}{\deci\bel}
 (\ref{fig:c3_caso2_senales}): $P=16$, $N=200$ y $L=66$.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{\figart{Fig10_Caso3_SignalsNoise.pdf}}
 \caption{Velocidades después de liberar la falla (SNR de \SI{30}{\deci\bel}).}
@@ -350,7 +359,7 @@ predicción hacia adelante, en (b) las de la predicción hacia atrás con los po
 crecientes, las raíces de $A(z)$ fuera del círculo unitario (rombo). Antes del refinamiento, el polo creciente
 de $A(z)$ está en \SI{0.196}{\hertz}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figuras/Capitulo3/C3v3_CasoII_Raices.pdf}
 \caption{Raíces de $A(z)$ y $B(z)$ y polos retenidos en el plano $z$.}
@@ -365,7 +374,7 @@ del modo creciente queda dentro del círculo, junto a las raíces extrañas (\re
 $-10.21$\,\%. Los modos 2 a 6 son locales y estables; el de \SI{2.520}{\hertz}, con amortiguamiento
 prácticamente nulo, no tiene correspondencia en el modelo lineal.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Modos dominantes del Caso~II (sin ruido).}
 \label{tab:c3_caso2_modos}
@@ -415,7 +424,7 @@ son sobre todo del Noreste (\ref{fig:c3_caso3_zonas}a). En el escenario SE, est�
 50, 77, 81, 84 y 97, y las unidades retiradas son del Sureste: G2 a G6, G11, G12 y G44
 (\ref{fig:c3_caso3_zonas}b).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3_CasoIII_Zonas_NE15.pdf}\\(a) NE, 15\,\%\end{minipage}\hfill
 \begin{minipage}{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3_CasoIII_Zonas_SE15.pdf}\\(b) SE, 15\,\%\end{minipage}\\[4pt]
@@ -430,7 +439,7 @@ escenarios. Con 15\,\% de penetración, los dos escenarios retiran casi la misma
 35\,\% de la Frontera N--S y menos del 8\,\% del resto; el SE quita el 41\,\% de la del Sureste y menos
 del 3\,\% del resto.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Energía cinética por zona [GWs].}
 \label{tab:c3_caso3_energia}
@@ -472,7 +481,7 @@ $\approx\SI{20}{\second}$ crece una oscilación de las máquinas del Sureste que
 distingue en esta escala. Las Secciones~\ref{subsec:c3_caso3_ia} y~\ref{subsec:c3_caso3_local} cuantifican
 estos dos cambios.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{figuras/Capitulo3/C3_CasoIII_Senales_base.pdf}\\(a) Base\\[4pt]
 \includegraphics[width=0.8\textwidth]{figuras/Capitulo3/C3_CasoIII_Senales_NE15.pdf}\\(b) NE, 15\,\%\\[2pt]
@@ -495,7 +504,7 @@ Rao no los descarta: los modos 11 y 12 son los de mayor energía en G5 y G21 ($R
 \SI{2.528}{\hertz} tiene $R_k=4.1$\,\%, por encima de $u$. La selección por energía conserva los modos que
 dominan algún canal, aunque su estimación no coincida con el modelo lineal.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Modos dominantes del caso base del Caso~III (sin ruido).}
 \label{tab:c3_caso3_modos}
@@ -527,7 +536,7 @@ La \ref{tab:c3_caso3_ia} da, para cada escenario, la frecuencia y el amortiguami
 modos Norte--Sur y Este--Oeste, el cambio de frecuencia respecto del caso base y el amortiguamiento del
 modelo linealizado posfalla.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Modos interárea por escenario (falla 121--115, sin ruido).}
 \label{tab:c3_caso3_ia}
@@ -572,7 +581,7 @@ TK-Opt, el MAC es de 0.99. En el caso base se forman cuatro grupos coherentes: G
 el que reúne a G2--G25, G36, G37 y G43--G46 (Sureste y Occidente y Centro) y el resto de las máquinas del
 norte; con 15\,\% se mantienen los dos grupos grandes, y G8 y G29 quedan aislados.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoIII_Mapa_EO_base.pdf}\\(a) Este--Oeste, base\end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoIII_Mapa_EO_NE15.pdf}\\(b) Este--Oeste, NE 15\,\%\end{minipage}\\[4pt]
@@ -612,7 +621,7 @@ modifica según su ubicación (\ref{tab:c3_caso3_local}): en el escenario NE se 
 $\zeta=-1.39$ y $-1.83$\,\% al 8 y 15\,\%, y en el SE, que retira capacidad de G2 a G6, menos, con $-0.89$ y
 $-0.73$\,\%. Es la oscilación del Sureste que crece en la \ref{fig:c3_caso3_senales}b.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Modo local creciente (falla 121--115, sin ruido; ---: no está entre los candidatos).}
 \label{tab:c3_caso3_local}
@@ -638,7 +647,7 @@ SE 15\,\%), con amortiguamiento a 0.08~p.p. o menos del lineal; con todo el regi
 \SI{30}{\second}) está en los cinco, con diferencias menores que 0.01~p.p. La \ref{fig:c3_caso3_local}
 muestra que el modo shape estimado y el lineal coinciden (MAC de 1.00).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoIII_ModoLocal_TKOpt.pdf}\\(a) Estimado\end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering\includegraphics[width=\linewidth]{figuras/Capitulo3/C3v3_CasoIII_ModoLocal_Lineal.pdf}\\(b) Modelo lineal\end{minipage}\\[4pt]

@@ -36,6 +36,7 @@
 		\usepackage{svg}
 		\usepackage{import}
 		\usepackage{subcaption}
+		\usepackage[section,below]{placeins}	% [version espacios] las figuras no salen de su seccion
 	%Mathematical format
 		\usepackage{mathtools}		%Math symbols
 		\usepackage{siunitx}
@@ -98,6 +99,11 @@
 \titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.0ex}
 \titlespacing*{\subsection}{0pt}{1.5ex plus .5ex minus .2ex}{0.8ex}
 \raggedbottom
+% [version espacios] limites de colocacion de figuras y tablas: una figura puede ocupar hasta el 90 %
+% de una pagina con texto y una pagina solo de figuras debe llenarse al menos al 80 %
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{3}\setcounter{totalnumber}{5}
 
 \setlength{\evensidemargin}{0.2cm}
 \setlength{\oddsidemargin}{0.6cm}
@@ -112,9 +118,12 @@
 % Lista de Figuras y Lista de Tablas: la entrada del indice apunta a su primera pagina (la clase la
 % agregaba al final de la lista, con el numero de su ultima pagina)
 \patchcmd{\endfigurelist}{\addcontentsline{toc}{section}{Lista de Figuras}}{}{}{\typeout{AVISO: no se pudo ajustar figurelist}}
-\pretocmd{\figurelist}{\phantomsection\addcontentsline{toc}{section}{Lista de Figuras}}{}{}
 \patchcmd{\endtablelist}{\addcontentsline{toc}{section}{Lista de Tablas}}{}{}{\typeout{AVISO: no se pudo ajustar tablelist}}
-\pretocmd{\tablelist}{\phantomsection\addcontentsline{toc}{section}{Lista de Tablas}}{}{}
+% [11-dic-2026] titulos "Figuras" y "Tablas", sin "Lista de", en la pagina y en el indice
+\patchcmd{\figurelist}{Lista de Figuras}{Figuras}{}{\typeout{AVISO: no se pudo cambiar el titulo de figurelist}}
+\patchcmd{\tablelist}{Lista de Tablas}{Tablas}{}{\typeout{AVISO: no se pudo cambiar el titulo de tablelist}}
+\pretocmd{\figurelist}{\phantomsection\addcontentsline{toc}{section}{Figuras}}{}{}
+\pretocmd{\tablelist}{\phantomsection\addcontentsline{toc}{section}{Tablas}}{}{}
 % Dedicatoria: sin el numero centrado (las paginas preliminares llevan el numero en la esquina exterior)
 \patchcmd{\enddedication}{\fancyfoot[CO,CE]{\thepage}}{}{}{\typeout{AVISO: no se pudo ajustar dedication}}
 \makeatother
@@ -122,12 +131,15 @@
 % Anexos: se llaman "Anexo" en el titulo, el encabezado y el indice
 \addto\captionsspanish{\renewcommand{\appendixname}{Anexo}}
 % (mismo formato de indice de la clase; en lugar de contar 5 capitulos, cambia a "Anexo" donde empiezan los anexos)
-\titlecontents*{chapter} [0pt]
-	{\vspace{1ex} \rm\rule[0pt]{\textwidth}{1pt}}
-	{\vspace{-2em}\hspace{0.2cm}\bfseries
-	\ifnum\value{startap}>99 \renewcommand{\chaptertitlename}{Anexo}\fi
-	\chaptertitlename\ \thecontentslabel\quad}{}
-	{\bfseries{\hfill\vspace{1ex}\contentspage}}
+% [version espacios] entradas de capitulo y anexo una por renglon (antes \titlecontents* las ponia en
+% renglon corrido y dos capitulos seguidos se encimaban); mismo aspecto: etiqueta, titulo, pagina y linea
+\titlecontents{chapter}[0pt]
+	{\addvspace{1ex}\bfseries}
+	{\ifnum\value{startap}>99 \renewcommand{\chaptertitlename}{Anexo}\fi
+	\chaptertitlename\ \thecontentslabel\quad}
+	{}
+	{\hfill\contentspage}
+	[\endgraf\nointerlineskip\vspace{2pt}\noindent\rule{\textwidth}{1pt}\endgraf\vspace{0.5ex}]
 \makeatletter
 \newcommand{\iniciaranexos}{%
 	\appendix
@@ -206,6 +218,7 @@ A la posteridad
 % Anexos (sugerencia del asesor: lo que sale de la estructura del protocolo)
 \iniciaranexos
 \include{capitulos/anexos/anexoA}
+\let\newrefsection\relax % [version espacios] los dos anexos comparten una sola bibliografia (al final del Anexo B)
 \include{capitulos/anexos/anexoB}
 %==========================================================================
 
