@@ -80,7 +80,7 @@ sistema~\cite{Hauer2007} de manera más eficiente, lo que permite una mejor adqu
 de la dinámica del sistema.
 
 
-\section{Antecedentes}
+\section{Revisión de trabajos previos}
 
 La disponibilidad de flujos de datos de PMUs abre dos vías principales para el análisis modal basado en mediciones: 
 el análisis de datos ambiente (ambient data) durante la operación normal y el análisis transitorio (ringdown) tras 
@@ -124,7 +124,7 @@ cuales empezaron a aparecer a partir de 1999 en \cite{Trudnowski1999}, y que han
 debido a la disponibilidad de unidades de medición en campo y su integración en Sistemas de Monitoreo de Área Amplia 
 (WAMS)~\cite{Hauer2007}.
 
-\subsection{Técnicas de análisis multivariables}
+\subsection{Modos de oscilación dominantes}
 
 Para 1999, técnicas como Prony para múltiples señales como en~\cite{Trudnowski1999}, establecen un enfoque 
 multivariable para el análisis modal, lo que mejora la exactitud con la que se estiman los parámetros. 
@@ -170,7 +170,7 @@ la de mejorar la estimación de los modos de oscilación. A la par, una tendenci
 de patrones espacio-temporales de las oscilaciones de baja frecuencia, que permiten caracterizar y mejorar
 la interpretación del comportamiento global del sistema frente a este tipo de oscilaciones. 
 
-\subsection{Técnicas que aproximan patrones dinámicos}
+\subsection{Modos oscilatorios y modos shapes}
 
 Trudnowski en 1999 introduce un uso concreto de las técnicas multivariables, la sintonización de controles 
 \cite{Trudnowski1999}. Pero sin un diferenciador sobre las técnicas mono variables, que ya se 
@@ -210,7 +210,7 @@ los patrones dinámicos estimados, como se observa en la \ref{fig:patrones_dinam
 \begin{figure}[h!]
     \centering
     \input{diagramas/patrones_dinamicos.tex} 
-    \caption{Clasificación de artículos en función de los patrones dinámicos estimados}
+    \caption{Clasificación de los artículos de investigación previos}
     \label{fig:patrones_dinamicos} % El nombre para citarlo
 \end{figure}
 
@@ -222,7 +222,7 @@ conocer las características de cada técnica para poder elegir la más adecuada
 datos de PMUs.   
 
 
-\subsection{Familias de algoritmos}
+\subsection{Modos, modos shapes y factores de participación}
 \begin{figure}[h!]
     \centering
     \input{diagramas/diagrama_wams2.tex} 
@@ -238,7 +238,7 @@ amortiguamiento—, de las no paramétricas, que descomponen los datos sin ese m
 que lo calculan con una métrica propia del algoritmo y los que lo derivan de otra salida. La primera describe cómo está 
 construido el método; la segunda, qué produce.
 
-
+\subsection{Patrones dinámicos de oscilación}
 
 Del cruce de ambas figuras se obtiene el panorama siguiente. El modo shape es el patrón más extendido: lo calculan 
 Trudnowski y Hauer mediante Prony multiseñal \cite{Trudnowski1999}, Susuki y Mezić mediante modos de Koopman 
@@ -302,14 +302,14 @@ inestabilidad oscilatoria en redes con alta penetración renovable~\cite{PRONACE
 
 \section{Objetivos}
 
-\subsection{General}
+\subsection{Objetivo general}
 
 Desarrollar y proponer un algoritmo multivariable Tufts-Kumaresan para la estimación de patrones
 dinámicos (modos dominantes, modos shape, índices
 de participación y grupos coherentes) de oscilaciones electromecánicas a partir de mediciones de
 respuesta transitoria.
 
-\subsection{Específicos}
+\subsection{Objetivos específicos}
 
 
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
@@ -339,7 +339,7 @@ los métodos multivariables de referencia; las amplitudes complejas asociadas a 
 permiten recuperar modos shape, índices de participación y grupos coherentes.
 
 
-\section{Metodología}
+\section{Metodología de investigación}
 
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
 \item \textbf{Estado del arte:} revisión y clasificación de técnicas de identificación modal
@@ -360,7 +360,7 @@ ajustes de los controles de las máquinas.
 \item \textbf{Análisis de resultados} y redacción de la tesis.
 \end{enumerate}
 
-\section{Cronograma}
+\section{Cronograma de actividades}
 
 La \ref{tab:cronograma} presenta la planeación de actividades del periodo de 24 meses,
 de enero de 2025 a diciembre de 2026.
