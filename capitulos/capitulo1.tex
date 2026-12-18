@@ -2,210 +2,171 @@
 
 \chapter{Introducción}
 
-Desde finales del siglo XIX, Thomas A. Edison comenzó con el trabajo de electrificación, creando por 
-primera vez, una red eléctrica de corriente continua (CC) en New York en 1882, la estación Pearl Street 
-generaba 30 kW a 110 Volts para un total de 59 clientes. Luego, Nikola Tesla hizo publicaciones sobre 
-las ventajas de la corriente alterna (CA), que describen motores de inducción y síncronos de dos fases. 
-En 1891 se puso en marcha la primera red eléctrica trifásica de CA en Alemania, transmitiendo energía a 
-179 km a 12 kV. Para Estados Unidos en 1893 se puso la primera red eléctrica de CA en California, una 
-red de 12 km a 2.3 kV~\cite{Glover2017}. En México, la primera red eléctrica se deriva de una fábrica 
-de tejidos en la ciudad de León, Guanajuato en 1879, y en menos de 10 años se tenía una capacidad 
-instalada en todo México de 937.89 kW en 60 estaciones eléctricas~\cite{Garza1994}.
+A finales del siglo XIX comenzó la electrificación. Thomas A. Edison construyó en 1882 la primera red
+eléctrica de corriente continua (CC), en Nueva York: la estación Pearl Street generaba 30~kW a 110~V para
+59 clientes. Nikola Tesla publicó después las ventajas de la corriente alterna (CA) y describió motores de
+inducción y síncronos de dos fases. En 1891 se puso en marcha en Alemania la primera red trifásica de CA,
+que transmitía energía a 179~km con 12~kV, y en 1893 la primera red de CA de Estados Unidos, en
+California, de 12~km a 2.3~kV~\cite{Glover2017}. En México, la primera red eléctrica surgió de una fábrica
+de tejidos en León, Guanajuato, en 1879, y en menos de diez años el país tenía 937.89~kW instalados en 60
+estaciones~\cite{Garza1994}.
 
-Con el paso de las décadas, estas pequeñas redes eléctricas fueron evolucionando gradualmente, hasta 
-llegar a ser las grandes redes eléctricas interconectadas, incluso internacionalmente, que conocemos 
-hoy en día. Estas grandes redes son la infraestructura más grande de la sociedad moderna. Por lo que la 
-red eléctrica puede ser definida como el conjunto de cables y máquinas que conectan las fuentes de 
-electricidad (las estaciones de energía) con los clientes y la infinidad de diferentes 
-usos~\cite{Amin2008}. 
+Con las décadas, esas pequeñas redes crecieron hasta formar las grandes redes interconectadas, incluso
+entre países, que existen hoy y que son la mayor infraestructura de la sociedad moderna. La red eléctrica
+es el conjunto de cables y máquinas que conectan las fuentes de electricidad con los clientes y sus
+usos~\cite{Amin2008}.
 
-Usualmente estas grandes redes están fuertemente interconectadas, por lo que una
-falla lo suficientemente severa genera grandes problemas a lo largo de toda la red interconectada. 
-En este contexto podemos definir la estabilidad del sistema eléctrico como la capacidad del sistema de 
-mantener su estado de operación sin mayores desviaciones en las variables eléctricas (voltaje, 
-frecuencia, ángulo de fase), tras haber sido sometido a una falla o perturbación en la 
-red~\cite{kundur1994, Kundur2004, Hatziargyriou2021}.
+Como estas redes están fuertemente interconectadas, una falla severa afecta a toda la red. La
+estabilidad del sistema eléctrico es su capacidad de mantener el estado de operación, sin desviaciones
+grandes de voltaje, frecuencia y ángulo de fase, después de una falla o perturbación
+\cite{kundur1994, Kundur2004, Hatziargyriou2021}.
 
-A lo largo de la historia, las vulnerabilidades de las grandes redes interconectadas se han hecho 
-evidentes debido a los grandes apagones que han ocurrido en diferentes regiones del mundo. En Estados 
-Unidos por ejemplo, los cortes de energía y las perturbaciones en la red eléctrica cuestan anualmente 
-entre 75,000 y 180,000 millones de dólares~\cite{Amin2008}. Las diferentes fallas consecutivas durante 
-los últimos 40 años ponen en evidencia la vulnerabilidad y la necesidad de comprender los fenómenos de 
-estabilidad, para el desarrollo de controles y la restauración de la red. Para poder diseñar estas 
-medidas, es necesario clasificar los diferentes tipos de estabilidad, dependiendo de la naturaleza 
-física del fenómeno de inestabilidad, el tamaño de la perturbación, los dispositivos, procesos y el 
-tiempo involucrado. Una de las categorías recae en la estabilidad del rotor, la cual se puede definir 
-como la capacidad de las máquinas síncronas interconectadas de mantener sincronismo entre sí después de 
-sufrir algún disturbio~\cite{kundur1994, Kundur2004, Hatziargyriou2021}. 
+Los grandes apagones han mostrado la vulnerabilidad de estas redes. En Estados Unidos, los cortes de
+energía y las perturbaciones cuestan entre 75\,000 y 180\,000 millones de dólares al año~\cite{Amin2008}.
+Las fallas de los últimos 40 años muestran que es necesario comprender los fenómenos de estabilidad para
+diseñar controles y restaurar la red. Para ello, la estabilidad se clasifica según la naturaleza física
+del fenómeno, el tamaño de la perturbación, los dispositivos y procesos involucrados y la escala de
+tiempo. Una de las categorías es la estabilidad del ángulo del rotor: la capacidad de las máquinas
+síncronas interconectadas de mantener el sincronismo después de una perturbación
+\cite{kundur1994, Kundur2004, Hatziargyriou2021}.
 
-Estas perturbaciones desbalancean el par mecánico y eléctrico de las máquinas síncronas, dando lugar a 
-oscilaciones de baja frecuencia (LFOs) que pueden ser amortiguadas o no, dependiendo de las 
-características del sistema. Las LFOs se pueden ver como modos (frecuencia y amortiguamiento de la 
-oscilación) electromecánicos de oscilación, y dependiendo de su naturaleza pueden causar inestabilidad 
-en el sistema eléctrico de potencia. Las oscilaciones electromecánicas son aquellas asociadas con la tendencia
-de los generadores de mantener el sincronismo cuando están interconectados \cite{rogers2025}. Los modos se 
-clasifican como locales (1 a 2 Hz) o interárea (0.2 a 1 Hz), dependiendo de la ubicación de las máquinas involucradas en la oscilación. Los modos 
-locales involucran a una o pocas máquinas en una misma área geográfica, mientras que los modos 
-interárea involucran a grupos de máquinas en diferentes áreas geográficas que oscilan entre sí \cite{rogers2025}. 
+Una perturbación desbalancea el par mecánico y el eléctrico de las máquinas síncronas y produce
+oscilaciones de baja frecuencia (LFO), amortiguadas o no según las características del sistema. Cada
+oscilación electromecánica corresponde a un modo, con su frecuencia y su amortiguamiento, y algunos modos
+pueden llevar a la inestabilidad. Las oscilaciones electromecánicas se asocian con la tendencia de los
+generadores interconectados a mantener el sincronismo \cite{rogers2025}. Según la ubicación de las
+máquinas que participan, los modos son locales (1 a 2~Hz), si involucran a una o pocas máquinas de una
+misma zona, o interárea (0.2 a 1~Hz), si involucran a grupos de máquinas de áreas distintas que oscilan
+entre sí \cite{rogers2025}.
 
-Los grandes sistemas de potencia son multimodales, lo que quiere decir, su respuesta a una perturbación se compone
-de una mezcla de diferentes frecuencias oscilatorias, cada una con su propia tasa de decaimiento. En un sistema con
-$n$ máquinas síncronas, existen $n-1$ modos de oscilación electromecánicos~\cite{rogers2025}. Por lo tanto, en sistemas con grandes 
-interconexiones se pueden tener miles de modos oscilatorios, aunque, solo una pequeña fracción de ellos se ven
-implicados en la respuesta del sistema, esto hace que los sistemas de gran tamaño sean difíciles de analizar y
-comprender. 
+Los grandes sistemas de potencia son multimodales: su respuesta a una perturbación mezcla varias
+frecuencias, cada una con su tasa de decaimiento. Un sistema con $n$ máquinas síncronas tiene $n-1$ modos
+electromecánicos~\cite{rogers2025}; un sistema grande puede tener miles, aunque solo una fracción pequeña
+participa en cada respuesta, y eso dificulta su análisis.
 
-Los sistemas de excitación con altas ganancias de campo y respuestas rápidas, y a su vez los sistemas de velocidad 
-de turbinas con mayor ancho de banda reducen las contribuciones de torque amortiguante de las máquinas síncronas.
-Los sistemas estabilizadores de potencia (PSS) son diseñados para mejorar la amortiguación de las oscilaciones,
-pero tienen una controlabilidad limitada sobre modos interárea de baja frecuencia. El aumento de las transferencias 
-de potencia a lo largo de la red y el incremento de la generación basada en energías renovables, degradan la 
-capacidad de mantener la estabilidad oscilatoria del sistema \cite{ieee2012}. 
+Las excitatrices de alta ganancia y respuesta rápida y los gobernadores de mayor ancho de banda reducen
+el par de amortiguamiento de las máquinas síncronas. Los estabilizadores de potencia (PSS) mejoran el
+amortiguamiento, pero tienen una controlabilidad limitada sobre los modos interárea de baja frecuencia.
+El aumento de las transferencias de potencia y de la generación renovable degrada la estabilidad
+oscilatoria del sistema \cite{ieee2012}.
 
-Existen dos diferentes aproximaciones para computar los modos de oscilación, la primera basada en la 
-linealización de las ecuaciones del sistema de potencia, y la segunda se basa en la de la información 
-modal a parte de datos en el dominio del tiempo. Para grandes sistemas de potencia, con modelos detallados en 
-cada máquina, el problema se vuelve computacionalmente muy demandante, el detectar y mitigar estos modos mediante 
-las mediciones disponibles surge como una herramienta crucial para garantizar la estabilidad y confiabilidad 
-\cite{ieee2012}. 
+Los modos de oscilación se calculan de dos formas: con la linealización de las ecuaciones del sistema o a
+partir de mediciones en el dominio del tiempo. En sistemas grandes, con modelos detallados de cada
+máquina, la primera es computacionalmente costosa, y detectar los modos con las mediciones disponibles se
+vuelve una herramienta para la estabilidad y la confiabilidad \cite{ieee2012}.
 
-La estimación de estos modos, que puede revelar características dinámicas de las oscilaciones electromecánicas,
-es esencial para evaluar y amortiguar la oscilación. La necesidad de un monitoreo de la dinámica del sistema 
-es más crucial que nunca, los sistemas tradicionales de Control de Supervisión y Adquisición de Datos (SCADA, por sus
-siglas en inglés) son insuficientes para el análisis, debido a sus bajas tasas de muestreo y la falta de 
-sincronización temporal entre mediciones distantes. Los avances tecnológicos en este ámbito, han sido el desarrollo 
-de las Unidades de Medición Fasorial (PMU). Las PMUs proporcionan mediciones de cierta velocidad (e.g., 30-120 Hz) de 
-fasores, crucialmente sincronizadas mediante una marca de tiempo global (GPS), ofreciendo un análisis del estado del 
-sistema~\cite{Hauer2007} de manera más eficiente, lo que permite una mejor adquisición de los datos para los análisis
-de la dinámica del sistema.
+Estimar los modos revela las características dinámicas de las oscilaciones electromecánicas y es
+necesario para evaluarlas y amortiguarlas. Los sistemas de supervisión, control y adquisición de datos
+(SCADA) no bastan para este análisis, por su baja tasa de muestreo y la falta de sincronización entre
+mediciones distantes. Las unidades de medición fasorial (PMU) entregan fasores a tasas de 30 a
+120~muestras por segundo, sincronizados con una marca de tiempo global (GPS), y permiten analizar la
+dinámica del sistema~\cite{Hauer2007}.
 
 
 \section{Revisión de trabajos previos}
 
-La disponibilidad de flujos de datos de PMUs abre dos vías principales para el análisis modal basado en mediciones: 
-el análisis de datos ambiente (ambient data) durante la operación normal y el análisis transitorio (ringdown) tras 
-una perturbación severa~\cite{ieee2012,Thambirajah2010}. Por ejemplo, las fallas transitorias en la red generan una 
-aceleración en los rotores de los generadores, produciendo así una desviación en la frecuencia del 
-sistema y otras mediciones eléctricas, por ejemplo, el flujo de potencia, voltaje, corriente, entre otras.
+Los datos de las PMU permiten dos tipos de análisis modal: el de datos ambiente durante la operación
+normal y el de la respuesta transitoria (\emph{ring-down}) después de una perturbación
+severa~\cite{ieee2012,Thambirajah2010}. Una falla, por ejemplo, acelera los rotores de los generadores y
+desvía la frecuencia del sistema y otras variables, como los flujos de potencia, los voltajes y las
+corrientes.
 
-La clasificación de los métodos de estimación, con análisis transitorios para estimar los modos de oscilación 
-se subdividen en un principio en métodos lineales y no lineales, los métodos lineales se aplican la suposición
-de que los modos de oscilación no varían significativamente durante el periodo de análisis, mientras que los métodos 
-no lineales, reconocen que los sistemas son no lineales hasta cierto punto de operación y suponen que la respuesta 
-posterior a una falla o perturbación es principalmente no lineal. A su vez, se subdividen en métodos 
-paramétricos y no paramétricos~\cite{Thambirajah2010}. 
+Los métodos que estiman los modos a partir de la respuesta transitoria se dividen en lineales y no
+lineales. Los lineales suponen que los modos no cambian de forma significativa durante la ventana de
+análisis; los no lineales suponen que la respuesta posterior a la falla es principalmente no lineal. Unos
+y otros se dividen en paramétricos y no paramétricos~\cite{Thambirajah2010}.
 
-Los métodos paramétricos hacen la identificación sobre modelos matemáticos limitados del sistema, 
-trabajan con los datos para hacer inferencias sobre el sistema que los genera, y así estimar los parámetros 
-del modelo supuesto a priori, de los que se obtienen la frecuencia y el amortiguamiento, mientras que los métodos 
-no paramétricos trabajan con los datos directamente para estimar las características de los propios datos, se suelen 
-utilizar técnicas en el dominio de la frecuencia, como la transformada de Fourier, para estimar los modos de
-oscilación, en este contexto, estos métodos no suelen proveer información directa del amortiguamiento \cite{Thambirajah2010}. 
+Los métodos paramétricos suponen a priori un modelo del sistema y estiman sus parámetros a partir de los
+datos; de ellos se obtienen la frecuencia y el amortiguamiento. Los no paramétricos estiman las
+características de los propios datos, por lo general en el dominio de la frecuencia con la transformada
+de Fourier, y no suelen dar información directa del amortiguamiento \cite{Thambirajah2010}.
 
-Los métodos lineales se subdividen en dos clases: las técnicas del dominio 
-del tiempo y las técnicas del dominio de la frecuencia. Las técnicas del dominio de la frecuencia como la 
-identificación en el dominio de la frecuencia o identificación por la transformada Z, ajustan el 
-modelo basado en el espectro de la frecuencia de los datos medidos. Por otro lado, las técnicas del 
-dominio del tiempo, como lo son Prony, Algoritmo de Realización del Sistema Propio (ERA) y Matrix Pencil, 
-ajustan el modelo basado en los datos medidos en el dominio del tiempo~\cite{Thambirajah2010}.
+Los métodos lineales se dividen en técnicas del dominio de la frecuencia y del dominio del tiempo. Las
+primeras, como la identificación en el dominio de la frecuencia o por la transformada $z$, ajustan el
+modelo al espectro de los datos medidos. Las segundas, como Prony, el algoritmo de realización de
+eigensistemas (ERA) y \emph{matrix pencil}, ajustan el modelo a los datos en el tiempo~\cite{Thambirajah2010}.
 
-El primer método aplicado a sistemas de potencia fue el método de Prony, surgió como una herramienta matemática
-a finales del siglo XVIII, pero su aplicación a sistemas de potencia se dio a conocer en 1990 con la publicación del trabajo 
-del Dr. John F. Hauer y colaboradores \cite{hauer1990,ieee2012}. Desde entonces, el análisis de prony se convirtió en una de 
-las herramientas más utilizadas por los operadores de sistemas de potencia para estimar las frecuencias y 
-amortiguamientos a partir de registros reales. Ejemplo de esto, se ha usado para obtener modelos lineales de señales para el diseño de
-controles \cite[p.~4-17]{ieee2012}, para analizar el colapso del sistema occidental de
-Norteamérica del 10 de agosto de 1996 \cite[p.~1-55]{ieee2012} y, junto con ERA, en el análisis
-post-mortem del sistema de monitoreo de área amplia de Hydro-Québec \cite[p.~4-19]{ieee2012}.
+El primer método aplicado a sistemas de potencia fue el de Prony. Surgió como herramienta matemática a
+finales del siglo XVIII, y su aplicación a sistemas de potencia se dio a conocer en 1990 con el trabajo de
+Hauer y colaboradores \cite{hauer1990,ieee2012}. Desde entonces es una de las herramientas más usadas por
+los operadores para estimar frecuencias y amortiguamientos en registros reales: se ha usado para obtener
+modelos lineales para el diseño de controles \cite[p.~4-17]{ieee2012}, para analizar el colapso del
+sistema occidental de Norteamérica del 10 de agosto de 1996 \cite[p.~1-55]{ieee2012} y, junto con ERA, en
+el análisis posterior a eventos del sistema de monitoreo de área amplia de Hydro-Québec
+\cite[p.~4-19]{ieee2012}.
 
-De las técnicas analizadas se hace una clara distinción entre las técnicas que aplican
-para una sola señal o mono variables, y las técnicas que aplican para múltiples señales o multivariables, las 
-cuales empezaron a aparecer a partir de 1999 en \cite{Trudnowski1999}, y que han tenido un auge en los últimos años,
-debido a la disponibilidad de unidades de medición en campo y su integración en Sistemas de Monitoreo de Área Amplia 
-(WAMS)~\cite{Hauer2007}.
+Las técnicas se distinguen también por el número de señales: las monovariables analizan una señal y las
+multivariables, varias. Las multivariables aparecen en 1999 \cite{Trudnowski1999} y han crecido en los
+últimos años por la disponibilidad de mediciones en campo y su integración en sistemas de monitoreo de
+área amplia (WAMS)~\cite{Hauer2007}.
 
 \subsection{Modos de oscilación dominantes}
 
-Para 1999, técnicas como Prony para múltiples señales como en~\cite{Trudnowski1999}, establecen un enfoque 
-multivariable para el análisis modal, lo que mejora la exactitud con la que se estiman los parámetros. 
-Los métodos que basan el análisis en una señal presentan menores ventajas en comparación con los métodos
-multivariables, ya que de una sola señal no se pueden extraer los patrones dinámicos globales del 
-sistema, y en ocasiones los modos de oscilación pueden no ser observables en ciertas señales. Por lo 
-que los métodos multivariables presentan una ventaja significativa al aprovechar la información 
-contenida en múltiples señales medidas en diferentes ubicaciones del sistema eléctrico de potencia.
+Prony multiseñal \cite{Trudnowski1999} establece en 1999 el análisis modal multivariable, que mejora la
+exactitud de los parámetros estimados. Con una sola señal no se obtienen los patrones dinámicos globales
+del sistema, y un modo puede no ser observable en algunas señales; los métodos multivariables aprovechan
+la información de varias señales medidas en distintos puntos del sistema.
 
-Después de Prony multivariable~\cite{Trudnowski1999}, en 2007 el doctor Messina y colegas mediante 
-funciones ortogonales empíricas aplican la SVD a la matriz de datos para extender los patrones propios 
-y temporales de mayor energía~\cite{Messina2007}. Una técnica que reduce el tiempo de cómputo usando las
-mismas funciones empíricas ortogonales particionando la red se presenta en~\cite{Esquivel2015}. En 2012 
-se realiza una extensión que no solo proporciona la variabilidad temporal de la oscilación de baja 
-frecuencia, sino que también calcula la distribución espacial de los modos de oscilación polarizados 
-(POM) relevantes sin necesidad de experiencia previa del sistema~\cite{Yang2012}. 2014 fue el año para 
-una expansión multivariable basada en un análisis de Fourier para datos ringdowns, aquí se aplican las 
-tendencias de las oscilaciones observadas en los picos de amplitud en el dominio de la frecuencia, 
-usando la FFT~\cite{Tashman2014}.
+Después de Prony multiseñal, Messina y colaboradores aplican en 2007 la SVD a la matriz de datos con
+funciones ortogonales empíricas para extraer los patrones espaciales y temporales de mayor
+energía~\cite{Messina2007}; en~\cite{Esquivel2015} se reduce el tiempo de cómputo con las mismas
+funciones y la red particionada. En 2012 una extensión calcula, además de la variabilidad temporal de la
+oscilación, la distribución espacial de los modos de oscilación polarizados (POM) sin conocimiento previo
+del sistema~\cite{Yang2012}. En 2014 se propone un análisis multivariable de Fourier para respuestas
+\emph{ring-down}, que sigue la evolución de los picos de amplitud del espectro obtenido con la
+FFT~\cite{Tashman2014}.
 
-En 2015, el doctor Barocio y colegas mediante una descomposición dinámica de modos (DMD) aproximan el 
-operador de Koopman global, aproximando funciones de Koopman utilizando dos conjuntos de secuencias de 
-datos ordenadas temporalmente~\cite{Barocio2015}. En 2016, se usan técnicas de reducción lineal más 
-avanzados que analizan la geometría del manifold formado por todos los datos del sistema en un espacio 
-de alta resolución~\cite{Arvizu2016}. Para 2018 se propone una respuesta directa a la falla de 
-observabilidad del CWT estándar, combinando la información de todos los canales antes de la estimación 
-para encontrar modos que podrían estar ocultos en canales individuales~\cite{Li2018}. En 2019 una 
-extensión MIMO del Vector Fitting es aplicada para múltiples señales simultáneas~\cite{Schumacher2019, 
-Banuelos2019}.
+En 2015, Barocio y colaboradores aproximan el operador de Koopman con la descomposición dinámica de modos
+(DMD), a partir de dos secuencias de datos ordenadas en el tiempo~\cite{Barocio2015}. En 2016 se usan
+técnicas de reducción no lineal que analizan la geometría de la variedad que forman los datos del
+sistema~\cite{Arvizu2016}. En 2018 se combina la información de todos los canales antes de la estimación
+con la transformada wavelet continua, para encontrar modos ocultos en canales
+individuales~\cite{Li2018}. En 2019 se aplica a varias señales una extensión MIMO del ajuste
+vectorial~\cite{Schumacher2019, Banuelos2019}.
 
-Más recientemente, en 2023, el doctor Zamora-Méndez propone una descomposición iterativa de valores 
-propios basado en una extensión de las matrices de Hankel para múltiples señales~\cite{Zamora2023} y en 
-2024 Rodríguez-Soto, E. Barocio y colaboradores extendieron el método DMD multivariable que utiliza una 
-corrección espacio-temporal entre PMUs para mejorar los datos faltantes y outliers utilizando las 
-distancias de Mahalanobis~\cite{Rodriguez2024}. En el año actual, técnicas como el análisis 
-independiente de componentes rápido (FastICA) junto con el algoritmo de búsqueda de coincidencias no 
-lineal (NMP) ayuda a la mejora de estimación de parámetros modales a partir de datos contaminados con 
-ruido~\cite{Wang2025}.
+En 2023, Zamora-Méndez propone una descomposición iterativa en valores propios basada en matrices de
+Hankel multicanal~\cite{Zamora2023}, y en 2024 Rodríguez-Soto, Barocio y colaboradores extienden la DMD
+multivariable con una corrección espacio-temporal entre PMU que trata los datos faltantes y atípicos con
+la distancia de Mahalanobis~\cite{Rodriguez2024}. En 2025, el análisis de componentes independientes
+rápido (FastICA) junto con la búsqueda de coincidencias no lineal (NMP) mejora la estimación de los
+parámetros modales con datos ruidosos~\cite{Wang2025}.
 
-El análisis de los artículos revisados, se observa que los métodos adquirieron mayor robustez en la estimación de 
-los modos de oscilación, al pasar de técnicas univariables a multivariables, y que la tendencia actual es
-la de mejorar la estimación de los modos de oscilación. A la par, una tendencia en auge identificada es la estimación 
-de patrones espacio-temporales de las oscilaciones de baja frecuencia, que permiten caracterizar y mejorar
-la interpretación del comportamiento global del sistema frente a este tipo de oscilaciones. 
+En los artículos revisados, los métodos ganaron robustez al pasar de una señal a varias, y la tendencia
+sigue siendo mejorar la estimación de los modos. Otra tendencia creciente es estimar los patrones
+espacio-temporales de las oscilaciones, que permiten interpretar el comportamiento global del sistema.
 
 \subsection{Modos oscilatorios y modos shapes}
 
-Trudnowski en 1999 introduce un uso concreto de las técnicas multivariables, la sintonización de controles 
-\cite{Trudnowski1999}. Pero sin un diferenciador sobre las técnicas mono variables, que ya se 
-utilizaban para los mismos objetivos. En 2012, Yang y colaboradores proponen una utilidad operativa los 
-patrones espaciales calculados, proponiendo una frontera de oscilación energética \cite{Yang2012}, Jiang en 2017 
-y Li 2018 declaran el uso de para guías que controlan las conexiones en islas, lo que minimiza la propagación 
-y el impacto de los apagones en cascada provocados por las oscilaciones de baja frecuencia \cite{Jiang2017, Li2018}.
+Trudnowski introduce en 1999 un uso concreto de las técnicas multivariables, la sintonización de
+controles \cite{Trudnowski1999}, aunque sin diferenciarlas de las técnicas monovariables que ya se usaban
+para lo mismo. En 2012, Yang y colaboradores dan un uso operativo a los patrones espaciales: una frontera
+energética de la oscilación \cite{Yang2012}. Jiang en 2017 y Li en 2018 los usan como guía para separar la
+red en islas y reducir la propagación de apagones en cascada provocados por oscilaciones de baja
+frecuencia \cite{Jiang2017, Li2018}.
 
-En 2020, Li y colaboradores formulan el problema de manera holística \cite{li2020era} nombrando los modos 
-dominantes, modo shape, factores de participación y grupos coherentes, para describir las características
-dinámicas de las oscilaciones. Jiang en 2021 lo resuelve y lo conecta con tres decisiones de operación distintas 
-\cite{jiang2021}. Estos últimos tres patrones tienen dependencia espacial, por lo que no existen
-para una sola señal, validando desde un punto de vista operacional la tendencia de los algoritmos por estimar
-los patrones dinámicos de oscilación.
+En 2020, Li y colaboradores formulan el problema de forma integral \cite{li2020era}: nombran los modos
+dominantes, el modo shape, los factores de participación y los grupos coherentes como las características
+dinámicas de las oscilaciones. Ese mismo año, Jiang y colaboradores obtienen los cuatro patrones con la
+identificación estocástica por subespacios (N4SID), que en el sistema de 16 generadores resulta menos
+sensible al ruido que ERA \cite{Jiang2020}. Jiang lo resuelve en 2021 y lo conecta con tres decisiones de operación
+\cite{jiang2021}. Los tres últimos patrones son espaciales y no existen para una sola señal, lo que da un
+sustento operativo a la tendencia de estimar los patrones dinámicos.
 
-Los modos dominantes son los que tienen mayor impacto durante los fenómenos transitorios que experimenta la red, 
-de manera similar a la frecuencia y amortiguamiento estimados de los modos de oscilación dominante, los modos shape,
-factores de participación y los grupos coherentes también describen de manera significativa propiedades dinámicas
-de las oscilaciones electromecánicas del sistema, pueden contribuir a la mitigación de la oscilación y la toma de 
-decisiones de operación. 
+Los modos dominantes son los de mayor efecto en los transitorios de la red. Junto con su frecuencia y
+amortiguamiento, el modo shape, los factores de participación y los grupos coherentes describen la
+dinámica de las oscilaciones electromecánicas y ayudan a mitigarlas y a tomar decisiones de operación.
 
-Por ejemplo, los modos shape podrían ayudar a los operadores del sistema a planificar las 
-desconexiones óptimas de generadores o líneas de transmisión para aumentar la amortiguación de un modo de
-oscilación dominante. Los factores de participación pueden ayudar a aportar información de la observabilidad y la
-controlabilidad de cada generador asociado a un modo de oscilación específico, y a futuro, escoger la mejor
-ubicación del PSS para amortiguar la oscilación. Los grupos coherentes de generadores se pueden utilizar para dividir
-la red eléctrica completa en islas independientes, disminuyendo así, el riesgo de la propagación de apagones en 
-cascada causadas por las oscilaciones electromecánicas con amplitud creciente \cite{Jiang2017, Li2018, li2020era, jiang2021}. 
+Por ejemplo, el modo shape puede ayudar a planear la desconexión de generadores o líneas para aumentar el
+amortiguamiento de un modo dominante. Los factores de participación informan sobre la observabilidad y la
+controlabilidad de cada generador en un modo y pueden orientar la ubicación de un PSS. Los grupos
+coherentes permiten dividir la red en islas independientes y reducir el riesgo de apagones en cascada por
+oscilaciones de amplitud creciente \cite{Jiang2017, Li2018, li2020era, jiang2021}.
 
-La estimación de estos patrones varia según la técnica principal usada para la primera estimación de los modos de 
-oscilación, y algunos autores usa métodos diferentes del principal para estimar los patrones dinámicos, lo cual divide 
-a las familias de algoritmos en grupos, las que estiman los patrones dinámicos de manera directa y los que lo
-hacen de manera indirecta o usan otro método diferente del principal para estimar los patrones dinámicos. Con estas 
-observaciones, y usando una base de 29 artículos multivariables revisados, se propone una clasificación de los artículos en función de 
-los patrones dinámicos estimados, como se observa en la \ref{fig:patrones_dinamicos}.
+La estimación de estos patrones depende de la técnica que estima los modos, y algunos autores usan otro
+método para los patrones. Por eso los algoritmos se dividen en los que estiman los patrones de forma
+directa y los que los obtienen de forma indirecta o con otro método. Con este criterio y una base de 30
+artículos multivariables revisados, la \ref{fig:patrones_dinamicos} clasifica los artículos según los
+patrones dinámicos que estiman.
 
 \begin{figure}[h!]
     \centering
@@ -215,11 +176,9 @@ los patrones dinámicos estimados, como se observa en la \ref{fig:patrones_dinam
 \end{figure}
 
 
-El enfoque de los patrones dinámicos es una herramienta para entender el comportamiento espacio temporal
-de la oscilación en el sistema eléctrico de potencia, como se ve en la \ref{fig:patrones_dinamicos}.
-La estimación de estos patrones varia dependiendo de la técnica utilizada, por lo que es importante 
-conocer las características de cada técnica para poder elegir la más adecuada para el análisis de los 
-datos de PMUs.   
+Los patrones dinámicos describen el comportamiento espacio-temporal de la oscilación
+(\ref{fig:patrones_dinamicos}); como su estimación depende de la técnica, conviene conocer las
+características de cada una para elegir la adecuada para los datos de las PMU.
 
 
 \subsection{Modos, modos shapes y factores de participación}
@@ -230,7 +189,7 @@ datos de PMUs.
     \label{fig:clasificacion_tecnicas} 
 \end{figure}
 
-Las dos clasificaciones presentadas responden preguntas distintas sobre el mismo conjunto de 29 trabajos. 
+Las dos clasificaciones presentadas responden preguntas distintas sobre el mismo conjunto de 30 trabajos. 
 La \ref{fig:clasificacion_tecnicas} ordena las técnicas según el objeto que estiman a partir de la 
 matriz de datos $P\times N$, y separa las familias paramétricas, que estiman un modelo de polos —y con él frecuencia y 
 amortiguamiento—, de las no paramétricas, que descomponen los datos sin ese modelo \cite{Thambirajah2010}. La
@@ -240,24 +199,25 @@ construido el método; la segunda, qué produce.
 
 \subsection{Patrones dinámicos de oscilación}
 
-Del cruce de ambas figuras se obtiene el panorama siguiente. El modo shape es el patrón más extendido: lo calculan 
+Al cruzar ambas figuras, el modo shape es el patrón más extendido: lo calculan 
 Trudnowski y Hauer mediante Prony multiseñal \cite{Trudnowski1999}, Susuki y Mezić mediante modos de Koopman 
 \cite{Susuki2014}, Tashman y Venkatasubramanian mediante Fourier multidimensional \cite{Tashman2014} y Esquivel Prado 
 y Jurado mediante funciones ortogonales empíricas particionadas \cite{Esquivel2015}. Los índices de participación 
 aparecen junto al modo shape en Yang y Rehtanz con SVD compleja \cite{Yang2012}, en Zamora y Paternina con filtros 
 Taylor-Fourier \cite{Zamora2017} y en Bañuelos y Nuño-Ayón con ajuste espectral \cite{Banuelos2019}. Los grupos 
 coherentes los calculan Arvizu y Messina mediante mapas de difusión~\cite{Arvizu2016} y, junto con el modo shape, 
-Jiang y Yuan~\cite{Jiang2017} y Li y Cui~\cite{Li2018} mediante descomposiciones wavelet multicanal. Solo tres 
+Jiang y Yuan~\cite{Jiang2017} y Li y Cui~\cite{Li2018} mediante descomposiciones wavelet multicanal. Solo cuatro 
 métodos entregan los tres patrones espaciales con métrica propia: la descomposición dinámica de modos de Barocio y
-Messina~\cite{Barocio2015}, la realización del eigensistema de Li y Jiang \cite{li2020era} y la proyección variable
+Messina~\cite{Barocio2015}, la realización del eigensistema de Li y Jiang \cite{li2020era}, la identificación
+estocástica por subespacios de Jiang y Yuan \cite{Jiang2020} y la proyección variable
 optimizada de Jiang y Kou \cite{jiang2021}.
 
-Situados esos tres métodos sobre la \ref{fig:clasificacion_tecnicas}, se advierte que pertenecen a las familias de
+Situados esos cuatro métodos sobre la \ref{fig:clasificacion_tecnicas}, se advierte que pertenecen a las familias de
 realización en espacio de estados y del operador de Koopman. La familia de predicción lineal, Prony multiseñal
 y Tufts-Kumaresan (TK), no registra ninguno, pese a ser la de origen del primer método aplicado a
-sistemas de potencia que combina solución en forma cerrada con ventanas cortas de \emph{ringdown}. Que otras dos
-familias sí resuelvan el problema indica que no se trata de una limitación de la predicción lineal, ya que sus
-formulaciones multivariables se han orientado a mejorar la exactitud de la frecuencia y el amortiguamiento.
+sistemas de potencia que combina solución en forma cerrada con ventanas cortas de \emph{ring-down}. Que otras dos
+familias sí resuelvan el problema sugiere que no es una limitación de la predicción lineal, sino que sus
+formulaciones multivariables se han orientado a la exactitud de la frecuencia y el amortiguamiento.
 Matrix Pencil no pertenece a esta familia: no estima los coeficientes de una recurrencia, sino los eigenvalores
 del par de matrices de Hankel desplazadas \cite{hua1990}, que admiten la misma factorización en matrices de
 observabilidad, de estado y de controlabilidad de la que ERA obtiene sus polos \cite{brunton2022}; por ello se
@@ -355,17 +315,17 @@ orden del predictor, y para comparar los criterios de truncamiento con el rango 
 índices de participación y grupos coherentes; refinamiento por proyección variable (TK-Opt).
 \item \textbf{Validación:} sistema de 16 generadores y 68 nodos; comparación con Prony
 multiseñal, ERA y Matrix Pencil, y de los patrones con el análisis de eigenvalores del modelo linealizado.
-Además, sistema interconectado de 190 nodos y 46 máquinas en escenarios de baja inercia y con distintos
-ajustes de los controles de las máquinas.
+Además, sistema interconectado de 190 nodos y 46 máquinas en escenarios de baja inercia.
 \item \textbf{Análisis de resultados} y redacción de la tesis.
 \end{enumerate}
 
 \section{Cronograma de actividades}
 
-La \ref{tab:cronograma} presenta la planeación de actividades del periodo de 24 meses,
-de enero de 2025 a diciembre de 2026.
+La \ref{tab:cronograma} presenta las actividades del periodo de enero de 2025 a diciembre de 2026.
 
 \input{diagramas/cronograma_completo.tex}
+
+\vspace{10pt}
 
 \chapterbibliography 
 

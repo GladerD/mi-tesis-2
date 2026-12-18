@@ -9,7 +9,7 @@
 \section{Conclusiones generales}
 \label{sec:c4_conclusiones}
 
-\paragraph{Formulación multicanal.} A partir de las nuevas implementaciones de sistemas de monitoreo de area amplia
+A partir de las nuevas implementaciones de sistemas de monitoreo de area amplia
 basada en dispositivos de medición fasorial (PMU), la intención de estas implementacion es concentrar las mediciones
 en un solo punto para poder analizarlas de manera conjunta, la propuesta de esta tesis
 aprovecha esta característica para proponer un algoritmo de indentificación modal que 
@@ -18,21 +18,74 @@ el algoritmo propuesto permite monitorear de manera continua el comportamiento d
 propios del sistema eléctrico, permitiendo identificar de manera temprana la aparicion de modos con bajo amortiguamineto,
 modos creciente y modos que pueden afectar la estabilidad del sisteme eletrico. 
 
+ El explorar los diferentes metodos de truncamiento de la SVD, nos permitio determinar
+que estos metodos dependen de tener conocimiento previo del numero de modos, conocimiento del nivel del ruido, valores
+no dispiibles al momento de la identificacion, determinar un orden basado en el modelo y de bajo rango, permite sobreestimar el sistmea, 
+ya que durante un proceso transsitorio solo se suelen exitar una cantidad pequeña de modos, el presentar las diferentes implementacion
+permiten determinar de manera correcta los modos dominantes del sistema electrico en condiciones 
+de ruido de medicion y de condiciones de falla. 
+
+Como se pudo observar en los resultados de las simulaciones, el error identificado en el vector de
+prediccion lineal, ya que es un error que se introduce y no se elimina mediante la svd, este sesgo es consante en cada estiamcion, y
+se ve reflejada mayormente en el amortguamiento de los modos, el proponer un proceso de optimizacion para refinar
+los polos y por ende los modos identificados, permite reducir el error de prediccion y obtener una mejor estimacion de los modos del sistema 
+electrico.
+
+La propuesta principal de esta tesis es la de identifica de de manera holistica los patrones dinamicos
+que caracterizan a las oscilaciones electromecanicas del sistema electrico. Los modos dominantes identificados en los casos de estudio,
+permiten determinar el estado del sistema durante procesos de falla, y determinar de manera temprana la aparicion de modos con bajo 
+amortiguamiento, modos crecientes y modos que pueden quitar confiabilidad al sistema electrico. Los modos shape identificados
+permiten determinar la fase con la cual estan osilando los generadores del sistema desfase propio de cada modo exitado durante la falla, los
+factores de particiáción ayudan a determinar la contribiuacion de cada generador en la cada modo propio del sistema durante la falla, y
+los grupos coherentes perminten determinar que generadores estan oscilando de manera conjunta, de manera global y no propio de cada modo. 
+Esta interpretacion de los modos identificados permite tomar acciones de control, determinar funciones por bloqueo de oscilaciones para los equipos
+de protección, plantear esquemas de accion remedial ante este tipo de oscilaciones, plantear esquemas de separcion por islas electricas, implementados
+mediante un esquema de proteccion de area amplia.  
+
+ El caso de estudio III, nos presenta un escenario mas realista del sistema electrico, ya que se sustituye la inercia de los 
+generadores sincronos por la inercia virtual de los generadores eolicos que se interconectan al sistema electrico mediante convertidores de 
+potencia. Esta disminucion en la inercia del sistema electrico, permite que los modos sean afectados en frecuencia y amortiguamiento, y no solo depende
+de tanta inercia del sistema es removida, si no que tambien depende de la ubicacion de los generaores eolicos, ya que si se interconectan en 
+zonas debilies de inercia o saturas por los flujos y condiciones operativas del sistema, las afetaciones a los modos puede ser mas severa. 
 
 
-\paragraph{Refinamiento.} hola hola
-
-\paragraph{Patrones dinámicos.} 
-
-\paragraph{Inercia y controles.}
 
 \section{Aportaciones}
 \label{sec:c4_aportaciones}
+Las principales aportaciones de esta tesis son:
 
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
 
+\item Se mejoro el algoritmo de TK para la identificacion de los modos electromecanicos,
+usando multiples mediciones de PMU de manera conjunta, para estimar un solo conjunto de modos globales al sistema electrico.
+
+\item El uso de la metodologia para la implemetancion de algoritmo basado en TK para estimar los patrones dinamicos de los modos exitados en el sistema electrico, 
+durante procesos de falla. Con un paso extra de optimizacion para refinar los polos y por ende los modos identificados. 
+
+\item La creacion de casos de estudio para evaluar la estabilidad del sistema electrico y validar el algoritmo propuesto, duarante diferentes escenarios
+falla y condiciones de operacion del sistema electrico, incluyendo la reduccion de inercia debido a la generacion eolica basada en convertidores de potencia,
+
+\item La publicacion del articulo: \textbf{G.D. Hernández-Reyes, J.J. Nuño-Ayón, C. A.López de Alba},
+``Identificación de modos de oscilación electromecánicos mediante un algoritmo Tufts-Kumaresan multivariable'', Reunion Internacional de Verano
+de Potencia, Aplicaciones Industriales y Reunion Internacional de Otoño de Comuniacaciones y Computación,, RVP-AI/ROC\&C 2026, Julio 2026. 
+
+\end{enumerate}
 
 \section{Trabajos futuros}
 \label{sec:c4_futuro}
+
+Los trabajos futuros de esta tesis son: 
+
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{2pt}
+
+\item Ampliar la estimacion de los coefeicentes de predicción lineal para correjir los datos faltantes y canales perdidos.
+\item Mejorar los tiempos de optimizacion para una implementación en tiempo real o monitoreo en linea.
+\item Comparar con otros modelos de generacion basada en convertidores de potencia y hacer estudios de estabildad
+con el algortimo propuesto.  
+\item Comparar con señales de sistemas electricos reales durante condiciones de falla o contingencia.
+\item Implementar simulaciones con esquemas de proteccion de area amplia basadas en el algoritmo propuesto. 
+    
+\end{enumerate}
 
 
 

@@ -50,7 +50,7 @@ optimización con restricciones de subespacio.
 
 
 
-\section{Dinámica de Oscilaciones Electromecánicas}
+\section{Oscilaciones electromecánicas}
 \label{sec:dinamica}
 
 En esta parte se presentan los conceptos de estabilidad del ángulo
@@ -62,7 +62,7 @@ Por último, el modelo clásico multimáquina linealizado permite presentar la s
 que es la base para el análisis de las señales medidas por PMU, que son una combinación
 lineal de los estados del sistema, sumado a variables realistas de un modelo basado en mediciones. 
 
-\subsection{Estabilidad del ángulo del rotor y estabilidad de pequeña señal}
+\subsection{Estabilidad del ángulo del rotor}
 \label{subsec:estabilidad_angulo}
  
 En un sistema interconectado, los generadores síncronos giran a una misma velocidad, se dice que están en sincronismo. La \emph{estabilidad del ángulo del rotor} es la capacidad
@@ -94,7 +94,7 @@ generadores interconectados a permanecer en sincronismo reciben el nombre de
 amortiguamiento \cite{rogers2025}.
 % y el intervalo de interés es del orden de 10 a 20 s después de la perturbación~\cite{Kundur2004}
 
-\subsubsection{Ecuación de oscilación y modelo clásico del generador}
+\subsubsection{Modelo clásico del generador}
 
 El movimiento del rotor obedece la segunda ley de Newton para la rotación: la
 diferencia entre el par mecánico que entrega la turbina y el par electromagnético
@@ -102,18 +102,18 @@ que impone la red acelera o frena la masa giratoria. Expresada en potencias y en
 por unidad, esta ley es la \emph{ecuación de oscilación} (\emph{swing
 equation}) \cite{machowski2020}:
 \begin{equation}
-    M\,\frac{d\Delta\omega}{dt} = P_m - P_e - D\,\Delta\omega,
+    M_g\,\frac{d\Delta\omega}{dt} = P_m - P_e - D\,\Delta\omega,
     \qquad
     \frac{d\delta}{dt} = \Delta\omega ,
     \label{eq:swing_mach}
 \end{equation}
 donde $\delta$ es el ángulo del rotor medido respecto de una referencia que gira
 a velocidad síncrona, $\Delta\omega=\omega-\omega_s$ es la desviación de
-velocidad, $M$ es el coeficiente de inercia, $D$ el coeficiente de
+velocidad, $M_g$ es el coeficiente de inercia, $D$ el coeficiente de
 amortiguamiento, y $P_m$, $P_e$ las potencias mecánica y eléctrica. El
 coeficiente de inercia se relaciona con la \emph{constante de inercia} $H$,
 la energía cinética que almacena el rotor a velocidad síncrona dividida entre
-la potencia base, en segundos, con $M=2H/\omega_s$. El término $D\Delta\omega$
+la potencia base, en segundos, con $M_g=2H/\omega_s$. El término $D\Delta\omega$
 agrupa los efectos que se oponen a la diferencia de velocidad; la fuente
 principal de amortiguamiento en el generador son los devanados amortiguadores,
 en los que se inducen corrientes cada vez que la velocidad del rotor difiere de
@@ -143,10 +143,10 @@ constantes, la red puede reducirse a los nodos internos de los generadores
 \end{equation}
 donde $G'_{ik}+jB'_{ik}$ es el elemento $ik$ de la matriz de admitancias reducida.
 La ecuación \eqref{eq:Pe_clasico} hace explícito un hecho que será importante:
-la potencia eléctrica depende sólo de las diferencias entre ángulos, de
+la potencia eléctrica depende solo de las diferencias entre ángulos, de
 modo que el sistema puede oscilar de manera conjunta.
  
-Los generadores representados con el modelo clásico exhiben sólo oscilaciones
+Los generadores representados con el modelo clásico exhiben solo oscilaciones
 electromecánicas \cite{rogers2025}; los modelos detallados y los controles
 (regulador de voltaje, gobernador, estabilizador de potencia) modifican su
 frecuencia y su amortiguamiento y añaden modos propios, pero la naturaleza de las
@@ -154,7 +154,7 @@ oscilaciones electromecánicas se conserva \cite{rogers2025}. Por eso este
 nivel de modelado basta para fijar la estructura de las señales que se
 identifican en este trabajo.
 
-\subsection{Una máquina conectada a una barra infinita}
+\subsection{Máquina bus infinito}
 \label{subsec:una_maquina}
  
 El caso de un generador conectado a una barra infinita, una red tan fuerte que
@@ -168,9 +168,9 @@ Sus raíces son
 \begin{equation}
     \lambda_{1,2} = \alpha \pm j\Omega,
     \qquad
-    \alpha = -\frac{D}{2M},
+    \alpha = -\frac{D}{2M_g},
     \qquad
-    \Omega = \sqrt{\frac{K_E}{M} - \Bigl(\frac{D}{2M}\Bigr)^{2}},
+    \Omega = \sqrt{\frac{K_E}{M_g} - \Bigl(\frac{D}{2M_g}\Bigr)^{2}},
     \label{eq:raices_smib}
 \end{equation}
 donde $\Omega$ es la frecuencia de la oscilación (rad/s) y $\alpha$ el
@@ -180,8 +180,8 @@ coeficiente de amortiguamiento (1/s). La razón de amortiguamiento
     \label{eq:zeta_smib}
 \end{equation}
 mide qué tan rápido decae la amplitud de un periodo a otro; con ella, la
-frecuencia natural no amortiguada es $\Omega_{nat}=\sqrt{K_E/M}$,
-$\zeta=D/(2\sqrt{K_E M})$ y la respuesta libre es
+frecuencia natural no amortiguada es $\Omega_{nat}=\sqrt{K_E/M_g}$,
+$\zeta=D/(2\sqrt{K_E M_g})$ y la respuesta libre es
 \cite[Ecs.~(5.51)--(5.54), p.~216]{machowski2020}
 \begin{equation}
     \Delta\delta(t) = \frac{\Delta\delta_0}{\sqrt{1-\zeta^{2}}}\,
@@ -192,7 +192,7 @@ $\zeta=D/(2\sqrt{K_E M})$ y la respuesta libre es
  
 La analogía mecánica hace evidente el significado de cada término: el sistema
 generador-barra infinita se comporta como si fuera un resorte electromagnético, en
-el que la masa equivale a la inercia $M$, la rigidez del resorte al coeficiente
+el que la masa equivale a la inercia $M_g$, la rigidez del resorte al coeficiente
 sincronizante $K_E$ y el amortiguador al coeficiente $D$
 \cite{machowski2020}. A diferencia de un resorte mecánico, éste
 es no lineal: $K_E$ depende del ángulo de operación, de modo que una red más
@@ -255,7 +255,7 @@ $\mathbf{A}$ es real, los complejos aparecen en pares conjugados
 \cite{machowski2020}. Dos propiedades de la estructura de
 \eqref{eq:statespace} explican cuántos modos electromecánicos hay:
 \begin{enumerate}
-    \item Como $P_{e,i}$ depende sólo de diferencias angulares, cada fila de
+    \item Como $P_{e,i}$ depende solo de diferencias angulares, cada fila de
           $\mathbf{K}$ suma cero y $\mathbf{K}$ es singular
           \cite{machowski2020}; la matriz $\mathbf{M}^{-1}\mathbf{K}$
           tiene un eigenvalor nulo, asociado a la necesidad de una referencia
@@ -271,7 +271,7 @@ electromecánicos, uno menos que el número de generadores
 semiplano izquierdo y la estabilidad de pequeña señal exige que todos los
 eigenvalores tengan parte real negativa.
  
-\subsection{Solución modal}
+\subsection{Solución analítica}
 \label{subsec:solucion_modal}
  
 Sea $\{\lambda_k\}_{k=1}^{2n_g}$ el espectro de $\mathbf{A}$, con eigenvectores
@@ -338,7 +338,7 @@ puente entre la física y el procesamiento de señales: justifica, desde las
 ecuaciones de oscilación, el modelo de suma de exponenciales amortiguadas que
 adoptan los algoritmos de las secciones siguientes, en lugar de postularlo.
  
-\subsection{Tipos de modos y su observación mediante sincrofasores}
+\subsection{Modos de oscilación}
 \label{subsec:tipos_modos}
  
 Los modos electromecánicos se clasifican según los generadores que participan.
@@ -357,7 +357,7 @@ Según su causa, la respuesta medida en un sistema de potencia puede ser
 \cite{rogers2025}: (i)~\emph{ambiente}, la respuesta continua a las
 pequeñas variaciones aleatorias de la carga; (ii)~\emph{transitoria}, la que
 sigue a una perturbación súbita (falla, disparo de línea o de generador), cuya
-parte final, en la que sólo quedan los modos oscilatorios, se llama
+parte final, en la que solo quedan los modos oscilatorios, se llama
 {\emph{ring-down}}; y (iii)~\emph{forzada}, debida a una entrada externa
 periódica. Inmediatamente después de una gran perturbación la respuesta es
 fuertemente no lineal, pero le siguen oscilaciones que decaen y que pueden
@@ -366,7 +366,9 @@ modelarse como la respuesta libre de un sistema lineal
 oscilaciones finales alrededor del nuevo punto de equilibrio son esencialmente
 lineales \cite{rogers2025}. En ese régimen es válido
 \eqref{eq:measured_modal}.
- 
+
+\subsubsection{Mediciones sincrofasoriales}
+\label{subsec:modelo_medicion}
 Las unidades de medición fasorial (PMU) entregan fasores de voltaje y corriente,
 frecuencia y potencias sincronizados mediante el sistema de posicionamiento global
 (GPS), típicamente a 30, 50 o 60
@@ -380,9 +382,6 @@ primeros ciclos de la oscilación, típicamente de 5 a 20~s
 \cite{messina2009cap1}, \cite{machowski2020}, y requiere varios
 ciclos del modo más lento; por ejemplo, para un modo cercano a 0.3~Hz se necesitan
 al menos 7~s de datos \cite[p.~291]{rogers2025}.
- 
-\subsubsection{Modelo de medición con ruido}
-\label{subsec:modelo_medicion}
  
 La diferencia fundamental entre el análisis modal basado en un modelo y el basado
 en mediciones es que el segundo debe incluir las fuentes de ruido
@@ -409,7 +408,7 @@ donde $q_n$ es el ruido de proceso filtrado por el propio sistema. Para que el
 del ruido ambiente \cite{rogers2025}, y se considera deseable una
 relación señal a ruido (SNR) superior a 20~dB \cite{rogers2025}.
  
-En este trabajo las señales de prueba se contaminan sólo con ruido de medición
+En este trabajo las señales de prueba se contaminan solo con ruido de medición
 blanco gaussiano $w_i[n]$, que corresponde a $\mu_n$ en \eqref{eq:ringdown_ruido};
 el ruido de proceso filtrado, que es coloreado, queda fuera del banco sintético.
 
@@ -418,7 +417,7 @@ el ruido de proceso filtrado, que es coloreado, queda fuera del banco sintético
 
 
 
-\section{Algoritmo Tufts-Kumaresan Multivariable (Multi-TK)}
+\section{Algoritmo Tufts-Kumaresan multivariable (Multi-TK)}
 \label{sec:multitk}
 
 
@@ -467,7 +466,7 @@ rango $r$ de la matriz de datos; las \emph{estimadas} son los polos $\hat z_k$ y
 amplitudes $\hat a_{i,k}$, y con ellas se \emph{calculan} $f_k$, $\zeta_k$, los
 modos shape, los índices de participación y los cosenos directores.
 
-\subsection{Predicción lineal de una suma de exponenciales}
+\subsection{Predicción lineal}
 \label{subsec:LP}
 
 Un predictor lineal hacia adelante de orden $p$ estima cada muestra con las $p$ anteriores, 
@@ -515,7 +514,7 @@ fuera, en las posiciones recíprocas conjugadas $1/z_k^{*}$
 \cite{Marple}. Esta asimetría es la que Tufts y Kumaresan usan para
 separar los polos de la señal de los del ruido.
 
-\subsection{Método de Tufts--Kumaresan para una señal}
+\subsection{Algoritmo Tufts-Kumaresan univariable }
 \label{subsec:TK_univariable}
 
 Con ruido en los datos, la solución de mínimos cuadrados de la predicción de orden
@@ -545,9 +544,9 @@ escribir \eqref{eq:LP_backward} con $e^{b}[n]=0$:
 
 La formulación original conjuga las muestras \cite{Tufts1982, Marple}; con datos reales 
 la conjugación no tiene efecto. Se aplica la descomposición en valores singulares (SVD), 
-$\mathbf{A}=\sum_{k=1}^{L}\sigma_k\mathbf{u}_k\mathbf{v}_k^{H}$, y se llega a la
+$\mathbf{A}=\sum_{k=1}^{L}s_k\mathbf{u}_k\mathbf{v}_k^{H}$, y se llega a la
 \emph{solución de rango $M$ y norma mínima}, 
-$\mathbf{b}=-\sum_{k=1}^{M}\sigma_k^{-1}(\mathbf{u}_k^{H}\mathbf{h})\,\mathbf{v}_k$
+$\mathbf{b}=-\sum_{k=1}^{M}s_k^{-1}(\mathbf{u}_k^{H}\mathbf{h})\,\mathbf{v}_k$
           \cite[Ec.~(11.74), p.~292]{Marple}.
 Después se calculan las $L$ raíces $\rho_k$ de
           \begin{equation}
@@ -574,7 +573,7 @@ Tres supuestos del método se arrastran a todo lo que sigue:
           vector de \eqref{eq:backward_pred} contienen el mismo ruido.
 \end{itemize}
 
-\subsection{Implementación multicanal}
+\subsection{Extensión a múltiples señales}
 \label{subsec:Sis_Mul}
 
 Para $P$ canales de $N$ muestras, el modelo con ruido de medición $w_i[n]$ es
@@ -623,13 +622,13 @@ canal conserva como propio son sus amplitudes $a_{i,k}$, que se estiman después
 Con la SVD
 \begin{equation}
     \mathbf{A}_{\text{multi}} = \mathbf{U}\,\boldsymbol{\Sigma}\,\mathbf{V}^H
-    =\sum_{k=1}^{L}\sigma_k\,\mathbf{u}_k\mathbf{v}_k^{H},
-    \qquad \sigma_1\ge\cdots\ge\sigma_L\ge0,
+    =\sum_{k=1}^{L}s_k\,\mathbf{u}_k\mathbf{v}_k^{H},
+    \qquad s_1\ge\cdots\ge s_L\ge0,
     \label{eq:svd}
 \end{equation}
 la solución de mínimos cuadrados de norma mínima y rango $r$ es
 \begin{equation}
-    \boxed{\mathbf{b} = -\sum_{k=1}^{r} \sigma_{k}^{-1}
+    \boxed{\mathbf{b} = -\sum_{k=1}^{r} s_{k}^{-1}
     \left(\mathbf{u}_{k}^{H}\mathbf{h}_{\text{multi}}\right) \mathbf{v}_{k}}
     =-\mathbf{V}_r\boldsymbol{\Sigma}_r^{-1}\mathbf{U}_r^{H}\mathbf{h}_{\text{multi}},
     \label{eq:solution_final}
@@ -686,7 +685,7 @@ reportan un umbral de alrededor de 8~dB de SNR por debajo del cual la separació
 
 
 
-\section{TK-Opt}
+\section{Algoritmo Tufts-Kumaresan multivariable optimizado (Multi-TK-Opt)}
 \label{sec:varpro}
 
 
@@ -705,7 +704,7 @@ incorpora a Multi-TK.
 Los siguientes resultados establecen que el paso lineal está sesgado y que el sesgo recae
 sobre todo en el amortiguamiento: el \emph{ruido en la matriz.} $\mathbf{A}_{\text{multi}}$ 
 y $\mathbf{h}_{\text{multi}}$ se construyen con las mismas muestras ruidosas. Mínimos 
-cuadrados es insesgado sólo si el error está únicamente en el vector objetivo 
+cuadrados es insesgado solo si el error está únicamente en el vector objetivo 
 \cite[Propiedad~1, p.~415]{haykin2014}; con ruido aditivo, la secuencia deja de ser 
 autorregresiva y pasa a ser autorregresiva de promedio móvil (ARMA)
 \cite[Ec.~(7.13), pp.~224--225]{kay1988}. El \emph{sesgo crece 
@@ -836,24 +835,25 @@ continuación; la combinación es la propuesta de esta tesis:
           pueden imponerse, sin dar valores \cite[p.~2619]{borden2014}, y Jiang et al. no usan
           restricciones \cite[Ec.~(1), p.~3]{jiang2021}.
     \item \textbf{Optimización.} Levenberg--Marquardt \eqref{eq:lm} sobre \eqref{eq:varpro} con todos
-          los candidatos y el jacobiano \eqref{eq:jacobiano_varpro} (Anexo~\ref{anx:gnlm}).
+          los candidatos y el jacobiano \eqref{eq:jacobiano_varpro}; el proceso termina cuando la
+          reducción relativa del costo en una iteración es menor que $10^{-6}$ (Anexo~\ref{anx:gnlm}).
     \item \textbf{Selección.} Sobre los polos refinados se aplican la admisibilidad
           $f_{\min}\le f_k\le f_{\max}$, la agrupación por resolución y la energía modal de la
-          Sección~\ref{subsec:seleccion}.
+          Sección~\ref{subsec:seleccion}, con las amplitudes de la base completa del paso 5.
     \item \textbf{Salida.} Los modos dominantes y sus amplitudes
           $\hat{\mathbf{B}}=\boldsymbol{\Psi}^{+}(\hat{\boldsymbol{\lambda}})\mathbf{X}$, calculadas con
           la base completa: los términos aperiódicos y los polos que quedan fuera de la banda se
           conservan en $\boldsymbol{\Psi}$ pero no se reportan.
 \end{enumerate}
-Refinar todos los candidatos, y no sólo los dominantes, es el orden de la DMD optimizada, que ajusta
+Refinar todos los candidatos, y no solo los dominantes, es el orden de la DMD optimizada, que ajusta
 todos los valores propios del orden elegido \cite[p.~383]{askham2018}, y de OptVarPro, cuyo orden
 sobrestimado agrega modos triviales que absorben lo que no es modal \cite[p.~4]{jiang2021}. La razón
-es la condición de máxima verosimilitud: VarPro lo es sólo con el modelo correcto. Si se refinan
+es la condición de máxima verosimilitud: VarPro lo es solo con el modelo correcto. Si se refinan
 únicamente los dominantes, la parte de las señales que explican los términos aperiódicos y los modos
 no seleccionados queda en el residuo, y el optimizador mueve los modos dominantes para absorberla. En
 el Caso~III del Capítulo~\ref{cap:resultados} ese refinamiento reducía el costo y alejaba el
 amortiguamiento del modelo lineal; con todos los candidatos, el error del modo de \SI{0.434}{\hertz}
-con 20~dB baja de 8.79 a 2.04~p.p. (Sección~\ref{subsec:c3_comparacion}).
+con 20~dB baja de 8.79 a 2.04~p.p.
 
 Se usa una cota de referencia para juzgar la calidad de la estimación de los polos 
 y de las amplitudes. La varianza de un estimador insesgado está acotada por la cota 
@@ -871,12 +871,12 @@ sobre canales se debe a que sus ruidos son independientes. La cota de cada
 parámetro es el elemento diagonal de $\mathbf{I}^{-1}(\boldsymbol{\theta})$, y la de
 $f_k$ y $\zeta_k$ se obtiene con la regla de transformación de parámetros
 \cite[Ec.~(3.16), p.~37]{kay1993}. La CRLB es la referencia con que el banco sintético 
-juzga si un estimador es bueno, y no sólo mejor que otro.
+juzga si un estimador es bueno, y no solo mejor que otro.
 
 La incorporación de VarPro en Multi-TK descansa en dos supuestos adicionales. VarPro es de máxima 
-verosimilitud sólo con ruido blanco gaussiano y el modelo correcto; con ruido coloreado o con un modo
+verosimilitud solo con ruido blanco gaussiano y el modelo correcto; con ruido coloreado o con un modo
 de menos, minimiza otro funcional. El problema no es convexo; el refinamiento
-llega al mínimo global sólo si Multi-TK entrega todos los modos cerca de él.
+llega al mínimo global solo si Multi-TK entrega todos los modos cerca de él.
 
 
 
@@ -998,7 +998,8 @@ mejor las señales.
 \emph{Energía modal.} Los estimadores con orden sobredimensionado entregan modos
 físicos mezclados con modos triviales \cite{jiang2021}. La energía del modo $k$
 en el canal $i$ se calcula con su componente reconstruida,
-$x_{k,i}[n]=2\operatorname{Re}\{b_{k,i}z_k^{\,n}\}$, y se compara con la del modo de
+$x_{k,i}[n]=2\operatorname{Re}\{a_{i,k}z_k^{\,n}\}$, con las amplitudes estimadas con todos los polos
+del ajuste (en TK-Opt, también los términos aperiódicos), y se compara con la del modo de
 mayor energía en ese canal \cite{rao2023, rogers2025}:
 \begin{equation}
     E_{k,i}=\sum_{n=0}^{N-1}x_{k,i}^2[n],\qquad
@@ -1090,7 +1091,7 @@ análisis de pequeña señal,
 que combina la actividad del estado en el modo (eigenvector derecho) con su
 efecto sobre él (eigenvector izquierdo) y exige conocer $\mathbf{A}$
 \cite{kundur1994}, \cite{machowski2020}. El índice empírico
-mide sólo observabilidad relativa, porque con mediciones de ring-down sólo se
+mide solo observabilidad relativa, porque con mediciones de \emph{ring-down} solo se
 accede al eigenvector derecho \eqref{eq:shape_link}. Los métodos que estiman una
 realización de estado, como ERA, recuperan el factor formal con los eigenvectores
 de la matriz realizada \cite{li2020era}; los de ajuste de amplitudes, como
@@ -1120,7 +1121,7 @@ d_{ij} = \frac{\sum_{h=1}^{K} \varphi_{ih}\varphi_{jh}}{\sqrt{\sum_{h=1}^{K}\var
 \label{eq:coseno_li}
 \end{equation}
 Como las amplitudes \eqref{eq:amp_fase} son complejas, en este trabajo se usa la
-extensión \textbf{[esta tesis]}
+extensión, propuesta de esta tesis,
 \begin{equation}
 d_{ij} = \frac{\operatorname{Re}\left(\mathbf{g}_i^{H}\mathbf{g}_j\right)}{\|\mathbf{g}_i\|_2\,\|\mathbf{g}_j\|_2} \in [-1,1],
 \label{eq:coseno_complejo}
@@ -1157,7 +1158,7 @@ partición depende, por lo tanto, del conjunto de modos con que se calcula
 $\mathbf{d}$.
 
 La estimación de los patrones dinámicos descansa en tres supuestos. El modo shape \eqref{eq:shape_link} es la
-proyección del eigenvector derecho sólo si el sistema es lineal en la
+proyección del eigenvector derecho solo si el sistema es lineal en la
 ventana y cada canal es una combinación de estados. Con mediciones que
 mezclan estados, el modo shape estimado no es una fila del eigenvector.
 El índice \eqref{eq:participacion} no puede sustituir al factor de participación
@@ -1190,7 +1191,7 @@ seleccionar los modos dominantes (Sección~\ref{subsec:varpro_init}):
     \label{fig:metodologia}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[htbp]% [version espacios] antes [p]: comparte la pagina con texto
     \centering
     \input{diagramas/diagrama_metodo_tkopt.tex}
     \caption{Diagrama de flujo de TK-Opt: candidatos de Multi-TK con la regla FBEP, incluidos los
@@ -1249,9 +1250,16 @@ Sección~\ref{subsec:prueba_ruido}, con $K=4$ y $P=8$: los ocho canales sin ruid
 los ocho canales con SNR de 30, 20 y 10~dB. Para el canal 1, la desviación estándar del ruido es
 0.5, 1.6 y 4.9~\% del pico del canal.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_senales_prueba.pdf}
+    % [version espacios] paneles (a)-(d) en 2x2, recortados del mismo PDF; la columna derecha
+    % comparte el eje vertical y la fila inferior el eje de tiempo
+    {\offinterlineskip\hbox{%
+    \vtop{\hbox{\includegraphics[scale=0.735,trim=0 326 0 0.5,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=0 125.5 0 200.5,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=0 0 0 396,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}}\hspace{6pt}%
+    \vtop{\hbox{\includegraphics[scale=0.735,trim=26 226 0 101,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}
+          \hbox{\includegraphics[scale=0.735,trim=26 0 0 301,clip]{figuras/Capitulo2/Cap2_senales_prueba.pdf}}}}}
     \caption{Señales de prueba del banco: (a) los canales sin ruido; (b)--(d) los canales 
     con ruido blanco gaussiano de 30, 20 y 10~dB.}
     \label{fig:senales_prueba}
@@ -1269,11 +1277,11 @@ y selección del subconjunto de pares polo--residuo que mejor modela las señale
 \cite{kumaresan1984}; \emph{matrix pencil} \cite{hua1990} con la formulación multicanal
 de \cite{Almunif2020}; y ERA \cite{juang1985}.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \caption{Diseño de las pruebas sobre el banco sintético: 100~Hz, $T=20$~s ($N=2001$), $L=\lfloor N/3\rfloor$ y $r=2K$.}
     \label{tab:diseno_exp}
-    \small
+    \small\setlength{\tabcolsep}{4pt}% [11-dic-2026] la tabla excedia el ancho del texto
     \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm} c c >{\raggedright\arraybackslash}p{1.6cm} c >{\raggedright\arraybackslash}p{3.7cm} c}
         \hline
         Prueba & $K$ & $P$ & SNR [dB] & $R$ & Variable y caso límite & Figura \\
@@ -1288,7 +1296,7 @@ de \cite{Almunif2020}; y ERA \cite{juang1985}.
             cuatro umbrales; $T=30$~s & \ref{fig:E5}, \ref{fig:E5_espectro} \\
         Modos crecientes (\ref{subsec:prueba_fb}) & 3 & 8 & 30 & 1 &
             regla clásica contra FBEP & \ref{fig:E6} \\
-        Rango sobreestimado (\ref{subsec:prueba_sobreestimado}) & 4, 6 & 8 & 10, 20, 30 & 50 &
+        Rango sobrestimado (\ref{subsec:prueba_sobrestimado}) & 4, 6 & 8 & 10, 20, 30 & 50 &
             $r=2K+\{0,4,8,16\}$; modo creciente & \ref{fig:E9} \\
         Modos dominantes (\ref{subsec:prueba_energia}) & 8 & 8 & 0--30 & 30 &
             candidatos de tres métodos; modo débil & \ref{fig:E7} \\
@@ -1302,15 +1310,15 @@ Cada modo estimado se empareja con un modo verdadero por asignación
 única: se toma el par (verdadero, estimado) de menor $|f_k-\hat f_j|$, se retiran
 ambos y se repite mientras la distancia sea menor que la resolución $1/T$
 \cite{Marple}. En la realización $\ell$ de $R$, $\hat\zeta_k^{(\ell)}$ es el
-estimado emparejado con el modo $k$, y $\mathcal{R}_k$ el conjunto de las $R_k$
+estimado emparejado con el modo $k$, y $\mathcal{R}_k$ el conjunto de las $n_k$
 realizaciones en que existe. La probabilidad de detección, la raíz del error cuadrático medio (RMSE) 
 y el sesgo son
 
 \begin{equation}
-    P_d(k)=\frac{R_k}{R},\qquad
-    \mathrm{RMSE}(\zeta_k)=\sqrt{\frac{1}{R_k}\sum_{\ell\in\mathcal{R}_k}
+    P_d(k)=\frac{n_k}{R},\qquad
+    \mathrm{RMSE}(\zeta_k)=\sqrt{\frac{1}{n_k}\sum_{\ell\in\mathcal{R}_k}
     \bigl(\hat\zeta_k^{(\ell)}-\zeta_k\bigr)^2},\qquad
-    b(\zeta_k)=\frac{1}{R_k}\sum_{\ell\in\mathcal{R}_k}\hat\zeta_k^{(\ell)}-\zeta_k ,
+    \beta(\zeta_k)=\frac{1}{n_k}\sum_{\ell\in\mathcal{R}_k}\hat\zeta_k^{(\ell)}-\zeta_k ,
     \label{eq:metricas_banco}
 \end{equation}
 
@@ -1318,7 +1326,7 @@ y del mismo modo para $f_k$. Las figuras normalizan el RMSE con la raíz de la C
 promedian sobre los $K$ modos,
 \begin{equation}
     \begin{gathered}
-    \bar\rho_{\zeta}=\frac{1}{K}\sum_{k=1}^{K}
+    \bar\eta_{\zeta}=\frac{1}{K}\sum_{k=1}^{K}
     \frac{\mathrm{RMSE}(\zeta_k)}{\sqrt{\mathrm{CRLB}(\zeta_k)}},\\
     \mathrm{CRLB}(\zeta_k)=\mathbf{g}_k^{\top}\,
     \bigl[\mathbf{I}^{-1}(\boldsymbol{\theta})\bigr]_{\sigma_k\omega_k}\,\mathbf{g}_k,\qquad
@@ -1333,7 +1341,7 @@ $[\mathbf{I}^{-1}]_{\sigma_k\omega_k}$ es el bloque de $2\times2$ de esos dos
 parámetros en la inversa de \eqref{eq:fisher}, evaluada con todas las amplitudes y
 fases como parámetros de estorbo. Con \eqref{eq:snr_banco} la varianza del ruido es propia de
 cada canal, y el factor $1/\sigma_w^2$ de \eqref{eq:fisher} se sustituye por $1/\sigma_i^2$ dentro
-de la suma sobre canales. $\bar\rho_\zeta=1$
+de la suma sobre canales. $\bar\eta_\zeta=1$
 significa un error igual al de un estimador insesgado eficiente.
 
 
@@ -1353,13 +1361,13 @@ las mismas señales.
 
 En $f_k$, Multi-TK queda cerca de la cota: el RMSE normalizado es 1.24
 en todo el intervalo, TK-Opt se mantiene entre 1.16 y 1.17, y \emph{matrix pencil} y ERA en 1.20.
-En $\zeta_k$ el sesgo del paso lineal domina con ruido alto: $\bar\rho_\zeta=2.53$ a 10~dB,
-1.36 a 20~dB y 1.06 a 40~dB (\ref{fig:E1}). Con TK-Opt, $\bar\rho_\zeta=1.05$ en todo el
+En $\zeta_k$ el sesgo del paso lineal domina con ruido alto: $\bar\eta_\zeta=2.53$ a 10~dB,
+1.36 a 20~dB y 1.06 a 40~dB (\ref{fig:E1}). Con TK-Opt, $\bar\eta_\zeta=1.05$ en todo el
 intervalo, similar a \emph{matrix pencil} y ERA (1.05 a 1.08). Prony multiseñal queda entre 6.6
 y 15.5 veces la cota, con un error relativo que crece con la SNR, y detecta el 91~\% de los
 modos a 10~dB; los otros cuatro métodos los detectan todos.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E1_rmse_zeta_crlb.pdf}
     \caption{RMSE de $\zeta$ normalizado por la raíz de la CRLB, promedio sobre los
@@ -1382,16 +1390,16 @@ mide si se sigue detectando al agregar canales que no lo observan
 \cite{Trudnowski1999,Li2018}.
 
 A 20~dB, el RMSE de $\zeta_k$ de Multi-TK baja de 0.72 a 0.16~\%
-al pasar de 1 a 32 canales, pero la cota baja más rápido y $\bar\rho_\zeta$ sube de
+al pasar de 1 a 32 canales, pero la cota baja más rápido y $\bar\eta_\zeta$ sube de
 1.6 a 3.7 (\ref{fig:E3}): lo que queda es el sesgo del paso lineal. Con TK-Opt,
-$\bar\rho_\zeta$ queda entre 1.01 y 1.09 con cualquier número de canales a 20~dB, y entre
+$\bar\eta_\zeta$ queda entre 1.01 y 1.09 con cualquier número de canales a 20~dB, y entre
 1.01 y 1.24 desde cuatro canales a 10~dB; con uno y dos canales a 10~dB queda en 2.67 y 2.55,
 donde la detección es de 0.71 y 0.73. A 10~dB, la detección de Multi-TK sube de 0.74 con un
 canal a 1.00 desde ocho. En el borde, el modo presente en un solo canal se detecta en el
 20~\% de las realizaciones con un canal, en el 34~\% con dos, en el 8~\% con cuatro y en
 ninguna desde ocho: agregar canales que no lo observan no lo recupera.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E3_canales.pdf}
     \caption{RMSE de $\zeta$ normalizado por la raíz de la CRLB, promedio sobre los
@@ -1422,7 +1430,7 @@ ERA entre 0.026 y 0.033~\%; Prony multiseñal empeora al crecer $L$ hasta $L/N=0
 0.22~\% con $L=N/3$ y 0.44~\% con $L/N=0.5$) y deja de detectar modos (96~\% de
 detección con $L=N/3$).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E4_orden_L.pdf}
     \caption{RMSE de $\zeta$ de Multi-TK, promedio sobre los cuatro modos, contra $L/N$,
@@ -1430,7 +1438,7 @@ detección con $L=N/3$).
     \label{fig:E4}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E4_metodos_L.pdf}
     \caption{RMSE de $\zeta$ contra $L/N$ para los cinco métodos, a 20~dB
@@ -1465,9 +1473,9 @@ defecto de los umbrales, que cuentan bien los valores singulares detectables, si
 rango como estimador de $2K$; con el rango correcto la detección tampoco es completa (0.70 con
 $K=16$ a 20~dB, igual que con los umbrales). Por eso Multi-TK no estima el rango: lo fija en la
 cota $r\ge2\bar K$ y deja a la regla \eqref{eq:regla_fbep} la separación de los polos espurios
-(Sección~\ref{subsec:prueba_sobreestimado}).
+(Sección~\ref{subsec:prueba_sobrestimado}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E5_truncamiento.pdf}
     \caption{Mediana del orden estimado por cada criterio contra la SNR, con
@@ -1475,7 +1483,7 @@ cota $r\ge2\bar K$ y deja a la regla \eqref{eq:regla_fbep} la separación de los
     \label{fig:E5}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E5_espectro.pdf}
     \caption{Valores singulares de $\mathbf{A}_{\text{multi}}$ con y sin ruido a
@@ -1503,9 +1511,9 @@ círculo unitario que corresponde a las raíces extrañas (\ref{fig:E6}b), y el 
 reconstrucción $\lVert\mathbf{Y}-\hat{\mathbf{Y}}\rVert_F/\lVert\mathbf{Y}\rVert_F$ es
 0.976. La regla \eqref{eq:regla_fbep} recupera los tres modos (0.300~Hz con 4.92~\%,
 0.700~Hz con 2.00~\% y 1.200~Hz con $-1.00$~\%) y el error baja a 0.032 (\ref{fig:E6}a). Con varias realizaciones y orden
-sobreestimado, el mismo caso se prueba en la Sección~\ref{subsec:prueba_sobreestimado}.
+sobrestimado, el mismo caso se prueba en la Sección~\ref{subsec:prueba_sobrestimado}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E6_ejemplo_adelante_atras.pdf}
     \caption{Ejemplo con un modo creciente ($P=8$, 30~dB): (a) medición del canal 1 y
@@ -1516,12 +1524,12 @@ sobreestimado, el mismo caso se prueba en la Sección~\ref{subsec:prueba_sobrees
 \end{figure}
 
 
-% E9 -- premisas P3 y P4 (orden sobreestimado)
+% E9 -- premisas P3 y P4 (orden sobrestimado)
 
-\subsection{Rango sobreestimado y polos espurios}
-\label{subsec:prueba_sobreestimado}
+\subsection{Rango sobrestimado y polos espurios}
+\label{subsec:prueba_sobrestimado}
 
-En la práctica el orden no se conoce y se sobreestima \cite[p.~227]{Trudnowski1999},
+En la práctica el orden no se conoce y se sobrestima \cite[p.~227]{Trudnowski1999},
 \cite[p.~291]{rogers2025}, de modo que la regla \eqref{eq:regla_fbep} debe separar los
 polos también con $r>2K$. Con la solución de norma mínima, las raíces extrañas del
 polinomio de predicción caen dentro del círculo unitario
@@ -1552,10 +1560,10 @@ $r=12$, 16 y 24, de los cuales 0.14, 0.18 y 0.32 a 0.34 tienen $\zeta<5$~\%, es 
 modos críticos (\ref{fig:E9}). Con $K=6$, Multi-TK y TK-Opt no aceptan ningún espurio en ninguna
 SNR; \emph{matrix pencil} y ERA, hasta 0.30 por ventana. En el borde, Multi-TK y TK-Opt detectan
 los tres modos, incluido el creciente, con cualquier $r$ y sin espurios; \emph{matrix pencil} y
-ERA también los detectan, pero con orden sobreestimado agregan 0.18 a 0.52 espurios por
+ERA también los detectan, pero con orden sobrestimado agregan 0.18 a 0.52 espurios por
 ventana, y Prony multiseñal detecta a lo sumo el creciente.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E9_sobreestimado.pdf}
     \caption{Polos espurios por ventana con $\zeta<5$~\% contra el orden $r$, con $K=4$,
@@ -1573,7 +1581,7 @@ La selección de la Sección~\ref{subsec:seleccion} supone que los candidatos co
 modos físicos y, con orden sobredimensionado, modos triviales \cite[p.~4]{jiang2021}. Con
 $u=0.02$, la agrupación \eqref{eq:agrupacion} y la energía \eqref{eq:energia_rao} deben
 conservar los modos dominantes y, sobre los polos de Multi-TK, que no contienen modos
-triviales (Sección~\ref{subsec:prueba_sobreestimado}), no aceptar modos no físicos. El
+triviales (Sección~\ref{subsec:prueba_sobrestimado}), no aceptar modos no físicos. El
 mismo procedimiento ---agrupación \eqref{eq:agrupacion}, representante, amplitudes y energía---
 se aplica a los candidatos de Multi-TK con la regla \eqref{eq:regla_fbep} y rango sobrestimado
 $r=24$, a los de \emph{matrix pencil} con el mismo orden (12 pares) y a la cadena completa de
@@ -1592,7 +1600,7 @@ realizaciones con factores de 1, 0.5 y 0.3, y lo pierden en todas con 0.1: su en
 la original, queda por debajo de $u=0.02$. Es el límite previsto en la
 Sección~\ref{subsec:seleccion} para un umbral que no es una prueba estadística.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E7_energia.pdf}
     \caption{Selección con la energía de Rao ($u=0.02$, $K=8$, $P=8$): (a) fracción de
@@ -1617,7 +1625,7 @@ referencia. El caso límite son dos modos de igual amplitud y $\zeta=5$~\% a
 $f_1=0.5$~Hz y $f_1+\Delta f$, con $\Delta f\,T$ entre 0.1 y 1, a 10~dB, donde la
 inicialización es pobre.
 
-TK-Opt lleva $\bar\rho_\zeta$ de 3.81 a 1.06 a 5~dB y de 1.36 a
+TK-Opt lleva $\bar\eta_\zeta$ de 3.81 a 1.06 a 5~dB y de 1.36 a
 1.05 a 20~dB, en 6.5 y 4.0 iteraciones en promedio. En el modo de 3.46~Hz, el de mayor
 sesgo, Multi-TK queda en 8.95 veces la cota a 5~dB y TK-Opt en 1.16; Multi-TK baja a
 1.26 a 30~dB y a 1.15 a 40~dB (\ref{fig:E8}). ERA y \emph{matrix pencil} quedan entre 1.15
@@ -1627,7 +1635,7 @@ las realizaciones con $\Delta f\,T=0.1$ y en todas con 0.2; con 0.3 los separan 
 (Multi-TK), el 100~\% (TK-Opt) y el 100~\% (\emph{matrix pencil}), y con 0.5 y 1 los tres en
 todas las realizaciones. El refinamiento no recupera un modo que la inicialización no separó.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E8_varpro.pdf}
     \caption{RMSE de $\zeta$ del modo de 3.46~Hz contra la SNR, con la raíz de la
@@ -1645,18 +1653,18 @@ sobre el amortiguamiento (Sección~\ref{subsec:sesgo_literatura}). Tres métodos
 costo de máxima verosimilitud \eqref{eq:varpro} \cite[Ec.~(13.23)]{kay1988} y se distinguen en cómo
 lo resuelven: VarPro con Levenberg--Marquardt y las reglas fijas para $\mu$ (LM); VarPro con la
 actualización de $\mu$ por la razón de reducción \eqref{eq:rho_lm} y el jacobiano de Kaufman
-(LM-$\rho$K); e IQML multicanal \eqref{eq:iqml}, que sustituye la optimización no lineal por una
+(LM-$\varrho$K); e IQML multicanal \eqref{eq:iqml}, que sustituye la optimización no lineal por una
 sucesión de problemas cuadráticos en los coeficientes del polinomio de predicción
 (Anexo~\ref{anx:gnlm}). La prueba usa el banco de la Sección~\ref{subsec:prueba_refinamiento}
 ($K=4$, $P=8$, $T=\SI{20}{\second}$, 50 realizaciones) a \SI{20}{fps} y a \SI{100}{\hertz}, con la
 misma inicialización de Multi-TK (regla FBEP, $r=2K$).
 
-LM y LM-$\rho$K llegan a la misma solución en todas las realizaciones: el mismo error, el mismo
+LM y LM-$\varrho$K llegan a la misma solución en todas las realizaciones: el mismo error, el mismo
 sesgo y el mismo costo final, con 7 a 12 iteraciones. A \SI{20}{fps}, en el modo de
 \SI{3.46}{\hertz}, su RMSE de $\zeta$ queda entre 1.10 y 1.26 veces la raíz de la CRLB de 5 a
 \SI{30}{\deci\bel}, con sesgo de 0.03~p.p. o menos; Multi-TK sin refinar queda entre 13 y 179 veces
 (\ref{fig:E8b}). IQML no converge en 50 iteraciones: con \SI{5}{\deci\bel} queda en 8.07 veces la cota
-y con sesgo de $-3.13$~p.p., y se acerca a LM sólo con 30~dB (1.53 veces). A \SI{100}{\hertz} IQML no
+y con sesgo de $-3.13$~p.p., y se acerca a LM solo con 30~dB (1.53 veces). A \SI{100}{\hertz} IQML no
 reduce el costo en ninguna realización: los polos se agrupan cerca de $z=1$, la matriz de Toeplitz
 $\mathbf{B}_b$ tiene número de condición del orden de $10^{12}$ y la parametrización por los
 coeficientes del polinomio pierde la posición de las raíces; LM sí llega a la cota (0.94 a 1.15 veces)
@@ -1664,10 +1672,10 @@ y recupera el modo de \SI{3.46}{\hertz} cuando Multi-TK lo inicializa fuera de l
 sistemas del Capítulo~\ref{cap:resultados}, con $r=2n_g$, IQML reduce el costo más que LM y aun así
 entrega peores modos: en el Caso~III detecta el modo de \SI{0.434}{\hertz} en el 5\,\% de las
 realizaciones, con un error de 14.9~p.p.; con 92 coeficientes libres, el polinomio ajusta también el
-ruido. Por eso TK-Opt usa LM con las reglas fijas: tiene la misma exactitud que LM-$\rho$K y es la
+ruido. Por eso TK-Opt usa LM con las reglas fijas: tiene la misma exactitud que LM-$\varrho$K y es la
 implementación ya validada.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.7\textwidth]{figuras/Capitulo2/Cap2_E8b_optimizadores.pdf}
     \caption{RMSE de $\zeta$ del modo de 3.46~Hz contra la SNR con los tres métodos de solución del
@@ -1683,7 +1691,7 @@ La \ref{tab:variables_control} reúne los parámetros que el usuario fija en TK-
 cada valor. Ninguno se ajusta caso por caso: los mismos valores se usan en los tres sistemas del
 Capítulo~\ref{cap:resultados}, salvo $r$, que depende del número de máquinas.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Variables de control de TK-Opt.}
 \label{tab:variables_control}
@@ -1695,24 +1703,21 @@ Variable & Valor & Fundamento \\
 Tasa de reporte & \SI{20}{fps} & tasa de reporte del estándar IEC/IEEE 60255-118-1 \cite{iec60255_118_1_2018}; submuestreo de fase cero \\
 Ventana $T$ & $\geq 1/f_{\min}$ & resolución $1/T$ entre modos (Sección~\ref{subsec:prueba_refinamiento}) \\
 Orden de predicción $L$ & $\lfloor N/3\rfloor$ & Sección~\ref{subsec:prueba_control}; \cite[p.~213]{Marple} \\
-Rango $r$ & $2n_g$ (sobrestimado) & Secciones~\ref{subsec:prueba_truncamiento} y~\ref{subsec:prueba_sobreestimado} \\
+Rango $r$ & $2n_g$ (sobrestimado) & Secciones~\ref{subsec:prueba_truncamiento} y~\ref{subsec:prueba_sobrestimado} \\
 Banda $[f_{\min},f_{\max}]$ & 0.1--\SI{3}{\hertz} & intervalo del análisis de pequeña señal \cite[p.~32]{IEEE1110} \\
 Agrupación & $|f_k-f_l|<1/T$ & límite de resolución \cite[p.~45]{Marple} \\
 Umbral de energía $u$ & 0.02 & \cite{rao2023}; Sección~\ref{subsec:prueba_energia} \\
-Refinamiento & LM, $\mu_0=10^{-3}$, 400 iteraciones & Anexo~\ref{anx:gnlm}; Sección~\ref{subsec:prueba_optimizadores} \\
+Refinamiento & LM, $\mu_0=10^{-3}$, paro con reducción relativa $<10^{-6}$ & Anexo~\ref{anx:gnlm}; Sección~\ref{subsec:prueba_optimizadores} \\
 \hline
 \end{tabular}}
 \end{table}
 
-Las pruebas de este capítulo y del siguiente dejan cinco límites del método. Primero, la
+Las pruebas de este capítulo y del siguiente dejan cuatro límites del método. Primero, la
 resolución: dos modos separados por menos de $1/T$ no se distinguen, y el refinamiento no recupera un
-modo que la inicialización no separó (Sección~\ref{subsec:prueba_refinamiento}). Segundo, la
-detectabilidad de los modos muy amortiguados: un modo con $\zeta$ mayor que $\approx30$\,\% decae en
-menos de dos periodos y, con ventanas de 20~s y 20~dB, deja de detectarse
-(Sección~\ref{sec:c3_controles}). Tercero, los supuestos de máxima verosimilitud: con ruido coloreado o
+modo que la inicialización no separó (Sección~\ref{subsec:prueba_refinamiento}). Segundo, los supuestos de máxima verosimilitud: con ruido coloreado o
 con un componente de las señales que no está en el modelo, VarPro minimiza otro funcional; por eso
-TK-Opt refina todos los candidatos, incluidos los términos aperiódicos. Cuarto, la convergencia local:
-el refinamiento llega al mínimo global sólo si Multi-TK entrega todos los modos cerca de él. Quinto, la
+TK-Opt refina todos los candidatos, incluidos los términos aperiódicos. Tercero, la convergencia local:
+el refinamiento llega al mínimo global solo si Multi-TK entrega todos los modos cerca de él. Cuarto, la
 agrupación por resolución trata igual los modos críticos que los estables: un modo creciente a menos de
 $1/T$ de otro modo puede quedar fuera de la lista final (Sección~\ref{subsec:c3_caso3_local}).
 
@@ -1728,13 +1733,12 @@ $1/T$ de otro modo puede quedar fuera de la lista final (Sección~\ref{subsec:c3
       variable con Levenberg--Marquardt lleva el error de $\zeta$ a entre 0.94 y 1.26 veces la raíz de la
       CRLB en el banco sintético; la variante con razón de reducción y jacobiano de Kaufman da el mismo
       resultado e IQML queda por debajo de ambos.
-\item El refinamiento es de máxima verosimilitud sólo con el modelo correcto; TK-Opt refina todos los
+\item El refinamiento es de máxima verosimilitud solo con el modelo correcto; TK-Opt refina todos los
       polos que entrega la regla FBEP, incluidos los términos aperiódicos, y selecciona los modos
       dominantes después.
 \item Con el rango fijo $r=2n_g$, la regla FBEP separa los polos de señal de las raíces extrañas y
       conserva los modos crecientes, que la regla clásica descarta.
-\item Los límites del método son la resolución $1/T$, la detectabilidad de los modos muy amortiguados y
-      la convergencia local del refinamiento.
+\item Los límites del método son la resolución $1/T$ y la convergencia local del refinamiento.
 \end{itemize}
 
 
